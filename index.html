@@ -2,7 +2,7 @@
 <html lang="uk"><head><meta charset="utf-8">
 <title>Плитки в ритм</title>
 <meta name="claude:search" content="A mobile rhythm game in Ukrainian. The player uploads any audio file, the page follows its beat and melody and builds a four-lane level of falling tiles, and the player taps them in time with two thumbs. Synthwave look: striped sunset sun, purple sky, striped sun by default, plus cat, rock, cyberpunk, black-and-white piano and fantasy themes, with a music visualizer. Lives mode and a classic one-miss mode; tiles speed up through the song. Fifteen built-in melodies, three difficulties, double tiles, long hold tiles, combos and stars.">
-<meta name="tiles-build" content="20"><meta name="tiles-version" content="1.6.0">
+<meta name="tiles-build" content="21"><meta name="tiles-version" content="1.6.1">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#160630"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Плитки">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
@@ -123,6 +123,7 @@ input[type=range]{width:100%;accent-color:var(--cy);margin:0}
 #combo{top:calc(18% + 38px + var(--st)*.6);height:20px;font-size:15px;contain:strict;will-change:transform}
 #count{top:40%;font-size:60px}
 #tip{top:52%;font-size:17px;font-weight:500}
+#hud #tip.fast{font:600 34px/1.2 var(--f),Rubik,sans-serif;color:var(--ink);top:34%}
 #fps{position:absolute;left:12px;bottom:calc(10px + var(--sb));font-size:14px;font-variant-numeric:tabular-nums;pointer-events:none;contain:content;padding:3px 8px;border-radius:6px;background:var(--bg);color:var(--ink)}
 #fps:empty{display:none}
 #res .stars{justify-content:center}
@@ -888,7 +889,7 @@ const meta = n => document.querySelector(`meta[name=${n}]`).content, BUILD = +me
 const LIFE = 0, CLASSIC = 1, RUSH = 2, ZEN = 3, FOG = 4, SOLO = 5, MODES = [
   {k:'', name:'З життями', note:'П’ять життів. Пропуск плитки або натиск повз неї забирає одне.'},
   {k:':c', name:'Класичний', note:'Пропущена плитка або натиск повз неї, і пісня починається спочатку.'},
-  {k:':r', name:'Розгін', note:'Пісня грає по колу й тричі за коло пришвидшується разом із плитками. Протримайся якнайдовше.'},
+  {k:':r', name:'Розгін', note:'Кожні кілька секунд музика й плитки разом стають швидшими, аж до ×2. Протримайся якнайдовше.'},
   {k:':z', name:'Дзен', note:'Без життів, балів і програшу. Просто грай улюблену пісню.'},
   {k:':f', name:'Туман', note:'Плитки ховаються в тумані перед лінією. Довірся ритму. П’ять життів.'},
   {k:':o', name:'Один палець', note:'Плитки лише по одній, встигнеш однією рукою. П’ять життів.'}];
@@ -1084,8 +1085,17 @@ function sync(ts) {
   else { G.next = ts+2000; const r = Math.abs(G.err) > .012 ? 1+clamp(G.err/2, -.015, .015) : 1; if (r !== G.rate) { G.rate = r; anim.updatePlaybackRate(r*G.R); } }   // далі лише непомітне підтягування
 }
 // ---- перебіг гри ----
+// ---- «Розгін» ----
+const pace2 = g => Math.min(2, 1+g*.1);
+const marksOf = () => { const m = []; for (let k = 12; k < cur.an.dur-5; k += 12) { const n = level.find(n => n.t >= k); if (n && n.t < cur.an.dur-4 && n.t > (m.at(-1) ?? 0)+6) m.push(n.t); } return m; };
+function boost() {
+  surge = 1;
+  $('tip').textContent = 'Швидше '+times(G.R); $('tip').classList.add('fast');
+  fx($('tip'), [{opacity:0, transform:'scale(.6)'}, {opacity:1, transform:'scale(1.15)', offset:.15}, {opacity:1, transform:'scale(1)', offset:.6}, {opacity:0, transform:'scale(1)'}], 1200).onfinish = () => { $('tip').classList.remove('fast'); if (G?.on && G.t > G.from) $('tip').textContent = ''; };
+  flashes.forEach(e => fx(e, [{opacity:.8}, {opacity:0}], 500));
+}
 const fresh = () => level.map(n => ({...n, st:0, el:null})), times = v => '×'+v.toFixed(2).replace('.', ',');
-function newGame() { if (opt.viz && !calm && FR?.on) grow(String(cur.id)); clearTiles(); G = {tiles:fresh(), R:1, lap:0, stage:0, sc:0, combo:0, max:0, lives:LIVES, n:[0,0,0,0], used:false, on:false, hints:4, stars:-1, t:0}; hud(); run(0, 2.2); }
+function newGame() { if (opt.viz && !calm && FR?.on) grow(String(cur.id)); clearTiles(); heat = surge = 0; G = {tiles:fresh(), R:1, lap:0, stage:0, marks:marksOf(), sc:0, combo:0, max:0, lives:LIVES, n:[0,0,0,0], used:false, on:false, hints:4, stars:-1, t:0}; hud(); run(0, 2.2); }
 function run(from, lead) {
   lead *= G.R; audio(); stop(); clearTiles(); held.clear();
   const st = level.step, row = H*.225*clamp(st/.2, .75, 1.15), th = Math.min(row, row*.9*opt.sp); if (G.th !== th || G.w !== LW) { (pool.tap || []).forEach(e => e.remove()); pool.tap = []; }
@@ -1159,10 +1169,11 @@ function step(ts) {
   }
   if (G.count) { const c = Math.max(0, Math.ceil((G.from-t)/G.R/.6)); if (c !== G.count) { G.count = c; $('count').textContent = c || ''; if (!c) $('tip').textContent = ''; } }
   const s = Math.floor(clamp(t/cur.an.dur, 0, 1)*3+.01); if (s !== G.stars) { G.stars = s; document.querySelectorAll('#track b').forEach((e, i) => e.classList.toggle('on', i < s)); }
-  // «Розгін»: після кожної третини пісня стає на півтону вищою й швидшою, а після кінця йде нове коло
+  // «Розгін»: кожні 12 секунд пісні, рівно на плитці, музика й плитки разом додають 10%; після кінця йде нове коло
   if (opt.m === RUSH) {
-    const g = G.lap*3+Math.min(s, 2); if (g > G.stage) { G.stage = g; faster(Math.min(2, 2**(g/12))); if (s) { $('tip').textContent = 'Швидше! '+times(G.R); fx($('tip'), [{opacity:1}, {opacity:1, offset:.6}, {opacity:0}], 1300).onfinish = () => { if (G?.on && G.t > G.from) $('tip').textContent = ''; }; } }
-    if (t > cur.an.dur+.4) { for (const n of [...held.values()]) endHold(n); G.lap++; G.stage = G.lap*3; G.R = Math.min(2, 2**(G.stage/12)); G.tiles = fresh(); G.stars = -1; G.slipAt = -9; run(0, 1.8); }
+    const g = G.lap*(G.marks.length+1)+G.marks.filter(m => t >= m).length;
+    if (g > G.stage) { G.stage = g; const R = pace2(g); if (R > G.R) { faster(R); boost(); } }
+    if (t > cur.an.dur+.4) { for (const n of [...held.values()]) endHold(n); G.lap++; G.stage = G.lap*(G.marks.length+1); G.R = pace2(G.stage); G.tiles = fresh(); G.stars = -1; G.slipAt = -9; run(0, 1.4); }
     return;
   }
   if (t > cur.an.dur+.4) finish(false);
@@ -1324,6 +1335,17 @@ const VW = 128, VH = 48, viz = $('viz'), vx = viz.getContext('2d'); viz.width = 
 const AREA = [0, 12e5, 640e3, 360e3, 180e3, 90e3, 40e3], LOW = AREA.length-1, frSave = store.get('tiles.fr4', {lv:3, top:0});
 // c — ближній колір, дальній, сяйво; k — форма (0 куби, 1 кулі); n — скільки пелюсток; f — межі кутів складання
 const VIZ = {synth:{at:[.16, .52], c:['#ff4fc4', '#5a4bff', '#ffc45c'], k:0, n:[5, 6, 8], f:[.25, .65, .15, .5], a:.82}, cat:{at:[.16, .52], c:['#ff9fcb', '#8fbcff', '#ffb870'], k:1, n:[3, 5, 6], f:[.3, .75, .2, .55], a:.9}, rock:{at:[.16, .52], c:['#ff4a1e', '#a3180a', '#ffb35c'], k:0, n:[6, 8, 10], f:[.1, .5, .35, .75], a:.75, wave:1}, cyber:{at:[.16, .52], c:['#00e5ff', '#0f5f86', '#fcee0a'], k:0, n:[4, 6, 8], f:[-.08, .1, .6, .95], a:.8, mirror:1}, piano:{at:[.16, .52], c:['#c4c4c8', '#85858c', '#ffffff'], k:1, n:[5, 6, 8], f:[.2, .7, .2, .55], a:.85}, fantasy:{at:[.16, .52], c:['#8199ab', '#3a4753', '#d98f3a'], k:1, n:[5, 6, 8], f:[.2, .6, .25, .6], a:.62}};
+// «Розгін»: що швидше грає пісня, то гарячіші кольори. Палітри йдуть після звичайної, остання — на найбільшій швидкості
+const HOT = {
+  synth:[['#ff3f7f','#9a3bff','#ffd05c'], ['#ff7a2e','#e0248f','#ffe66c'], ['#ffc02e','#ff2f4f','#fff3a0'], ['#3df0ff','#ff2fd0','#ffffff']],
+  cat:[['#ffb08a','#ff8fd0','#ffe27a'], ['#a58bff','#ff8fb8','#ffd27a'], ['#7fd8ff','#c58bff','#ffb0e0'], ['#ff7fb0','#ffb24a','#9affd8']],
+  rock:[['#ff6a1e','#c01a0a','#ffc860'], ['#ff9a1e','#e02a0a','#ffe070'], ['#ffc63a','#ff3a10','#fff0a0'], ['#8fd4ff','#ff4a1e','#ffffff']],
+  cyber:[['#00ffb0','#0f7a86','#fcee0a'], ['#fcee0a','#00a5c8','#ff2a55'], ['#ff8a1e','#c8106a','#fcee0a'], ['#ff2a55','#8a1eff','#00e5ff']],
+  piano:[['#d8d0c0','#8a8070','#ffe9b0'], ['#e8cf90','#8f7440','#fff0c0'], ['#f0b850','#a0682a','#fff4d0'], ['#ffcf40','#c0481e','#ffffff']],
+  fantasy:[['#9a8f9c','#5a3a40','#e89a3a'], ['#b8705a','#6a2420','#f3ac40'], ['#d8602e','#8e1a16','#ffc45c'], ['#ffa23a','#c2200f','#ffe9a0']]};
+const rgb = x => [1, 3, 5].map(j => parseInt(x.slice(j, j+2), 16)/255);
+let heat = 0, surge = 0;   // heat: 0 — звичайна швидкість, 1 — подвійна; surge — короткий ривок у мить пришвидшення
+const tint = () => { const p = [VIZ[opt.th].c, ...HOT[opt.th]], x = clamp(heat, 0, 1)*4, i = Math.min(3, Math.floor(x)); return p[i].map((c, j) => { const a = rgb(c), b = rgb(p[i+1][j]); return a.map((v, q) => v+(b[q]-v)*(x-i)); }); };
 let ana = null, vf = null, vt = null, vlast = 0, vtick = 0, goal = [0, 0, 0], bass = 0, mid = 0, high = 0, fly = 0, spin = 0, vfill = null; const peak = new Float32Array(32);
 // види фракталів беруться з fractals.glsl
 const GLSL = $('glsl').textContent, [glHead, glRest] = GLSL.split('//#body\n'), [glBody, glMain] = glRest.split('//#main\n');
@@ -1361,7 +1383,6 @@ const FR = (() => {
   const scene = () => { if (S.edge < -8) return paint(S.a, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); paint(S.a, 1); paint(S.b, 0); gl.disable(gl.BLEND); };
   const f = {c, gl, part:0, parts:1, n:1, more:opt.hd ? 0 : frSave.more || 0, fails:{}, clean:0, made:0, back:0, on:true, lost:false, lv:opt.hd ? 0 : Math.min(frSave.lv, LOW), top:frSave.top,
     size() { const bw = Math.max(1, LW*4), k = Math.min(devicePixelRatio || 1, f.lv ? Math.sqrt(AREA[Math.min(LOW, f.lv)]/(bw*H)) : 1080/Math.min(bw, H)), w = Math.round(bw*k), h = Math.round(H*k); if (f.w !== w || f.h !== h) { f.w = c.width = w; f.h = c.height = h; } f.part = 0; buf[0].at = buf[1].at = null; },
-    theme(v) { colors = v.c.map(x => [1, 3, 5].map(j => parseInt(x.slice(j, j+2), 16)/255)); },
     // готує види по одному, поки гравець у меню; повертає, чи лишилися ще
     warm() { const k = KINDS.findIndex(q => q.p === undefined); if (k < 0 || !f.on || f.lost) return false; if (f.part) f.part = 0; get(k); if (!gl.isContextLost() && !KINDS.some(q => q.p !== null)) { f.on = false; vizShow(); } return true; },
     draw() { f.part = 0; f.next(1); },
@@ -1382,8 +1403,8 @@ const FR = (() => {
     },
     begin() {
       const g = gene(), q = kinds(); get(q[0]); if (q[2] >= -8) get(q[1]);   // готувати треба до малювання: get() перемикає полотно
-      const x = g[0]+mid*.05, N = Math.max(3, Math.round(g[7]*.6)), v = VIZ[opt.th]; cam = {z:fly, S:Math.sin(spin)*1.2, X:g[6], N, k:q[0]};
-      S = {a:q[0], b:q[1], edge:q[2], set:[-1, -1], v4:{F:[Math.cos(x), Math.sin(x), 0, 0], O:[g[3]-.05*bass, g[4]-.04*mid, 0, g[2]], J:[q[3], q[4], Math.sin(geneT*.11), Math.cos(geneT*.083)]}, v1:{X:g[6], N, A:v.a*g[8], Z:fly, S:cam.S, B:bass, H:high, K:v.k}};
+      const x = g[0]+mid*.05, N = Math.max(3, Math.round(g[7]*.6)), v = VIZ[opt.th]; colors = tint(); cam = {z:fly, S:Math.sin(spin)*1.2, X:g[6], N, k:q[0]};
+      S = {a:q[0], b:q[1], edge:q[2], set:[-1, -1], v4:{F:[Math.cos(x), Math.sin(x), 0, 0], O:[g[3]-.05*bass, g[4]-.04*mid, 0, g[2]], J:[q[3], q[4], Math.sin(geneT*.11), Math.cos(geneT*.083)]}, v1:{X:g[6], N, A:Math.min(1, v.a*g[8]*(1+heat*.12+surge*.15)), Z:fly, S:cam.S, B:Math.min(1.3, bass+surge*.5), H:high, K:v.k}};
     }};
   c.addEventListener('webglcontextlost', e => { e.preventDefault(); f.lost = true; });   // preventDefault просить браузер повернути відеопам'ять
   c.addEventListener('webglcontextrestored', () => { if (!init()) { f.on = false; return vizShow(); } f.lost = false; f.part = 0; f.size(); if (G) f.draw(); warmUp(); });
@@ -1412,7 +1433,8 @@ function grow(key) {
 }
 function gene() { if (!genes.length) grow('menu'); const T = 9, i = Math.floor(geneT/T), a = genes[i%8], b = genes[(i+1)%8]; let x = geneT/T-i; x = clamp((x-.25)/.75, 0, 1); x = x*x*(3-2*x); const g = mixG(a, b, x); g[8] = a[7] === b[7] ? 1 : clamp(Math.abs(x-.5)*7, .3, 1); return g; }   // зі зміною пелюсток картинка на мить пригасає
 const vizShow = () => { const g = !!FR?.on, off = calm || !opt.viz; $('fract').hidden = !g || off; viz.hidden = g || off; $('glow').hidden = off; };
-function vizSetup() { const v = VIZ[opt.th]; viz.style.top = v.at[0]*100+'%'; viz.style.height = v.at[1]*100+'%'; vfill = vx.createLinearGradient(0, 0, 0, VH); (v.mirror ? [v.c[2], v.c[0], v.c[2]] : [v.c[2], v.c[0]]).forEach((c, i, a) => vfill.addColorStop(i/(a.length-1), c)); if (FR?.on) { if (cur) grow(String(cur.id)); FR.theme(v); FR.size(); if (G) FR.draw(); } vizShow(); }
+function bars() { const c = tint().map(x => `rgb(${x.map(v => Math.round(v*255))})`); vfill = vx.createLinearGradient(0, 0, 0, VH); (VIZ[opt.th].mirror ? [c[2], c[0], c[2]] : [c[2], c[0]]).forEach((q, i, a) => vfill.addColorStop(i/(a.length-1), q)); }
+function vizSetup() { const v = VIZ[opt.th]; viz.style.top = v.at[0]*100+'%'; viz.style.height = v.at[1]*100+'%'; bars(); if (FR?.on) { if (cur) grow(String(cur.id)); FR.size(); if (G) FR.draw(); } vizShow(); }
 // якщо екран почав пропускати кадри, фрактал спрощується, а потім поступається легкому еквалайзеру: плитки важливіші
 const pace = {p:0, live:false, base:0, ok:0, sum:0, a:[]};
 // що каже телефон про частоту екрана: [зараз, найвища, енергозбереження]
@@ -1457,7 +1479,9 @@ function vizTick(ts) {
   if (!ana || calm || !opt.viz) return; const dt = Math.min(ts-vtick, 60), k = Math.max(0, dt)/1000, v = VIZ[opt.th], fresh = ts-vlast >= 31; vtick = ts;
   // звук слухаємо 30 разів за секунду, а рух і яскравість ведемо плавно щокадру
   if (fresh) { vlast = ts; ana.getByteFrequencyData(vf); const band = (a, z) => { let s = 0; for (let i = a; i < z; i++) s += vf[i]; return s/(z-a)/255; }; goal = [Math.min(1, Math.max(0, band(1, 6)-.4)*1.8), Math.min(1, band(8, 60)*1.4), Math.min(1, band(80, 260)*2.2)]; }
-  const go = (x, y) => x+(y-x)*(1-Math.pow(y > x ? .55 : .86, dt/33)); bass = go(bass, goal[0]); mid = go(mid, goal[1]); high = go(high, goal[2]); geneT += k*(.7+mid*.6); fly += k*(.35+mid*1.1+bass*1.5); spin += k*(.1+mid*.25);
+  // у «Розгоні» політ крізь фрактал прискорюється разом із піснею, а кольори плавно переходять у гарячіші
+  const R = G?.R || 1, was = heat, run = Math.pow(R, 1.6)+surge*2.5; heat += (R-1-heat)*Math.min(1, k*2.5); if (Math.abs(R-1-heat) < .002) heat = R-1; surge *= Math.exp(-k*2.2); if (!FR?.on && fresh && heat !== was) bars();
+  const go = (x, y) => x+(y-x)*(1-Math.pow(y > x ? .55 : .86, dt/33)); bass = go(bass, goal[0]); mid = go(mid, goal[1]); high = go(high, goal[2]); geneT += k*(.7+mid*.6)*R; fly += k*(.35+mid*1.1+bass*1.5)*run; spin += k*(.1+mid*.25)*run;
   if (fresh) $('glow').style.opacity = Math.min(.55, bass*.5).toFixed(3);
   if (FR?.on) { FR.parts = STEPS[FR.more]; return FR.next(); }
   if (!fresh) return;
