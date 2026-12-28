@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
 <title>Плитки в ритм</title>
-<meta name="claude:search" content="A mobile rhythm game in Ukrainian. The player uploads any audio file, the page follows its beat and melody and builds a four-lane level of falling tiles, and the player taps them in time with two thumbs. Synthwave look: striped sunset sun, purple sky, striped sun by default, plus cat, rock, cyberpunk, black-and-white piano and fantasy themes, with a music visualizer. Lives mode and a classic one-miss mode; tiles speed up through the song. Fifteen built-in melodies, three difficulties, double tiles, long hold tiles, combos and stars.">
-<meta name="tiles-build" content="21"><meta name="tiles-version" content="1.6.1">
+<meta name="claude:search" content="A mobile rhythm game in Ukrainian. The player uploads any audio file, the page follows its beat and melody and builds a four-lane level of falling tiles, and the player taps them in time with two thumbs. Synthwave look: striped sunset sun, purple sky, striped sun by default, plus cat, rock, cyberpunk, black-and-white piano, fantasy and psychedelic themes, with a music visualizer. Lives mode and a classic one-miss mode; tiles speed up through the song. Eighteen built-in melodies, three difficulties, double tiles, long hold tiles, combos and stars.">
+<meta name="tiles-build" content="22"><meta name="tiles-version" content="1.7.0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#160630"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Плитки">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Forum&family=Oswald:wght@600&family=Playfair+Display:wght@600&family=Rubik:wght@400;500;700&family=Rubik+Dirt&family=Tektur:wght@600&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Forum&family=Oswald:wght@600&family=Playfair+Display:wght@600&family=Rubik:wght@400;500;700&family=Rubik+Dirt&family=Rubik+Wet+Paint&family=Tektur:wght@600&family=Unbounded:wght@600&display=swap">
 <style>
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark;--f:Unbounded;--bg:#160630;--ink:#fff4fb;--line:#5a2a86;--soft:#cdb2e6;--cy:#38e8ff;--ac:#160630;--mg:#ff3fa8;--or:#ff9a4a;--card:#210a44;--veil:#12042ad9;--top:#12042acc;--main:linear-gradient(90deg,#ff3fa8,#ff7d5c 60%,#ffb050);--mink:#22063f;--mglow:0 0 20px #ff3fa866;--rad:12px;--board:#0f03268c;--lane:#ff8fe066;--hl:#fff;--tap:linear-gradient(#7df6ff,#2fb4ff 55%,#5a6bff);--tapb:#e2fcff;--tapg:#38c8ff;--hold:linear-gradient(#ffb050,#ff5f86 50%,#ff2fb0);--holdb:#ffe6d8;--holdg:#ff4f9c;--rail:#fff;--fill:#3a1fd0;--flash:#ff3fa88c;--tr:9px;--title:linear-gradient(#fff 20%,#ffc4ec 48%,#ff5fb8 54%,#ffd9a0)}
 [data-theme=cat]{color-scheme:light;--f:Comfortaa;--bg:#fff7fb;--ink:#3a1c3c;--line:#ecd3e6;--soft:#7c5a80;--cy:#e0468f;--ac:#fff;--mg:#e0468f;--or:#e0468f;--card:#fff;--veil:#7a4f96a6;--top:#ffffffd9;--main:#2a1328;--mink:#fbf3a4;--mglow:inset 0 -4px 0 #ecd67c;--rad:20px;--board:#ffffff38;--lane:#fff;--hl:#fff;--tap:#1b0a14;--tapb:#1b0a14;--tapg:#7a4f9680;--hold:#1b0a14;--holdb:#1b0a14;--holdg:#e0468f99;--rail:#fbf3a4;--fill:#ff7fb2;--flash:#ffffffb0;--tr:20px;--title:linear-gradient(#3a1c3c,#3a1c3c)}
@@ -14,6 +14,7 @@
 [data-theme=cyber]{--f:Tektur;--bg:#07090d;--ink:#eefcff;--line:#23404a;--soft:#9fc0c9;--cy:#fcee0a;--ac:#07090d;--mg:#00e5ff;--or:#ff2a55;--card:#0c1218;--veil:#04060ae0;--top:#04060ad9;--main:#fcee0a;--mink:#07090d;--mglow:5px 5px 0 #ff2a55;--rad:0px;--board:#04060a99;--lane:#00e5ff50;--hl:#00e5ff;--tap:linear-gradient(#fff76a,#fcee0a 40%,#e0b400);--tapb:#fffbb0;--tapg:#fcee0a80;--hold:linear-gradient(#5cf2ff,#00a8d6);--holdb:#d6fbff;--holdg:#00e5ff;--rail:#04121a;--fill:#ff4f7a;--flash:#00e5ff80;--tr:0px;--title:linear-gradient(#fcee0a,#fcee0a)}
 [data-theme=piano]{color-scheme:light;--f:"Playfair Display";--bg:#f7f7f5;--ink:#111113;--line:#cfcfcc;--soft:#5c5c60;--cy:#111113;--ac:#fff;--mg:#111113;--or:#6a6a6e;--card:#fff;--veil:#000000b3;--top:#ffffffd9;--main:linear-gradient(#3a3a3e,#0b0b0d 55%);--mink:#fff;--mglow:0 8px 18px #00000047;--rad:8px;--board:#ffffff2e;--lane:#00000030;--hl:#111113;--tap:linear-gradient(100deg,#3b3b40,#0c0c0e 26%,#0c0c0e 78%,#2a2a2e);--tapb:#0c0c0e;--tapg:#0000004d;--hold:linear-gradient(100deg,#3b3b40,#0c0c0e 26%,#0c0c0e 78%,#2a2a2e);--holdb:#0c0c0e;--holdg:#0000004d;--rail:#fff;--fill:#77777d;--flash:#00000038;--tr:0 0 7px 7px;--title:linear-gradient(#fff,#d8d8d8);--ht:#111113;--q:#a8a8ad}
 [data-theme=fantasy]{--f:Forum;--bg:#0c0e11;--ink:#e9e4d8;--line:#3b3f45;--soft:#a8a49a;--cy:#d2ab66;--ac:#14100a;--mg:#c23a2c;--or:#d2ab66;--card:#16191d;--veil:#050608d9;--top:#07090bcc;--main:linear-gradient(#a3302a,#74191a 55%,#4d0f11);--mink:#f6e8cd;--mglow:inset 0 0 0 1px #d2ab6680,0 6px 18px #000a;--rad:4px;--board:#07090ba6;--lane:#c3ccd438;--hl:#ecd9ac;--tap:linear-gradient(#f3f5f6,#b4bec7 48%,#717c87);--tapb:#fbfcfc;--tapg:#00000090;--hold:linear-gradient(#b93a2c,#7d1a1a 60%,#4d0f11);--holdb:#e0b980;--holdg:#c23a2c70;--rail:#f3dfb4;--fill:#e39a3c;--flash:#d2ab6660;--tr:4px;--title:linear-gradient(#fbf9f2,#c9c6bc 58%,#8f8c84)}
+[data-theme=acid]{--f:"Rubik Wet Paint";--bg:#0d0220;--ink:#fff;--line:#7a2fc4;--soft:#dcc4ff;--cy:#c8ff2e;--ac:#14032b;--mg:#ff2fd6;--or:#ffb02e;--card:#1a0638;--veil:#0d0220b8;--top:#0d0220cc;--orb:linear-gradient(90deg,#ff2f6e,#ff9a2e,#e6ff2e,#2effa0,#2ea8ff,#b02eff);--main:linear-gradient(#22004fa8,#22004f8c),var(--orb) 50% 50%/330px;--mink:#fff;--mglow:0 0 0 2px #fff,0 0 22px #ff2fd6a0;--rad:22px;--board:#0d022040;--lane:#ffffff30;--hl:#fff;--tap:none;--tapb:#0000;--tapg:#0000;--hold:none;--holdb:#0000;--holdg:#0000;--rail:#fff;--ht:#3a0070;--fill:#fff;--flash:#ffffff70;--tr:0;--title:linear-gradient(100deg,#ff5fa8,#ffb52e 25%,#f2ff3e 42%,#3effa8 58%,#4ec4ff 76%,#d06bff)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
@@ -37,6 +38,17 @@ body{color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;-webkit-user-sel
 [data-theme=rock]{--ht:#8d1408}
 [data-theme=cyber]{--ht:#5cf2ff}
 [data-theme=fantasy]{--ht:#5c1212}
+/* «ЛСД»: замість плиток круглі фрактали, довгі тягнуть за собою світляний шлейф */
+[data-theme=acid] .tile{overflow:visible}
+.orb{position:absolute;left:50%;top:50%;width:var(--od);height:var(--od);margin:calc(var(--od)/-2) 0 0 calc(var(--od)/-2);border-radius:50%;overflow:hidden;background:var(--orb) 50%/cover;box-shadow:0 0 0 3px #fff,0 0 0 6px #0d0220,0 0 20px 6px var(--oc,#ff2fd6);will-change:transform}
+.orb img{position:absolute;left:50%;top:50%;max-width:none;will-change:transform}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,#ffffffb0,#fff0 34%),radial-gradient(circle,#fff0 58%,#0d0220a0)}
+.hold .orb{top:auto;bottom:calc(var(--th)/2 - 2px);margin-bottom:calc(var(--od)/-2)}
+[data-theme=acid] .hold u{left:50%;width:calc(var(--od)*.46);margin-left:calc(var(--od)*-.23);top:calc(var(--th)*.32);bottom:calc(var(--th)/2);border-radius:99px 99px 0 0;border:3px solid #fff;border-bottom:0;background:linear-gradient(#ff2f6e,#ff9a2e,#e6ff2e,#2effa0,#2ea8ff,#b02eff) 0 0/100% 260px;opacity:.92}
+[data-theme=acid] .hold u::before,[data-theme=acid] .hold s{display:none}
+[data-theme=acid] .hold i{left:calc(50% - var(--od)*.13);right:calc(50% - var(--od)*.13);border-radius:99px;z-index:1}
+[data-theme=acid] .hold em{bottom:calc(var(--th)/2 + var(--od)*.5 + 10px);z-index:2}
+[data-theme=acid] #slip{border-radius:50%;height:auto!important;aspect-ratio:1}
 .tile.bad{background:#ff1f3d;border-color:#fff}
 [data-theme=cat] .tile:not(.hold){background:var(--paw) 50% 14px/62% auto no-repeat,var(--tap)}
 [data-theme=fantasy] .tile:not(.hold):not(.bad){background:var(--rune) 50% 50%/auto 58% no-repeat,var(--tap)}
@@ -82,9 +94,9 @@ li small{color:var(--soft);font-size:14px}
 .row>*{flex:1}
 fieldset{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:var(--rad)}
 #mode label{padding:10px 2px}
-#fog{--w:color-mix(in srgb,var(--bg) 78%,var(--soft));position:absolute;inset:0;display:none;pointer-events:none;background:radial-gradient(60% 9% at 18% 47%,var(--w),#0000),radial-gradient(52% 8% at 62% 45%,var(--w),#0000),radial-gradient(48% 9% at 100% 48%,var(--w),#0000),radial-gradient(70% 12% at 30% 68%,color-mix(in srgb,var(--w) 85%,var(--soft)),#0000),radial-gradient(60% 10% at 90% 84%,color-mix(in srgb,var(--w) 88%,var(--soft)),#0000),linear-gradient(#0000 38%,var(--w) 53%,color-mix(in srgb,var(--bg) 92%,var(--soft)))}
-[data-m="4"] #fog{display:block}
-[data-m="4"] #line{z-index:1}
+#veil{position:absolute;inset:0}
+/* «Туман»: плитки розчиняються, під ними видно фрактал */
+[data-m="4"] #veil{-webkit-mask-image:linear-gradient(#000 38%,#0000 55%);mask-image:linear-gradient(#000 38%,#0000 55%)}
 #lap{position:absolute;left:0;right:0;top:100%;text-align:center;font-size:14px;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 8px var(--bg)}
 fieldset label{position:relative;text-align:center;border-radius:max(0px,calc(var(--rad) - 3px));padding:12px 2px;font-weight:500;font-size:15px;cursor:pointer}
 fieldset input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
@@ -141,6 +153,12 @@ li.hd.hd{border:0;background:none;box-shadow:none;font-weight:500;color:var(--so
 [data-theme=piano] .stars .on{fill:#111113;filter:none}
 [data-theme=fantasy] h1{font-size:clamp(38px,11vw,64px);line-height:1}
 [data-theme=fantasy] h2{font-size:26px}
+#trip{position:fixed;inset:0;overflow:hidden;display:none}
+[data-theme=acid] #trip:not([hidden]){display:block}
+#trip img{position:absolute;max-width:none;will-change:transform}
+#trip canvas{position:absolute;inset:0;width:100%;height:100%}
+[data-theme=acid] h1{font-size:clamp(34px,10.4vw,64px);font-weight:400;line-height:1;filter:drop-shadow(0 0 1px #0d0220) drop-shadow(0 2px 0 #0d0220) drop-shadow(0 0 8px #0d0220)}
+[data-theme=acid] h2,[data-theme=acid] .num{font-weight:400}
 [data-theme=piano] h1{filter:none;font-size:clamp(32px,9vw,54px)}
 [data-theme=piano] .panel{box-shadow:0 -3px 0 #0b0b0d,0 -12px 30px #0008}
 [data-theme=rock]{--q:#ffb347}
@@ -155,6 +173,11 @@ button:active,.up:active{transform:scale(.97)}
 .pill{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(18px + var(--st));pointer-events:auto;border-radius:max(var(--rad),0px);background:color-mix(in srgb,var(--bg) 72%,transparent);padding:10px 14px;font-size:15px}
 #menu{grid-template-rows:minmax(200px,38%) minmax(0,1fr)}
 .panel{position:relative;border:0;border-radius:calc(var(--rad)*2) calc(var(--rad)*2) 0 0;padding-top:22px;background:linear-gradient(var(--card),var(--bg) 220px);box-shadow:inset 0 1.5px 0 var(--mg),0 -16px 40px #0007}
+[data-theme=acid] .panel{background:linear-gradient(#1a0638d9,#0d0220bf 220px)}
+[data-theme=acid] .card{background:linear-gradient(#1a0638eb,#0d0220f2 60%),var(--orb) 50%/760px}
+[data-theme=acid] .main{text-shadow:0 0 4px #22004f,0 1px 3px #22004f,0 0 10px #22004f}
+[data-theme=acid] li .art{border-radius:50%}
+[data-theme=acid] li .art img{border-radius:50%}
 [data-theme=cat] .panel{box-shadow:inset 0 2px 0 #fff,0 -12px 34px #7a4f9640}
 .up{min-height:64px}
 .sec{font-size:19px;margin:24px 0 10px}
@@ -193,6 +216,7 @@ fieldset label:has(:checked){box-shadow:inset 0 1px 0 #ffffff90,0 3px 10px #0005
 #themes label{background:var(--up);border-color:var(--rim)}
 #themes label:has(:checked){border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 6px 18px color-mix(in srgb,var(--cy) 35%,transparent)}
 #themes canvas{height:88px;object-fit:cover}
+#themes label:last-child:nth-child(odd){grid-column:1/-1}
 .grp{display:grid;gap:14px;padding:16px;margin:0 -8px;border:1px solid var(--rim);border-radius:calc(var(--rad)*1.4);background:color-mix(in srgb,var(--ink) 4%,transparent)}
 h3{margin:0;font:600 17px/1.2 var(--f),Rubik,sans-serif}
 .grp .note{margin:-4px 0 0;color:var(--soft)}
@@ -262,8 +286,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--s
 @media(max-height:520px) and (max-width:899px){#menu{grid-template:none;grid-template-columns:2fr 3fr}h1{font-size:28px}}
 @media(prefers-reduced-motion:reduce){#viz,#fract,#glow{display:none}.card,.cover,.eq i,#res .stars svg{animation:none!important}}
 </style></head><body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<div id="board" aria-hidden="true" hidden><canvas id="fract"></canvas><canvas id="viz"></canvas><div id="glow"></div><div class="flash"></div><div class="flash"></div><div class="flash"></div><div class="flash"></div><div id="line"></div><div id="strip"></div><div id="fog"></div><div id="slip"></div><div class="burst"></div><div class="burst"></div><div class="burst"></div><div class="burst"></div></div>
+<canvas id="sky" aria-hidden="true"></canvas><div id="trip" aria-hidden="true"><img alt="" id="tripI"><canvas id="tripC"></canvas></div>
+<div id="board" aria-hidden="true" hidden><canvas id="fract"></canvas><canvas id="viz"></canvas><div id="glow"></div><div class="flash"></div><div class="flash"></div><div class="flash"></div><div class="flash"></div><div id="line"></div><div id="veil"><div id="strip"></div></div><div id="slip"></div><div class="burst"></div><div class="burst"></div><div class="burst"></div><div class="burst"></div></div>
 
 <main id="menu">
   <div id="scene"><h1>Плитки в&nbsp;ритм</h1><button class="pill" data-set><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h9v2H4zM18 6.500h2v2h-2zM4 15.500h2v2H4zM11 15.500h9v2h-9z"/><circle cx="15.500" cy="7.500" r="3"/><circle cx="8.500" cy="16.500" r="3"/></svg>Налаштування</button></div>
@@ -308,7 +332,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--s
 <div class="cover" id="set" hidden><div class="card">
   <h2>Налаштування</h2>
   <section class="grp"><h3>Стиль</h3>
-    <fieldset id="themes" aria-label="Стиль"><label><input type="radio" name="th" id="th-synth" value="synth"><canvas data-t="synth"></canvas><span>Сінтвейв</span></label><label><input type="radio" name="th" id="th-cat" value="cat"><canvas data-t="cat"></canvas><span>Котячий</span></label><label><input type="radio" name="th" id="th-rock" value="rock"><canvas data-t="rock"></canvas><span>Рок</span></label><label><input type="radio" name="th" id="th-cyber" value="cyber"><canvas data-t="cyber"></canvas><span>Кіберпанк</span></label><label><input type="radio" name="th" id="th-piano" value="piano"><canvas data-t="piano"></canvas><span>Піаніно</span></label><label><input type="radio" name="th" id="th-fantasy" value="fantasy"><canvas data-t="fantasy"></canvas><span>Фентезі</span></label></fieldset></section>
+    <fieldset id="themes" aria-label="Стиль"><label><input type="radio" name="th" id="th-synth" value="synth"><canvas data-t="synth"></canvas><span>Сінтвейв</span></label><label><input type="radio" name="th" id="th-cat" value="cat"><canvas data-t="cat"></canvas><span>Котячий</span></label><label><input type="radio" name="th" id="th-rock" value="rock"><canvas data-t="rock"></canvas><span>Рок</span></label><label><input type="radio" name="th" id="th-cyber" value="cyber"><canvas data-t="cyber"></canvas><span>Кіберпанк</span></label><label><input type="radio" name="th" id="th-piano" value="piano"><canvas data-t="piano"></canvas><span>Піаніно</span></label><label><input type="radio" name="th" id="th-fantasy" value="fantasy"><canvas data-t="fantasy"></canvas><span>Фентезі</span></label><label><input type="radio" name="th" id="th-acid" value="acid"><canvas data-t="acid"></canvas><span>ЛСД</span></label></fieldset></section>
   <section class="grp"><h3>Візуалізатор</h3>
     <label class="chk"><span>Візуалізатор<small>Без нього на тлі буде картинка</small></span><input type="checkbox" id="vizOn"></label>
     <div class="set" id="hdBox"><span>Чіткість візуалізатора</span><fieldset id="hd" aria-label="Чіткість візуалізатора" style="grid-template-columns:1fr 1fr"><label><input type="radio" name="hd" id="hd0" value="0">Авто</label><label><input type="radio" name="hd" id="hd1" value="1">Завжди Full HD</label></fieldset></div>
@@ -331,7 +355,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--s
 // де q — точка всередині дзеркальної плитки (±.75), e — розмір пікселя в цих одиницях. Рядок «//# назва, сектори, дальній шар» додає новий вид.
 // O — зсув і масштаб складання, F — його кут, J — повільні змінні, B H — баси й високі, K — світла тема, c1 c2 c3 — кольори стилю
 precision highp float;
-uniform vec2 R;uniform vec4 O,F,J;uniform vec2 Q;uniform float N,X,Z,S,B,H,K,A;uniform vec3 c1,c2,c3;
+uniform vec2 R;uniform vec4 O,F,J;uniform vec2 Q;uniform float N,X,Z,S,B,H,K,A,W;uniform vec3 c1,c2,c3;
 //#body
 //# tiles, 1, 1  — мозаїка зі складанням
 vec4 tiles(vec2 q,float e){
@@ -467,12 +491,18 @@ vec4 layer(float r,float a,float z,float m){
   m=max(1.,floor(N*m*SECT+.5));float w=3.14159/m,L=-log(r),e=abs(mod(a+X*L*2.,2.*w)-w)/w;
   return KIND(vec2(e,abs(mod(L/w*.5+z*(m/N+.3)*.75,2.)-1.))*1.5-.75,1.7/(r*R.x*w));}
 void main(){
-  vec2 u=(gl_FragCoord.xy-R*vec2(.5,.56))/R.x;float r=length(u)+1e-4,a=atan(u.y,u.x),l=log(r);
+  vec2 u=(gl_FragCoord.xy-R*vec2(.5,.56))/R.x;float m=0.,g=0.;
+  // W: +1 — режим «Туман», нижня частина тече хвилями й світиться густіше, у ній ховаються плитки; +2 — стиль «ЛСД», пливе весь екран
+  if(W>0.){if(mod(W,2.)>.5)g=smoothstep(.64,.44,gl_FragCoord.y/R.y+.03*sin(u.x*8.+Z*1.7)+.018*sin(u.x*19.-Z*2.6));m=W>1.5?max(g,.6):g;
+    vec2 q=u;for(int i=0;i<2;i++)q+=.05*sin(q.yx*vec2(11.,9.)+vec2(Z*1.3,-Z*1.7)+float(i)*2.1);u=mix(u,q,m);}
+  float r=length(u)+1e-4,a=atan(u.y,u.x),l=log(r);
   // Q.x — межа зміни видів (log радіуса): наступний росте з центру. Q.y: 1 — теперішній вид зовні межі, 0 — наступний усередині
   float x=smoothstep(-.22,.22,l+.1*sin(a*N+l*5.)-Q.x),part=mix(1.-x,x,Q.y);if(part<=0.)discard;
   vec4 c=layer(r,a+S,Z*.55,1.)*smoothstep(.03,.34,r);
   if(FAR>.5&&c.a<.96)c+=layer(r,a-S*.6,Z*.28+.5,2.)*smoothstep(.01,.2,r)*.45*(1.-c.a);
   c.rgb+=c3*(.05+.12*B)*exp(-r*5.)+mix(c1,c3,.5)*x*(1.-x)*1.1;
+  if(W>1.5){vec3 q=clamp(.55+.62*cos(6.2832*(vec3(0.,.33,.67)+l*.38-Z*.09+.13*sin(a*3.+Z*.4)+.25*c.a)),0.,1.);c.rgb=q*(.1+.1*B+1.25*max(c.r,max(c.g,c.b)));}
+  if(W>0.){float w=.5+.5*sin(u.x*7.+Z*1.1+3.*sin(u.y*6.-Z*.8));c.rgb=mix(c.rgb,c.rgb*mix(1.45,1.15,K)+mix(c2,c1,w)*(.24+.16*B)*mix(1.,.6,K),g);}
   float al=clamp(max(c.a,max(c.r,max(c.g,c.b))*.8),0.,1.)*A;gl_FragColor=vec4(min(c.rgb*A,vec3(al)),al)*part;
 }
 </script>
@@ -744,6 +774,12 @@ const DEMOS = [
    A:'0 . . 2 4 . . 3 2 . 4 . 7 . 6 4 5 . . 7 9 . 7 5 6 . 8 . 6 4 3 1', B:'7 . 9 . 11 . 9 7 7 8 9 . 11 . . 9 12 . 11 9 7 . 9 . 8 . 10 . 8 6 4 .'},
   {id:'fan3', th:'fantasy', name:'Таверна на роздоріжжі', bpm:116, root:43, sc:'mix', pr:[0,3,6,0], k:'x.......x.......', s:'....o..o....o.oo', h:'x.x.x.x.x.x.x.x.', b:'x.....x.x.....x.', arp:3, lead:'lute',
    A:'0 2 4 2 4 5 4 2 3 5 7 5 3 . 5 . 6 5 4 3 1 3 6 5 4 2 1 -1 0 . . .', B:'7 . 7 8 9 8 7 4 5 7 10 7 5 . 7 . 8 . 8 9 10 8 6 3 4 5 6 8 7 . . .'},
+  {id:'acid1', th:'acid', name:'Кислотний дощ', bpm:140, root:40, sc:'phr', pr:[0,0,1,0], k:'x...x...x...x...', s:'....x.......x...', h:'..x...x...x...x.', b:'.xxx.xxx.xxx.xxx', bk:'acid', arp:1, lead:'sq',
+   A:'0 4 7 4 1 5 7 5 0 4 7 9 8 7 5 4 1 3 5 3 8 . 7 5 4 . 3 1 0 . . .', B:'7 . 11 7 8 . 7 4 7 . 11 14 12 11 8 7 8 . 10 8 12 . 11 8 7 8 7 4 7 . . .'},
+  {id:'acid2', th:'acid', name:'Калейдоскоп', bpm:106, root:45, sc:'mix', pr:[0,0,6,3], k:'x.....x...x.....', s:'..o.o..oo..o.oo.', h:'....x.......x...', b:'x.......x.x.....', arp:3, fan:1, lead:'sitar',
+   A:'0 . 2 4 . 2 4 6 7 . 6 4 5 4 2 . 6 . 8 6 5 . 4 2 3 5 7 5 4 2 0 .', B:'7 . 9 11 9 . 7 6 7 9 11 . 13 11 9 7 6 8 10 . 8 6 . 4 5 7 9 7 5 4 2 .'},
+  {id:'acid3', th:'acid', name:'Молочні океани', bpm:88, root:43, sc:'lyd', pr:[0,1,4,0], k:'x.........x.....', s:'....x.......x..o', h:'x.x.xxx.x.x.x.xx', b:'x.....x...x.....', bk:'wob', arp:1, lead:'ther',
+   A:'4 . . 6 7 . 4 . 3 . 5 . 8 . 7 5 6 . . 4 8 . 6 . 7 . . . 4 2 0 .', B:'11 . . 9 7 . 9 . 10 . 8 . 12 . 10 8 11 . 13 . 11 . 8 . 9 . 7 . 4 . 2 .'},
   // класика, вільна від авторських прав: P — партії [права рука, ліва], Q — порядок [партія, зсув у півтонах, зсув лівої]; u — тривалість кроку в секундах
   {id:'piano1', th:'piano', name:'До Елізи', by:'Бетховен', bpm:98, u:.205, Q:['p', 'm', 'e', 'p', 'm', 'f', 'b', 'm', 'e', 'p', 'm', 'f', 'b', 'm', 'z'], P:{
     p:['E5 D#5', '. .'],
@@ -771,7 +807,7 @@ const DEMOS = [
     d:['A#4+D5 . A4+C5 A#4+D5 G4+A#4 . | A#4+D5 . A4+C5 A#4+D5 G4+A#4 . | A#4+D5 . A4+C5 A#4+D5 G4+A#4 . | A#4+D5 . A4+C5 A#4+D5 G4+A#4 .', 'G2 . D3 . G3 . | F2 . D3 . F3 . | D#2 . A#2 . D#3 . | D2 . A2 . D3 .'],
     e:['G5 . G5 G5 F5 D#5 | D5 . D5 D5 C5 A#4 | C5 . C5 C5 D5 C5 | G4 . G4 G4 A4 G4 | D4 E4 F#4 G4 A4 A#4 | C5 . A#4 . A4 .', 'C3 . G3 . D#4 . | G2 . D3 . A#3 . | C3 . G3 . D#4 . | G2 . D3 . A#3 . | D3 . . . . . | D3 . F#3 . D3 .'],
     z:['G4+A#4+D5 . . . . . . .', 'G2+D3+G3 . . . . . . .']}}];
-const SCALE = {min:[0,2,3,5,7,8,10], maj:[0,2,4,5,7,9,11], phr:[0,1,3,5,7,8,10], dor:[0,2,3,5,7,9,10], mix:[0,2,4,5,7,9,10]};
+const SCALE = {min:[0,2,3,5,7,8,10], maj:[0,2,4,5,7,9,11], phr:[0,1,3,5,7,8,10], dor:[0,2,3,5,7,9,10], mix:[0,2,4,5,7,9,10], lyd:[0,2,4,6,7,9,11]};
 function song(d) {
   const sr = 44100, st = 60/d.bpm/4, bars = d.bpm > 110 ? 42 : 32, L = Math.ceil((bars*16*st+2.5)*sr), out = new Float32Array(L), gt = new Float32Array(L), wet = new Float32Array(L), mus = new Float32Array(L);
   let q = 7+d.bpm; const rnd = () => (q = (q*16807+7)%2147483647)/2147483647, sc = SCALE[d.sc], hz = m => 440*Math.pow(2, (m-69)/12), note = k => sc[(k%7+7)%7]+12*Math.floor(k/7);
@@ -794,10 +830,13 @@ function song(d) {
   const kicks = [], kick = t => { const s0 = Math.floor(t*sr); kicks.push(s0); let ph = 0; for (let i = 0; i < 12000 && s0+i < L; i++) { const k = i/sr; ph += 2*Math.PI*(50+(d.g ? 90 : 150)*Math.exp(-k*38))/sr; out[s0+i] += (Math.sin(ph)*Math.exp(-k*11)*.75+(i < 260 ? (rnd()-.5)*.35*(1-i/260) : 0))*Math.min(1, (12000-i)/1500); } };
   const noise = (t, a, dec, hp = 1) => { const s0 = Math.floor(t*sr); let p = 0; for (let i = 0; i < sr*5/dec && s0+i < L; i++) { const x = rnd()*2-1; out[s0+i] += (x-hp*p)*.5*a*Math.exp(-i/sr*dec); p = x; } };
   const snare = t => { noise(t, d.g ? .55 : .5, d.th === 'synth' ? 11 : 17, .55); const s0 = Math.floor(t*sr); for (let i = 0; i < 7000 && s0+i < L; i++) { const k = i/sr; out[s0+i] += Math.sin(2*Math.PI*(185*k+3*(1-Math.exp(-k*50))))*Math.exp(-k*22)*.4; } };
-  const line = z => z.split(' '), A = line(d.A), B = line(d.B), box = d.lead === 'box', fan = d.th === 'fantasy';
+  const line = z => z.split(' '), A = line(d.A), B = line(d.B), box = d.lead === 'box', fan = d.th === 'fantasy' || d.fan, trippy = d.th === 'acid';
   // струна арфи чи лютні: вищі обертони гаснуть швидше
   const pluck = (t, f, a, dec) => { const s0 = Math.floor(t*sr), n = Math.min(L-s0, sr*4.5/dec|0); for (let h = 1; h <= 6 && f*h < 9000; h++) { const w = 2*Math.PI*f*h/sr, k = 2*Math.cos(w), dc = Math.exp(-dec*(.7+.45*h)/sr); let y1 = -Math.sin(w), y2 = -Math.sin(2*w), e = a*[1, .55, .38, .2, .14, .08][h-1]; for (let i = 0; i < n; i++) { const y = k*y1-y2; y2 = y1; y1 = y; e *= dc; const v = y*e*(i < 40 ? i/40 : 1)*(n-i < 800 ? (n-i)/800 : 1); out[s0+i] += v; wet[s0+i] += v*.4; } } };
   const flute = (t, len, f, a) => { const s0 = Math.floor(t*sr), n = Math.min(L-s0, Math.floor(len*sr)); let ph = 0, p = 0; for (let i = 0; i < n; i++) { const k = i/sr, vb = Math.sin(k*32)*Math.min(1, k*2.5); ph += 2*Math.PI*f*(1+.005*vb)/sr; p += .3*(rnd()*2-1-p); const e = Math.min(1, i/1300)*Math.min(1, (n-i)/1800)*a*(1+.12*vb), v = e*(Math.sin(ph)+.32*Math.sin(2*ph)+.12*Math.sin(3*ph)+p*(.1+.5*Math.exp(-k*30))); out[s0+i] += v; wet[s0+i] += v*.6; } };
+  // ситар: струна з підтяжкою й деренчанням; терменвокс: плавно ковзає від ноти до ноти
+  const sitar = (t, len, f, a) => { const s0 = Math.floor(t*sr), n = Math.min(L-s0, Math.floor((len+.5)*sr)); let ph = 0; for (let i = 0; i < n; i++) { const k = i/sr; ph += 2*Math.PI*f*(1-.045*Math.exp(-k*16)+.004*Math.sin(k*31)*Math.min(1, k*3))/sr; const v = a*Math.exp(-k*2.6)*Math.min(1, i/50)*Math.min(1, (n-i)/1500)*(Math.sin(ph+(.5+2.4*Math.exp(-k*4.5))*Math.sin(2*ph+.4))+.25*Math.sin(3.004*ph)*Math.exp(-k*2)); out[s0+i] += v; wet[s0+i] += v*.5; } };
+  let was = 0; const ther = (t, len, f, a) => { const s0 = Math.floor(t*sr), n = Math.min(L-s0, Math.floor((len+.05)*sr)), f0 = was || f; was = f; let ph = 0; for (let i = 0; i < n; i++) { const k = i/sr; ph += 2*Math.PI*(f+(f0-f)*Math.exp(-k*24))*(1+.011*Math.sin(k*35)*Math.min(1, k*4))/sr; const v = a*Math.min(1, i/900)*Math.min(1, (n-i)/2600)*(Math.sin(ph)+.3*Math.sin(2*ph)+.14*Math.sin(3*ph)); out[s0+i] += v; wet[s0+i] += v*.7; } };
   const drum = (t, f, a, dec) => { const s0 = Math.floor(t*sr), n = Math.min(L-s0, sr*4.5/dec|0); let ph = 0, p = 0; for (let i = 0; i < n; i++) { const k = i/sr; ph += 2*Math.PI*f*(1+1.1*Math.exp(-k*32))/sr; p += .35*(rnd()*2-1-p); out[s0+i] += a*(Math.sin(ph)*Math.exp(-k*dec)+p*.7*Math.exp(-k*45))*Math.min(1, i/30)*Math.min(1, (n-i)/900); } };
   for (let b = 0; b < bars; b++) {
     const T = b*16*st, i = b%4, c = d.pr[i], u = b/bars, intro = b < 4, brk = b >= bars/2 && b < bars/2+4, end = b === bars-1, two = b >= bars/2+4 && Math.floor(b/4)%2 === 1 || !intro && b < bars/2 && Math.floor(b/4)%3 === 2, full = !intro && !brk && !end;
@@ -815,14 +854,16 @@ function song(d) {
       if (d.g && !(brk && s%8)) { const g = d.g[s]; if (g === 'X') { let e = 1; while (s+e < 16 && d.g[s+e] === '.') e++; for (const n of [R, R+7, R+12]) voice(gt, t, (brk ? 8 : e)*st*.97, hz(n), .42, {cut:5200}); } else if (g === 'x') for (const n of [R, R+7]) voice(gt, t, st*.8, hz(n), .5, {cut:2200, env:.9, dec:32, sus:.1}); }
       if (d.arp && !(s&1) && (full || brk || intro)) { const n = tri[[0,1,2,1,2,0,1,2][s>>1]]+12; d.arp === 3 ? pluck(t, hz(n), .13, 3) : d.arp === 2 ? s%4 === 2 && bell(t, hz(n), .09, 9) : voice(two ? mus : wet, t, st*1.7, hz(n), .07, {cut:3200, env:.8, dec:14, sq:1}); }
       if (!(s&1) && !(intro && b < 2 && !box)) { const m = two ? B : A, j = i*8+(s>>1), v = m[j]; if (v !== '.') { let e = 1; while (j+e < 32 && m[j+e] === '.') e++; const n = d.root+note(+v)+(d.g ? 24 : box ? 24 : 24), f = hz(n), len = Math.min(e*2*st*.96, 1.6);
-        if (d.lead === 'flute') flute(t, len, f, .26); else if (d.lead === 'lute') pluck(t, f, .36, 3.4); else if (box) bell(t, f, .3, 4.5); else for (const [o, a] of [[out, d.g ? .15 : .2], [wet, .11]]) voice(o, t, len, f, a, {sq:d.lead === 'sq' ? 1 : 0, cut:d.g ? 4200 : d.lead === 'horn' ? 2300 : 3600, env:.45, dec:7, vib:e > 1 ? .006 : 0, det:d.g ? .002 : .005, res:.4}); } }
+        if (d.lead === 'flute') flute(t, len, f, .26); else if (d.lead === 'sitar') sitar(t, len, f, .3); else if (d.lead === 'ther') ther(t, len, f, .27); else if (d.lead === 'lute') pluck(t, f, .36, 3.4); else if (box) bell(t, f, .3, 4.5); else for (const [o, a] of [[out, d.g ? .15 : .2], [wet, .11]]) voice(o, t, len, f, a, {sq:d.lead === 'sq' ? 1 : 0, cut:d.g ? 4200 : d.lead === 'horn' ? 2300 : 3600, env:.45, dec:7, vib:e > 1 ? .006 : 0, det:d.g ? .002 : .005, res:.4}); } }
     }
   }
   // гітара: перевантаження й «кабінет»
   if (d.g) { let l1 = 0, l2 = 0, h = 0; for (let i = 0; i < L; i++) { let v = Math.tanh(gt[i]*5); l1 += .38*(v-l1); l2 += .38*(l1-l2); h += .013*(l2-h); out[i] += (l2-h)*.36; } }
   // бас і підклад пригинаються під бочку
   let ki = 0, last = -1e9; kicks.sort((a, b) => a-b); for (let i = 0; i < L; i++) { while (ki < kicks.length && kicks[ki] <= i) last = kicks[ki++]; out[i] += mus[i]*(1-(d.g || box || fan ? .25 : .6)*Math.exp(-(i-last)/sr*13)); }
-  const D = Math.round(3*st*sr); for (let i = 0; i < L; i++) { const e = i >= D ? wet[i-D]*.45 : 0; out[i] += wet[i]*.35+e*.8; wet[i] += e; }
+  const D = Math.round(3*st*sr); for (let i = 0; i < L; i++) { const e = i >= D ? wet[i-D]*(trippy ? .6 : .45) : 0; out[i] += wet[i]*.35+e*.8; wet[i] += e; }
+  // повільний фленжер: звук ніби обертається довкола голови
+  if (trippy) for (let i = L-1; i > 400; i--) { const z = sr*(.0026+.0021*Math.sin(i/sr*.75)), j = Math.floor(z), q = z-j; out[i] = out[i]*.82+(out[i-j]*(1-q)+out[i-j-1]*q)*.5; }
   let m = 0; for (let i = 0; i < L; i++) { out[i] = Math.tanh(out[i]*1.05); m = Math.max(m, Math.abs(out[i])); } const g = .95/m; for (let i = 0; i < L; i++) out[i] *= g*Math.min(1, (L-i)/sr);
   return {data:out, sr};
 }
@@ -876,6 +917,24 @@ function synth(d) {
   for (let i = 0; i < out.length; i++) out[i] = Math.tanh(out[i]*1.1);
   return {data: out, sr};
 }
+// ---- стиль «ЛСД»: фрактальні диски ----
+// Диск повторює себе щоразу меншим у s разів, тож збільшення від 1/s до 1 з поворотом f виглядає нескінченним польотом углиб.
+// n — пелюстки, X — закрут, g — кут складання, k — масштаб, h — початковий колір, w — розмах кольорів
+const ORB = [[5, .3, .55, 1.3, 0, 1], [4, -.2, .9, 1.35, .33, .8], [6, .35, .3, 1.25, .6, 1.1], [3, .1, 1.15, 1.3, .15, .9], [6, -.4, .7, 1.3, .8, 1], [5, -.3, .2, 1.35, .5, 1.2], [4, .4, 1.35, 1.3, .95, .7], [5, -.15, .42, 1.4, .72, 1.3]];
+const orbZoom = o => ({s:Math.exp(2*Math.PI/o[0]), f:o[1]*2*Math.PI/o[0]});
+function orbPixels(o, w, h, cx = w/2, cy = h/2, R = w/2) {
+  const [n, X, g, k, h0, hw] = o, out = new Uint8ClampedArray(w*h*4), a = Math.PI/n, P = 2*Math.PI/n, c = Math.cos(g), s = Math.sin(g), T = 2*Math.PI;
+  for (let j = 0, q = 0; j < h; j++) for (let i = 0; i < w; i++, q += 4) {
+    const u = (i+.5-cx)/R, v = (j+.5-cy)/R, L = -.5*Math.log(u*u+v*v+1e-7), A = Math.atan2(v, u)+X*L; let e = A%(2*a); if (e < 0) e += 2*a; let d = L/P*2%2; if (d < 0) d += 2;
+    const E = Math.abs(e-a)/a, Y = Math.abs(d-1); let x = E-.5, y = Y-.5, t = 9;
+    for (let r = 0; r < 2; r++) { x = Math.abs(x)-.27; y = Math.abs(y)-.2; const b = (c*x+s*y)*k; y = (c*y-s*x)*k; x = b; t = Math.min(t, x*x+y*y); }
+    // чисті кольорові смуги навколо «очок», між смугами темний контур, у серці очка біле світло
+    t = Math.sqrt(t); const hue = (h0+hw*(t*1.6+.4*E*E-.18*Math.cos(Y*Math.PI)))*T, l = Math.sin(t*20), B = 1-.8*Math.exp(-l*l*14), W = Math.max(0, .1-t)*8;
+    const col = q => Math.max(0, Math.min(1, .56+.62*Math.cos(hue+q)))*B+W;
+    out[q] = 255*col(0); out[q+1] = 255*col(2.09); out[q+2] = 255*col(4.19); out[q+3] = 255;
+  }
+  return out;
+}
 </script>
 <script>
 {
@@ -891,7 +950,7 @@ const LIFE = 0, CLASSIC = 1, RUSH = 2, ZEN = 3, FOG = 4, SOLO = 5, MODES = [
   {k:':c', name:'Класичний', note:'Пропущена плитка або натиск повз неї, і пісня починається спочатку.'},
   {k:':r', name:'Розгін', note:'Кожні кілька секунд музика й плитки разом стають швидшими, аж до ×2. Протримайся якнайдовше.'},
   {k:':z', name:'Дзен', note:'Без життів, балів і програшу. Просто грай улюблену пісню.'},
-  {k:':f', name:'Туман', note:'Плитки ховаються в тумані перед лінією. Довірся ритму. П’ять життів.'},
+  {k:':f', name:'Туман', note:'Плитки розчиняються у фракталі перед лінією. Довірся ритму. П’ять життів.'},
   {k:':o', name:'Один палець', note:'Плитки лише по одній, встигнеш однією рукою. П’ять життів.'}];
 // ---- збереження ----
 const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }};
@@ -916,7 +975,8 @@ const covers = {};
 function cover(c, s, cy = .5, R = .74) {
   const x = c.getContext('2d'), w = c.width, h = c.height, st = getComputedStyle(document.documentElement), v = k => st.getPropertyValue(k).trim(), th = opt.th;
   let q = 2166136261; for (const ch of s.id+s.name) q = Math.imul(q^ch.charCodeAt(0), 16777619); const rnd = () => { q = Math.imul(q^q>>>15, 2246822519)+0x9e3779b9|0; return ((q^q>>>13)>>>0)/4294967296; }; rnd();
-  const P = {synth:['#ff3fa8','#ffb050','#38c8ff','#7a3cff','#ff6b5c'], cat:['#ff9ec8','#ffd98a','#8fd0ff','#c7a6ff','#ffb3a0'], rock:['#ff4a2e','#ffb347','#e8dcc8','#8d1408','#ff7a30'], cyber:['#fcee0a','#00e5ff','#ff2a55','#0a7f9c','#7dffcf'], piano:['#111113','#ffffff','#77777c','#2c2c30','#d4d4d2'], fantasy:['#9db2c2','#d2ab66','#4a555f','#8e2420','#d8d4c8']}[th], o = Math.floor(rnd()*5), C = i => P[(o+i)%5];
+  if (th === 'acid') { const o = ORB[Math.floor(rnd()*8)].slice(); o[4] = rnd(); o[2] += (rnd()-.5)*.25; const k = Math.min(1, 460/w), a = Math.round(w*k), b = Math.round(h*k), t = orbCanvas(o, a, b, a/2, b*cy, Math.max(a, b)*(w > h ? .55 : .62)); x.globalAlpha = 1; x.drawImage(t, 0, 0, w, h); return; }
+  const P = {synth:['#ff3fa8','#ffb050','#38c8ff','#7a3cff','#ff6b5c'], cat:['#ff9ec8','#ffd98a','#8fd0ff','#c7a6ff','#ffb3a0'], rock:['#ff4a2e','#ffb347','#e8dcc8','#8d1408','#ff7a30'], cyber:['#fcee0a','#00e5ff','#ff2a55','#0a7f9c','#7dffcf'], piano:['#111113','#ffffff','#77777c','#2c2c30','#d4d4d2'], fantasy:['#9db2c2','#d2ab66','#4a555f','#8e2420','#d8d4c8'], acid:['#ff2fd6','#c8ff2e','#2ea8ff','#ff9a2e','#2effa0']}[th], o = Math.floor(rnd()*5), C = i => P[(o+i)%5];
   const g = x.createLinearGradient(0, 0, w*.6, h); g.addColorStop(0, th === 'cat' || th === 'piano' ? '#fff' : C(3)); g.addColorStop(1, th === 'cat' ? C(3) : th === 'piano' ? '#a9a9ac' : v('--bg')); x.globalAlpha = 1; x.fillStyle = v('--bg'); x.fillRect(0, 0, w, h); x.globalAlpha = th === 'cat' || th === 'piano' ? 1 : .75; x.fillStyle = g; x.fillRect(0, 0, w, h); x.globalAlpha = 1;
   const n = 5+Math.floor(rnd()*5), sh = .62+rnd()*.12, tw = (rnd()-.5)*.9, fat = .75+rnd()*.5, X = w/2, Y = h*cy; let r = Math.max(w, h)*R;
   for (let i = 0; i < 9 && r > 4; i++, r *= sh) for (let k = 0; k < n; k++) {
@@ -932,7 +992,7 @@ function cover(c, s, cy = .5, R = .74) {
 }
 function coverUrl(s) { const k = s.id+opt.th; if (!covers[k]) { const c = document.createElement('canvas'); c.width = c.height = 168; cover(c, s); covers[k] = c.toDataURL('image/jpeg', .9); } return covers[k]; }
 function list() {
-  const NAME = {synth:'Сінтвейв', cat:'Котячий', rock:'Рок', cyber:'Кіберпанк', piano:'Піаніно', fantasy:'Фентезі'}, mine = songs.filter(s => !s.demo), own = songs.filter(s => s.th === opt.th), rest = Object.keys(NAME).flatMap(t => t === opt.th ? [] : songs.filter(s => s.th === t));
+  const NAME = {synth:'Сінтвейв', cat:'Котячий', rock:'Рок', cyber:'Кіберпанк', piano:'Піаніно', fantasy:'Фентезі', acid:'ЛСД'}, mine = songs.filter(s => !s.demo), own = songs.filter(s => s.th === opt.th), rest = Object.keys(NAME).flatMap(t => t === opt.th ? [] : songs.filter(s => s.th === t));
   const head = t => { const li = document.createElement('li'); li.className = 'hd'; li.textContent = t; return li; };
   const all = [...mine, ...own, ...rest], rows = all.map(s => {
     const li = document.createElement('li'), b = document.createElement('button'), n = Math.max(0, ...[0,1,2].flatMap(d => MODES.map(m => bestOf[s.id+':'+d+m.k]?.st || 0)));
@@ -983,6 +1043,7 @@ async function openSong(s) {
       if (s.an?.v !== 4) { s.an = await listen(s.buf); if (!s.demo && !s.raw) await idb('readwrite', o => o.put({id:s.id, name:s.name, size:s.size, an:s.an})); }
     }
   } catch (e) { console.error(e); return fail('Не вдалося відкрити цю мелодію. Спробуй завантажити файл ще раз.'); }
+  if (opt.th === 'acid') await orbsReady();
   while (FR?.on && opt.viz && !calm && FR.warm()) await sleep();   // фрактали, які не встигли підготуватися в меню
   show('load', false); cur = s; $('sName').textContent = s.name; cover($('sArt'), s, .46, .62); info(); show('song'); $('play').focus({preventScroll:true});
 }
@@ -1060,7 +1121,7 @@ function size() {
 // ---- плитки на стрічці ----
 function mount(n) {
   const len = n.h ? D(n.t+n.h)-D(n.t) : 0, h = Math.round(G.th+len)-4, e = !n.h && pool.tap?.pop() || Object.assign(document.createElement('div'), {className: n.h ? 'tile hold' : 'tile'}); n.len = len;
-  if (!e.isConnected) { e.style.width = LW-6+'px'; e.style.height = h+'px'; if (n.h) { e.innerHTML = '<i></i><u></u><s></s>'+(G.hints-- > 0 ? '<em>тримай</em>' : ''); } strip.append(e); }
+  if (!e.isConnected) { e.style.width = LW-6+'px'; e.style.height = h+'px'; if (n.h) { e.innerHTML = '<i></i><u></u><s></s>'+(G.hints-- > 0 ? '<em>тримай</em>' : ''); } strip.append(e); if (opt.th === 'acid') orb(e, n); }
   e.style.transform = `translate3d(${n.l*LW+3}px,${hitY+G.th/2-D(n.t)-h-2}px,0)`; e.style.opacity = n.st === 3 ? .25 : 1; n.el = e; live.add(n);
 }
 function drop(n) { const e = n.el; if (!e) return; n.el = null; live.delete(n); e.getAnimations({subtree:true}).forEach(a => a.cancel()); if (n.h) return e.remove(); e.className = 'tile'; e.style.opacity = 0; e.style.transform = 'translate3d(-2000px,0,0)'; (pool.tap ??= []).push(e); }
@@ -1156,7 +1217,7 @@ function down(l, id, x, y, stamp) {
   } else pop(n, clamp(hitY-D(n.t)+D(t), 60, H-40));
   hud();
 }
-function pop(n, y) { fx(n.el, [{opacity:1}, {opacity:0}], 150, 'forwards'); const b = bursts[n.l]; b.style.top = y+'px'; if (!calm) fx(b, [{opacity:1, transform:'scale(.5)'}, {opacity:0, transform:'scale(1.5)'}], 280); }
+function pop(n, y) { const o = n.el.querySelector('.orb'); if (o && !calm) fx(o, [{transform:'scale(1)'}, {transform:'scale(1.9) rotate(50deg)'}], 260); fx(n.el, [{opacity:1}, {opacity:0}], o ? 260 : 150, 'forwards'); const b = bursts[n.l]; b.style.top = y+'px'; if (!calm) fx(b, [{opacity:1, transform:'scale(.5)'}, {opacity:0, transform:'scale(1.5)'}], 280); }
 function endHold(n) { if (n.st !== 2) return; n.st = 1; n.at = model(); const t = clamp(model(), n.t1, n.t+n.h), k = (t-n.t1)/Math.max(.05, n.t+n.h-n.t1); G.sc += Math.round(k*Math.min(3, 1+n.h)); if (n.el) pop(n, hitY); hud(); }
 function up(id) { const n = held.get(id); if (n) { held.delete(id); endHold(n); } }
 function step(ts) {
@@ -1214,6 +1275,7 @@ const halo = (x, a, b, r, c) => { const k = x.createRadialGradient(a, b, 0, a, b
 function blocks(x, cx, y, w, tap, hold, r) { [[-1.75, -1.5, 1.5, 0], [-.58, -.62, 1.5, 0], [.58, -1.9, 2.6, 1], [1.75, -.95, 1.5, 0]].forEach(([dx, dy, h, m]) => { const c = m ? hold : tap, a = cx+dx*w*1.05-w/2, t = y+dy*w*1.15; x.shadowColor = c[3]; x.shadowBlur = 18; x.fillStyle = grad(x, t, t+h*w, c[0], c[1]); x.beginPath(); x.roundRect(a, t, w, h*w, r); x.fill(); x.shadowBlur = 0; x.strokeStyle = c[2]; x.lineWidth = 2; x.stroke(); }); }
 // b — видима ділянка сцени, hz — горизонт, cx — центр композиції, menu — заставка чи гра
 const ART = {
+  acid(x, W, H, b, hz, cx, menu) { const k = Math.min(1, 420/Math.max(W, H)), w = Math.ceil(W*k), h = Math.ceil(H*k); x.imageSmoothingQuality = 'high'; x.drawImage(orbCanvas(ORB[5], w, h, cx*k, (b.top+b.height*.42)*k, Math.max(b.width, b.height)*.62*k), 0, 0, W, H); if (menu) shrooms(x, W, b); else { x.fillStyle = '#0d022099'; x.fillRect(0, 0, W, H); } },
   piano(x, W, H, b, hz, cx, menu) {
     // лакована кришка з м'яким світлом, під нею клавіатура
     const bt = b.top+b.height, ky = menu ? b.top+b.height*.47 : H*.5, wn = Math.max(7, Math.round(b.width/(menu ? 50 : 62))), w = b.width/wn, kh = (menu ? bt : H)-ky;
@@ -1324,7 +1386,7 @@ function kitten(x, px, py, k) {   // кошеня в навушниках; (px, 
 }
 function art() {
   const c = $('sky'), q = Math.min(1.5, devicePixelRatio || 1), menu = !G; c.width = W*q; c.height = H*q; const x = c.getContext('2d', {alpha:false}); x.scale(q, q);
-  if (!menu && opt.viz && !calm) { x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg'); return x.fillRect(0, 0, W, H); }   // у грі на тлі лише візуалайзер
+  trip(menu); if (!menu && opt.viz && !calm) { x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg'); return x.fillRect(0, 0, W, H); }   // у грі на тлі лише візуалайзер
   const r = menu && $('scene').getBoundingClientRect(), b = r && r.width ? {left:r.left, width:r.width, top:r.top, height:r.height} : {left:0, width:W, top:0, height:H};
   ART[opt.th](x, W, H, b, b.top+b.height*(menu ? .74 : .56), b.left+b.width*(menu && b.width < 700 ? .66 : .5), menu);
 }
@@ -1334,7 +1396,7 @@ const VW = 128, VH = 48, viz = $('viz'), vx = viz.getContext('2d'); viz.width = 
 // рівень 0 — Full HD: 1080 пікселів по короткій стороні
 const AREA = [0, 12e5, 640e3, 360e3, 180e3, 90e3, 40e3], LOW = AREA.length-1, frSave = store.get('tiles.fr4', {lv:3, top:0});
 // c — ближній колір, дальній, сяйво; k — форма (0 куби, 1 кулі); n — скільки пелюсток; f — межі кутів складання
-const VIZ = {synth:{at:[.16, .52], c:['#ff4fc4', '#5a4bff', '#ffc45c'], k:0, n:[5, 6, 8], f:[.25, .65, .15, .5], a:.82}, cat:{at:[.16, .52], c:['#ff9fcb', '#8fbcff', '#ffb870'], k:1, n:[3, 5, 6], f:[.3, .75, .2, .55], a:.9}, rock:{at:[.16, .52], c:['#ff4a1e', '#a3180a', '#ffb35c'], k:0, n:[6, 8, 10], f:[.1, .5, .35, .75], a:.75, wave:1}, cyber:{at:[.16, .52], c:['#00e5ff', '#0f5f86', '#fcee0a'], k:0, n:[4, 6, 8], f:[-.08, .1, .6, .95], a:.8, mirror:1}, piano:{at:[.16, .52], c:['#c4c4c8', '#85858c', '#ffffff'], k:1, n:[5, 6, 8], f:[.2, .7, .2, .55], a:.85}, fantasy:{at:[.16, .52], c:['#8199ab', '#3a4753', '#d98f3a'], k:1, n:[5, 6, 8], f:[.2, .6, .25, .6], a:.62}};
+const VIZ = {synth:{at:[.16, .52], c:['#ff4fc4', '#5a4bff', '#ffc45c'], k:0, n:[5, 6, 8], f:[.25, .65, .15, .5], a:.82}, cat:{at:[.16, .52], c:['#ff9fcb', '#8fbcff', '#ffb870'], k:1, n:[3, 5, 6], f:[.3, .75, .2, .55], a:.9}, rock:{at:[.16, .52], c:['#ff4a1e', '#a3180a', '#ffb35c'], k:0, n:[6, 8, 10], f:[.1, .5, .35, .75], a:.75, wave:1}, cyber:{at:[.16, .52], c:['#00e5ff', '#0f5f86', '#fcee0a'], k:0, n:[4, 6, 8], f:[-.08, .1, .6, .95], a:.8, mirror:1}, piano:{at:[.16, .52], c:['#c4c4c8', '#85858c', '#ffffff'], k:1, n:[5, 6, 8], f:[.2, .7, .2, .55], a:.85}, acid:{at:[.16, .52], c:['#ff2fd6', '#2ea8ff', '#e6ff2e'], k:0, n:[5, 6, 8], f:[.2, .7, .2, .55], a:.86}, fantasy:{at:[.16, .52], c:['#8199ab', '#3a4753', '#d98f3a'], k:1, n:[5, 6, 8], f:[.2, .6, .25, .6], a:.62}};
 // «Розгін»: що швидше грає пісня, то гарячіші кольори. Палітри йдуть після звичайної, остання — на найбільшій швидкості
 const HOT = {
   synth:[['#ff3f7f','#9a3bff','#ffd05c'], ['#ff7a2e','#e0248f','#ffe66c'], ['#ffc02e','#ff2f4f','#fff3a0'], ['#3df0ff','#ff2fd0','#ffffff']],
@@ -1345,7 +1407,9 @@ const HOT = {
   fantasy:[['#9a8f9c','#5a3a40','#e89a3a'], ['#b8705a','#6a2420','#f3ac40'], ['#d8602e','#8e1a16','#ffc45c'], ['#ffa23a','#c2200f','#ffe9a0']]};
 const rgb = x => [1, 3, 5].map(j => parseInt(x.slice(j, j+2), 16)/255);
 let heat = 0, surge = 0;   // heat: 0 — звичайна швидкість, 1 — подвійна; surge — короткий ривок у мить пришвидшення
-const tint = () => { const p = [VIZ[opt.th].c, ...HOT[opt.th]], x = clamp(heat, 0, 1)*4, i = Math.min(3, Math.floor(x)); return p[i].map((c, j) => { const a = rgb(c), b = rgb(p[i+1][j]); return a.map((v, q) => v+(b[q]-v)*(x-i)); }); };
+// «ЛСД»: кольори весь час пливуть по колу веселки
+const wheel = h => [0, .33, .67].map(q => clamp(.52+.62*Math.cos(2*Math.PI*(h+q)), 0, 1));
+const tint = () => { if (opt.th === 'acid') return [0, .37, .62].map(q => wheel(geneT*.045+heat*.5+q)); const p = [VIZ[opt.th].c, ...HOT[opt.th]], x = clamp(heat, 0, 1)*4, i = Math.min(3, Math.floor(x)); return p[i].map((c, j) => { const a = rgb(c), b = rgb(p[i+1][j]); return a.map((v, q) => v+(b[q]-v)*(x-i)); }); };
 let ana = null, vf = null, vt = null, vlast = 0, vtick = 0, goal = [0, 0, 0], bass = 0, mid = 0, high = 0, fly = 0, spin = 0, vfill = null; const peak = new Float32Array(32);
 // види фракталів беруться з fractals.glsl
 const GLSL = $('glsl').textContent, [glHead, glRest] = GLSL.split('//#body\n'), [glBody, glMain] = glRest.split('//#main\n');
@@ -1373,7 +1437,7 @@ const FR = (() => {
   const alloc = (o, w, h) => { o.w = w; o.h = h; gl.bindTexture(gl.TEXTURE_2D, o.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, o.b); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, o.t, 0); gl.bindTexture(gl.TEXTURE_2D, null); };
   // програма виду; перше малювання одного пікселя змушує відеочип підготувати її повністю, щоб у грі не було затримки
   const get = k => { const q = KINDS[k]; if (q.p === undefined) { const p = program(vs, q.code); if (gl.isContextLost()) return null; q.p = gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; if (!q.p) { console.error('фрактал', q.name, gl.getShaderInfoLog(gl.getAttachedShaders(p)[1])); return null; }
-    q.U = spots(p, ['R','O','F','J','Q','N','X','Z','S','B','H','K','A','c1','c2','c3']); gl.useProgram(p); if (!buf[0].w) alloc(buf[0], 1, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, buf[0].b); gl.viewport(0, 0, 1, 1); fill(); buf[0].at = null; } return q.p; };
+    q.U = spots(p, ['R','O','F','J','Q','N','X','Z','S','B','H','K','A','W','c1','c2','c3']); gl.useProgram(p); if (!buf[0].w) alloc(buf[0], 1, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, buf[0].b); gl.viewport(0, 0, 1, 1); fill(); buf[0].at = null; } return q.p; };
   let S, cam, colors = [];   // стан кадру, який зараз малюється
   const paint = (k, side) => {
     if (!KINDS[k].p) k = KINDS.findIndex(q => q.p); if (k < 0) return; const {p, U} = KINDS[k]; gl.useProgram(p);
@@ -1404,7 +1468,7 @@ const FR = (() => {
     begin() {
       const g = gene(), q = kinds(); get(q[0]); if (q[2] >= -8) get(q[1]);   // готувати треба до малювання: get() перемикає полотно
       const x = g[0]+mid*.05, N = Math.max(3, Math.round(g[7]*.6)), v = VIZ[opt.th]; colors = tint(); cam = {z:fly, S:Math.sin(spin)*1.2, X:g[6], N, k:q[0]};
-      S = {a:q[0], b:q[1], edge:q[2], set:[-1, -1], v4:{F:[Math.cos(x), Math.sin(x), 0, 0], O:[g[3]-.05*bass, g[4]-.04*mid, 0, g[2]], J:[q[3], q[4], Math.sin(geneT*.11), Math.cos(geneT*.083)]}, v1:{X:g[6], N, A:Math.min(1, v.a*g[8]*(1+heat*.12+surge*.15)), Z:fly, S:cam.S, B:Math.min(1.3, bass+surge*.5), H:high, K:v.k}};
+      S = {a:q[0], b:q[1], edge:q[2], set:[-1, -1], v4:{F:[Math.cos(x), Math.sin(x), 0, 0], O:[g[3]-.05*bass, g[4]-.04*mid, 0, g[2]], J:[q[3], q[4], Math.sin(geneT*.11), Math.cos(geneT*.083)]}, v1:{X:g[6], N, A:Math.min(1, v.a*g[8]*(1+heat*.12+surge*.15)), Z:fly, S:cam.S, B:Math.min(1.3, bass+surge*.5), H:high, K:v.k, W:(opt.m === FOG && G ? 1 : 0)+(opt.th === 'acid' ? 2 : 0)}};
     }};
   c.addEventListener('webglcontextlost', e => { e.preventDefault(); f.lost = true; });   // preventDefault просить браузер повернути відеопам'ять
   c.addEventListener('webglcontextrestored', () => { if (!init()) { f.on = false; return vizShow(); } f.lost = false; f.part = 0; f.size(); if (G) f.draw(); warmUp(); });
@@ -1480,7 +1544,7 @@ function vizTick(ts) {
   // звук слухаємо 30 разів за секунду, а рух і яскравість ведемо плавно щокадру
   if (fresh) { vlast = ts; ana.getByteFrequencyData(vf); const band = (a, z) => { let s = 0; for (let i = a; i < z; i++) s += vf[i]; return s/(z-a)/255; }; goal = [Math.min(1, Math.max(0, band(1, 6)-.4)*1.8), Math.min(1, band(8, 60)*1.4), Math.min(1, band(80, 260)*2.2)]; }
   // у «Розгоні» політ крізь фрактал прискорюється разом із піснею, а кольори плавно переходять у гарячіші
-  const R = G?.R || 1, was = heat, run = Math.pow(R, 1.6)+surge*2.5; heat += (R-1-heat)*Math.min(1, k*2.5); if (Math.abs(R-1-heat) < .002) heat = R-1; surge *= Math.exp(-k*2.2); if (!FR?.on && fresh && heat !== was) bars();
+  const R = G?.R || 1, was = heat, run = Math.pow(R, 1.6)+surge*2.5; heat += (R-1-heat)*Math.min(1, k*2.5); if (Math.abs(R-1-heat) < .002) heat = R-1; surge *= Math.exp(-k*2.2); if (!FR?.on && fresh && (heat !== was || opt.th === 'acid')) bars();
   const go = (x, y) => x+(y-x)*(1-Math.pow(y > x ? .55 : .86, dt/33)); bass = go(bass, goal[0]); mid = go(mid, goal[1]); high = go(high, goal[2]); geneT += k*(.7+mid*.6)*R; fly += k*(.35+mid*1.1+bass*1.5)*run; spin += k*(.1+mid*.25)*run;
   if (fresh) $('glow').style.opacity = Math.min(.55, bass*.5).toFixed(3);
   if (FR?.on) { FR.parts = STEPS[FR.more]; return FR.next(); }
@@ -1488,6 +1552,47 @@ function vizTick(ts) {
   vx.clearRect(0, 0, VW, VH); vx.fillStyle = vfill;
   if (v.wave) { ana.getByteTimeDomainData(vt); vx.strokeStyle = vfill; vx.lineWidth = 1.6; vx.lineJoin = 'round'; vx.beginPath(); for (let i = 0; i <= VW; i++) vx.lineTo(i, clamp(VH/2+(vt[Math.min(1023, i*4)]-128)/128*VH*.62, 1, VH-1)); vx.stroke(); return; }
   for (let i = 0; i < 32; i++) { const a = Math.floor(2*Math.pow(150, i/32)), z = Math.max(a+1, Math.floor(2*Math.pow(150, (i+1)/32))); let m = 0; for (let k = a; k < z; k++) if (vf[k] > m) m = vf[k]; const h = Math.pow(m/255, 1.7)*(1+i*.012); peak[i] = Math.max(h, peak[i]-.05); const p = Math.max(.8, Math.min(1, peak[i])*VH); v.mirror ? vx.fillRect(i*4, (VH-p)/2, 3, p) : vx.fillRect(i*4, VH-p, 3, p); }
+}
+// ---- стиль «ЛСД»: круглі плитки й заставка ----
+function orbCanvas(o, w, h, cx, cy, R) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(new ImageData(orbPixels(o, w, h, cx, cy, R), w, h), 0, 0); return c; }
+// Диски рахує фоновий потік один раз; далі відеочип лише крутить і збільшує готові картинки, тож 120 кадрів вони не коштують
+const ORBPX = 448, TRIPPX = 1100, orbUrl = []; let orbJob = null, tripAnim = null;
+const orbsReady = () => orbJob ??= (async () => {
+  const jobs = [...ORB.map(o => [o, ORBPX]), [ORB[5], TRIPPX]], url = (d, s) => new Promise(ok => { const c = document.createElement('canvas'); c.width = c.height = s; c.getContext('2d').putImageData(new ImageData(d, s, s), 0, 0); c.toBlob(b => ok(b ? URL.createObjectURL(b) : ''), 'image/jpeg', .9); });
+  let w = null; try { w = new Worker(URL.createObjectURL(new Blob([$('core').textContent, ';onmessage = e => { const [o, s] = e.data, d = orbPixels(o, s, s); postMessage(d, [d.buffer]); };'], {type:'text/javascript'}))); } catch {}
+  const one = (o, s) => w ? new Promise(ok => { w.onmessage = e => ok(e.data); w.onerror = () => { w = null; ok(orbPixels(o, s, s)); }; w.postMessage([o, s]); }) : sleep().then(() => orbPixels(o, s, s));
+  for (const [i, [o, s]] of jobs.entries()) { orbUrl[i] = await url(await one(o, s), s); if (i === 5) document.documentElement.style.setProperty('--orb', `url("${orbUrl[5]}")`); }
+  w?.terminate(); if (!orbUrl.every(Boolean)) orbJob = null; trip(!G);
+})();
+// політ углиб: кінець кадру збігається з початком, тож повтор непомітний
+const dive = (el, o, ms, back) => { const {s, f} = orbZoom(o), z = (k, r) => ({transform:`translate(-50%,-50%) scale(${k}) rotate(${r}rad)`}), n = 24, fr = Array.from({length:n+1}, (_, i) => z(Math.pow(s, i/n-1), f*i/n)); return el.animate(back ? fr.reverse() : fr, {duration:ms, iterations:Infinity}); };
+let orbN = 0;
+function orb(e, n) {
+  const i = (orbN = (orbN*5+3+n.l)%8), o = ORB[i], b = document.createElement('b'), m = new Image(), d = Math.min(LW-10, G.th*.92), s = orbZoom(o).s; e.style.setProperty('--od', d+'px'); e.style.setProperty('--th', G.th+'px');
+  b.className = 'orb'; b.style.setProperty('--oc', `hsl(${i*45+20} 100% 60%)`); m.alt = ''; m.decoding = 'sync'; if (orbUrl[i]) m.src = orbUrl[i]; m.style.width = m.style.height = d*s*1.02+'px'; m.style.transform = `translate(-50%,-50%) scale(${1/Math.sqrt(s)})`; b.append(m); e.append(b);
+  if (!calm) dive(m, o, (1500+i*170)*Math.log(s), i%3 === 2);
+}
+// заставка меню: великий фрактал, що наближається без кінця, а перед ним гриби
+function trip(menu) {
+  const on = opt.th === 'acid' && menu; show('trip', on); if (!on) { tripAnim?.cancel(); tripAnim = null; return; } if (orbUrl.length < 9) { orbsReady(); return show('trip', false); }
+  if (calm) return show('trip', false);
+  const r = $('scene').getBoundingClientRect(), b = {left:r.left, width:r.width, top:r.top, height:r.height};
+  const cx = b.left+b.width*(b.width < 700 ? .66 : .5), cy = b.top+b.height*.42, im = $('tripI'), s = orbZoom(ORB[5]).s, d = 2*Math.hypot(Math.max(cx, W-cx), Math.max(cy, H-cy))*s;
+  if (im.src !== orbUrl[8]) im.src = orbUrl[8]; im.style.cssText = `left:${cx}px;top:${cy}px;width:${d}px;height:${d}px`; tripAnim?.cancel(); tripAnim = dive(im, ORB[5], 14000);
+  const c = $('tripC'), q = Math.min(2, devicePixelRatio || 1); c.width = W*q; c.height = H*q; const x = c.getContext('2d'); x.scale(q, q); shrooms(x, W, b);
+}
+function shrooms(x, W, b) {
+  const u = Math.min(b.height, b.width*.9), bt = b.top+b.height, X = k => b.left+b.width*k, RB = ['#ff2f6e', '#ff9a2e', '#f2ff3e', '#2effa0', '#2ea8ff', '#b02eff'];
+  // веселкові хвилі землі
+  for (let i = 0; i < 6; i++) { const lo = i < 5 ? bt : bt+90; x.fillStyle = i < 5 ? RB[i] : grad(x, bt, lo, RB[5], RB[5]+'00'); x.strokeStyle = '#0d0220'; x.lineWidth = Math.max(1.5, u*.008); x.beginPath(); x.moveTo(b.left-9, bt-u*.2); for (let a = b.left-9; a <= b.left+b.width+9; a += 6) x.lineTo(a, bt-u*(.2-i*.033)+Math.sin(a/u*7+i*.55)*u*.028); x.stroke(); x.lineTo(b.left+b.width+9, lo); x.lineTo(b.left-9, lo); x.closePath(); x.fill(); }
+  const one = (a, y, h, r, lean, c0) => {   // стовбур, капелюшок зі смуг, цятки
+    const w = h*.13, tx = a+lean*h, ty = y-h, L = Math.max(2, h*.022); x.lineJoin = 'round'; x.strokeStyle = '#0d0220'; x.lineWidth = L;
+    x.fillStyle = grad(x, ty, y, '#fff', '#ffd9f6', '#c48bff'); x.beginPath(); x.moveTo(a-w*1.25, y); x.quadraticCurveTo(a-w*.3, y-h*.5, tx-w*.7, ty); x.lineTo(tx+w*.7, ty); x.quadraticCurveTo(a+w*1.1, y-h*.5, a+w*1.25, y); x.closePath(); x.fill(); x.stroke();
+    x.save(); x.translate(tx, ty+h*.06); x.rotate(lean*.9); const cap = () => { x.beginPath(); x.moveTo(-r, 0); x.bezierCurveTo(-r*1.02, -r*.95, -r*.4, -r*1.22, 0, -r*1.22); x.bezierCurveTo(r*.4, -r*1.22, r*1.02, -r*.95, r, 0); x.quadraticCurveTo(0, r*.34, -r, 0); x.closePath(); };
+    cap(); x.save(); x.clip(); for (let i = 0; i < 6; i++) { x.fillStyle = RB[(i+c0)%6]; x.beginPath(); x.ellipse(0, -r*1.22, r*(1.75-i*.29), r*(1.62-i*.27), 0, 0, 7); x.fill(); x.lineWidth = L*.6; x.stroke(); }
+    x.fillStyle = '#ffffff'; for (const [p, q, z] of [[-.55, -.42, .13], [.06, -.62, .17], [.6, -.36, .12], [-.16, -.18, .1], [.3, -.98, .08], [-.34, -.9, .09]]) { x.beginPath(); x.ellipse(p*r, q*r, z*r, z*r*.82, 0, 0, 7); x.fill(); x.stroke(); }
+    x.fillStyle = '#ffffff50'; x.beginPath(); x.ellipse(-r*.42, -r*.82, r*.3, r*.11, -.6, 0, 7); x.fill(); x.restore(); x.lineWidth = L; cap(); x.stroke(); x.restore(); };
+  const y = bt-u*.09; one(X(.46), y, u*.34, u*.17, -.12, 3); one(X(.9), y, u*.4, u*.2, .1, 1); one(X(.68), y+u*.03, u*.55, u*.29, .02, 0);
 }
 // ---- вибір стилю ----
 function setTheme(t) { opt.th = ART[t] ? t : 'synth'; document.documentElement.dataset.theme = opt.th; document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); saveOpt(); vizSetup(); art(); list(); if (cur) { cover($('sArt'), cur, .46, .62); cover($('pArt'), cur); } }
