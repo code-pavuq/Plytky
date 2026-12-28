@@ -2,7 +2,7 @@
 <html lang="uk"><head><meta charset="utf-8">
 <title>Плитки в ритм</title>
 <meta name="claude:search" content="A mobile rhythm game in Ukrainian. The player uploads any audio file, the page follows its beat and melody and builds a four-lane level of falling tiles, and the player taps them in time with two thumbs. Synthwave look: striped sunset sun, purple sky, striped sun by default, plus cat, rock, cyberpunk, black-and-white piano, fantasy and psychedelic themes, with a music visualizer. Lives mode and a classic one-miss mode; tiles speed up through the song. Eighteen built-in melodies, three difficulties, double tiles, long hold tiles, combos and stars.">
-<meta name="tiles-build" content="22"><meta name="tiles-version" content="1.7.0">
+<meta name="tiles-build" content="23"><meta name="tiles-version" content="1.8.0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#160630"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Плитки">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
@@ -38,16 +38,13 @@ body{color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;-webkit-user-sel
 [data-theme=rock]{--ht:#8d1408}
 [data-theme=cyber]{--ht:#5cf2ff}
 [data-theme=fantasy]{--ht:#5c1212}
-/* «ЛСД»: замість плиток круглі фрактали, довгі тягнуть за собою світляний шлейф */
+/* «ЛСД»: замість плиток гриби, довгі тягнуть за собою хвилястий райдужний хвіст */
 [data-theme=acid] .tile{overflow:visible}
-.orb{position:absolute;left:50%;top:50%;width:var(--od);height:var(--od);margin:calc(var(--od)/-2) 0 0 calc(var(--od)/-2);border-radius:50%;overflow:hidden;background:var(--orb) 50%/cover;box-shadow:0 0 0 3px #fff,0 0 0 6px #0d0220,0 0 20px 6px var(--oc,#ff2fd6);will-change:transform}
-.orb img{position:absolute;left:50%;top:50%;max-width:none;will-change:transform}
-.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,#ffffffb0,#fff0 34%),radial-gradient(circle,#fff0 58%,#0d0220a0)}
-.hold .orb{top:auto;bottom:calc(var(--th)/2 - 2px);margin-bottom:calc(var(--od)/-2)}
-[data-theme=acid] .hold u{left:50%;width:calc(var(--od)*.46);margin-left:calc(var(--od)*-.23);top:calc(var(--th)*.32);bottom:calc(var(--th)/2);border-radius:99px 99px 0 0;border:3px solid #fff;border-bottom:0;background:linear-gradient(#ff2f6e,#ff9a2e,#e6ff2e,#2effa0,#2ea8ff,#b02eff) 0 0/100% 260px;opacity:.92}
-[data-theme=acid] .hold u::before,[data-theme=acid] .hold s{display:none}
-[data-theme=acid] .hold i{left:calc(50% - var(--od)*.13);right:calc(50% - var(--od)*.13);border-radius:99px;z-index:1}
-[data-theme=acid] .hold em{bottom:calc(var(--th)/2 + var(--od)*.5 + 10px);z-index:2}
+.shr{position:absolute;left:50%;bottom:calc(var(--th)/2 - 2px);max-width:none;margin:0 0 calc(var(--mw)*-.667) calc(var(--mw)/-2);z-index:1}
+.tail{position:absolute;left:-2px;top:calc(var(--th)*.3);width:calc(100% + 4px)}
+[data-theme=acid] .hold u,[data-theme=acid] .hold s{display:none}
+[data-theme=acid] .hold i{left:calc(50% - var(--mw)*.2);right:calc(50% - var(--mw)*.2);background:linear-gradient(90deg,#fff0,#ffffffc0,#fff0)}
+[data-theme=acid] .hold em{bottom:calc(var(--th)/2 + var(--mw)*.667 + 8px);z-index:2}
 [data-theme=acid] #slip{border-radius:50%;height:auto!important;aspect-ratio:1}
 .tile.bad{background:#ff1f3d;border-color:#fff}
 [data-theme=cat] .tile:not(.hold){background:var(--paw) 50% 14px/62% auto no-repeat,var(--tap)}
@@ -153,9 +150,9 @@ li.hd.hd{border:0;background:none;box-shadow:none;font-weight:500;color:var(--so
 [data-theme=piano] .stars .on{fill:#111113;filter:none}
 [data-theme=fantasy] h1{font-size:clamp(38px,11vw,64px);line-height:1}
 [data-theme=fantasy] h2{font-size:26px}
-#trip{position:fixed;inset:0;overflow:hidden;display:none}
-[data-theme=acid] #trip:not([hidden]){display:block}
-#trip img{position:absolute;max-width:none;will-change:transform}
+#trip{position:fixed;inset:0;overflow:hidden}
+#trip[hidden]{display:none}
+[data-theme=piano] #trip #fract{opacity:.38}
 #trip canvas{position:absolute;inset:0;width:100%;height:100%}
 [data-theme=acid] h1{font-size:clamp(34px,10.4vw,64px);font-weight:400;line-height:1;filter:drop-shadow(0 0 1px #0d0220) drop-shadow(0 2px 0 #0d0220) drop-shadow(0 0 8px #0d0220)}
 [data-theme=acid] h2,[data-theme=acid] .num{font-weight:400}
@@ -178,6 +175,7 @@ button:active,.up:active{transform:scale(.97)}
 [data-theme=acid] .main{text-shadow:0 0 4px #22004f,0 1px 3px #22004f,0 0 10px #22004f}
 [data-theme=acid] li .art{border-radius:50%}
 [data-theme=acid] li .art img{border-radius:50%}
+[data-live]:not([data-theme=acid]) .panel{background:linear-gradient(color-mix(in srgb,var(--card) 88%,transparent),color-mix(in srgb,var(--bg) 74%,transparent) 220px)}
 [data-theme=cat] .panel{box-shadow:inset 0 2px 0 #fff,0 -12px 34px #7a4f9640}
 .up{min-height:64px}
 .sec{font-size:19px;margin:24px 0 10px}
@@ -286,7 +284,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--s
 @media(max-height:520px) and (max-width:899px){#menu{grid-template:none;grid-template-columns:2fr 3fr}h1{font-size:28px}}
 @media(prefers-reduced-motion:reduce){#viz,#fract,#glow{display:none}.card,.cover,.eq i,#res .stars svg{animation:none!important}}
 </style></head><body>
-<canvas id="sky" aria-hidden="true"></canvas><div id="trip" aria-hidden="true"><img alt="" id="tripI"><canvas id="tripC"></canvas></div>
+<canvas id="sky" aria-hidden="true"></canvas><div id="trip" aria-hidden="true"><canvas id="tripC"></canvas></div>
 <div id="board" aria-hidden="true" hidden><canvas id="fract"></canvas><canvas id="viz"></canvas><div id="glow"></div><div class="flash"></div><div class="flash"></div><div class="flash"></div><div class="flash"></div><div id="line"></div><div id="veil"><div id="strip"></div></div><div id="slip"></div><div class="burst"></div><div class="burst"></div><div class="burst"></div><div class="burst"></div></div>
 
 <main id="menu">
@@ -491,7 +489,7 @@ vec4 layer(float r,float a,float z,float m){
   m=max(1.,floor(N*m*SECT+.5));float w=3.14159/m,L=-log(r),e=abs(mod(a+X*L*2.,2.*w)-w)/w;
   return KIND(vec2(e,abs(mod(L/w*.5+z*(m/N+.3)*.75,2.)-1.))*1.5-.75,1.7/(r*R.x*w));}
 void main(){
-  vec2 u=(gl_FragCoord.xy-R*vec2(.5,.56))/R.x;float m=0.,g=0.;
+  vec2 u=(gl_FragCoord.xy-R*(vec2(.5,.56)+F.zw))/R.x;float m=0.,g=0.;
   // W: +1 — режим «Туман», нижня частина тече хвилями й світиться густіше, у ній ховаються плитки; +2 — стиль «ЛСД», пливе весь екран
   if(W>0.){if(mod(W,2.)>.5)g=smoothstep(.64,.44,gl_FragCoord.y/R.y+.03*sin(u.x*8.+Z*1.7)+.018*sin(u.x*19.-Z*2.6));m=W>1.5?max(g,.6):g;
     vec2 q=u;for(int i=0;i<2;i++)q+=.05*sin(q.yx*vec2(11.,9.)+vec2(Z*1.3,-Z*1.7)+float(i)*2.1);u=mix(u,q,m);}
@@ -505,6 +503,19 @@ void main(){
   if(W>0.){float w=.5+.5*sin(u.x*7.+Z*1.1+3.*sin(u.y*6.-Z*.8));c.rgb=mix(c.rgb,c.rgb*mix(1.45,1.15,K)+mix(c2,c1,w)*(.24+.16*B)*mix(1.,.6,K),g);}
   float al=clamp(max(c.a,max(c.r,max(c.g,c.b))*.8),0.,1.)*A;gl_FragColor=vec4(min(c.rgb*A,vec3(al)),al)*part;
 }
+//#orb
+// заставка «ЛСД»: той самий візерунок, що й на обкладинках (orbs.js), але кожен піксель рахується щокадру, тож він чіткий за будь-якого збільшення.
+// C — центр, D — пелюстки, закрут, кут і масштаб складання, V — зсув углиб, поворот, колір, час
+precision highp float;
+uniform vec2 R,C;uniform vec4 D,V;
+void main(){
+  vec2 u=(gl_FragCoord.xy-C)/min(R.x,R.y);u+=.012*sin(u.yx*vec2(9.,8.)+vec2(V.w,-V.w*1.3));
+  float r=length(u)+1e-5,a=3.14159265/D.x,P=2.*a,L=-log(r),A=atan(u.y,u.x)+D.y*L+V.y;
+  float E=abs(mod(A,2.*a)-a)/a,Y=abs(mod(L/P+V.x,2.)-1.),t=9.;vec2 q=vec2(E,Y)-.5;
+  for(int i=0;i<2;i++){q=abs(q)-vec2(.27,.2);q=vec2(D.z*q.x+D.w*q.y,D.z*q.y-D.w*q.x);t=min(t,dot(q,q));}
+  t=sqrt(t);float px=1.8/(r*min(R.x,R.y)*a),l=sin(t*20.),k=smoothstep(.02,.16,px);
+  vec3 c=clamp(.56+.62*cos(6.2832*(V.z+1.2*(t*1.6+.4*E*E-.18*cos(Y*3.14159)))+vec3(0.,2.09,4.19)),0.,1.)*mix(1.-.8*exp(-l*l*14.),.66,k)+max(0.,.1-t)*8.;
+  gl_FragColor=vec4(mix(c,vec3(1.,.93,.8),smoothstep(.05,.004,r)),1.);}
 </script>
 <script id="core">
 // ---- Аналіз музики: моменти звуків, темп, побудова рівня (чисті функції) ----
@@ -1121,7 +1132,7 @@ function size() {
 // ---- плитки на стрічці ----
 function mount(n) {
   const len = n.h ? D(n.t+n.h)-D(n.t) : 0, h = Math.round(G.th+len)-4, e = !n.h && pool.tap?.pop() || Object.assign(document.createElement('div'), {className: n.h ? 'tile hold' : 'tile'}); n.len = len;
-  if (!e.isConnected) { e.style.width = LW-6+'px'; e.style.height = h+'px'; if (n.h) { e.innerHTML = '<i></i><u></u><s></s>'+(G.hints-- > 0 ? '<em>тримай</em>' : ''); } strip.append(e); if (opt.th === 'acid') orb(e, n); }
+  if (!e.isConnected) { e.style.width = LW-6+'px'; e.style.height = h+'px'; if (n.h) { e.innerHTML = '<i></i><u></u><s></s>'+(G.hints-- > 0 ? '<em>тримай</em>' : ''); } strip.append(e); if (opt.th === 'acid') shroomTile(e, n); }
   e.style.transform = `translate3d(${n.l*LW+3}px,${hitY+G.th/2-D(n.t)-h-2}px,0)`; e.style.opacity = n.st === 3 ? .25 : 1; n.el = e; live.add(n);
 }
 function drop(n) { const e = n.el; if (!e) return; n.el = null; live.delete(n); e.getAnimations({subtree:true}).forEach(a => a.cancel()); if (n.h) return e.remove(); e.className = 'tile'; e.style.opacity = 0; e.style.transform = 'translate3d(-2000px,0,0)'; (pool.tap ??= []).push(e); }
@@ -1217,7 +1228,7 @@ function down(l, id, x, y, stamp) {
   } else pop(n, clamp(hitY-D(n.t)+D(t), 60, H-40));
   hud();
 }
-function pop(n, y) { const o = n.el.querySelector('.orb'); if (o && !calm) fx(o, [{transform:'scale(1)'}, {transform:'scale(1.9) rotate(50deg)'}], 260); fx(n.el, [{opacity:1}, {opacity:0}], o ? 260 : 150, 'forwards'); const b = bursts[n.l]; b.style.top = y+'px'; if (!calm) fx(b, [{opacity:1, transform:'scale(.5)'}, {opacity:0, transform:'scale(1.5)'}], 280); }
+function pop(n, y) { const o = n.el.querySelector('.shr'); if (o && !calm) fx(o, [{transform:'scale(1)'}, {transform:'scale(1.6) rotate(12deg)'}], 260); fx(n.el, [{opacity:1}, {opacity:0}], o ? 260 : 150, 'forwards'); const b = bursts[n.l]; b.style.top = y+'px'; if (!calm) fx(b, [{opacity:1, transform:'scale(.5)'}, {opacity:0, transform:'scale(1.5)'}], 280); }
 function endHold(n) { if (n.st !== 2) return; n.st = 1; n.at = model(); const t = clamp(model(), n.t1, n.t+n.h), k = (t-n.t1)/Math.max(.05, n.t+n.h-n.t1); G.sc += Math.round(k*Math.min(3, 1+n.h)); if (n.el) pop(n, hitY); hud(); }
 function up(id) { const n = held.get(id); if (n) { held.delete(id); endHold(n); } }
 function step(ts) {
@@ -1274,12 +1285,14 @@ const grad = (x, y0, y1, ...st) => { const k = x.createLinearGradient(0, y0, 0, 
 const halo = (x, a, b, r, c) => { const k = x.createRadialGradient(a, b, 0, a, b, r); k.addColorStop(0, c); k.addColorStop(1, c.slice(0, 7)+'00'); x.fillStyle = k; x.fillRect(a-r, b-r, r*2, r*2); };
 function blocks(x, cx, y, w, tap, hold, r) { [[-1.75, -1.5, 1.5, 0], [-.58, -.62, 1.5, 0], [.58, -1.9, 2.6, 1], [1.75, -.95, 1.5, 0]].forEach(([dx, dy, h, m]) => { const c = m ? hold : tap, a = cx+dx*w*1.05-w/2, t = y+dy*w*1.15; x.shadowColor = c[3]; x.shadowBlur = 18; x.fillStyle = grad(x, t, t+h*w, c[0], c[1]); x.beginPath(); x.roundRect(a, t, w, h*w, r); x.fill(); x.shadowBlur = 0; x.strokeStyle = c[2]; x.lineWidth = 2; x.stroke(); }); }
 // b — видима ділянка сцени, hz — горизонт, cx — центр композиції, menu — заставка чи гра
+// front — малюємо лише передній план для живої заставки: небо стає прозорим, решта лишається на своїх місцях
+let front = false; const sky = (x, f) => { if (front) x.globalAlpha = 0; f(); x.globalAlpha = 1; };
 const ART = {
-  acid(x, W, H, b, hz, cx, menu) { const k = Math.min(1, 420/Math.max(W, H)), w = Math.ceil(W*k), h = Math.ceil(H*k); x.imageSmoothingQuality = 'high'; x.drawImage(orbCanvas(ORB[5], w, h, cx*k, (b.top+b.height*.42)*k, Math.max(b.width, b.height)*.62*k), 0, 0, W, H); if (menu) shrooms(x, W, b); else { x.fillStyle = '#0d022099'; x.fillRect(0, 0, W, H); } },
+  acid(x, W, H, b, hz, cx, menu) { if (!front) { const k = Math.min(1, (FR?.menu ? 300 : 900)/Math.max(W, H)), w = Math.ceil(W*k), h = Math.ceil(H*k); x.imageSmoothingQuality = 'high'; x.drawImage(orbCanvas(ORB[5], w, h, cx*k, (b.top+b.height*.42)*k, Math.max(b.width, b.height)*.62*k), 0, 0, W, H); } if (menu) shrooms(x, W, b); else { x.fillStyle = '#0d022099'; x.fillRect(0, 0, W, H); } },
   piano(x, W, H, b, hz, cx, menu) {
     // лакована кришка з м'яким світлом, під нею клавіатура
     const bt = b.top+b.height, ky = menu ? b.top+b.height*.47 : H*.5, wn = Math.max(7, Math.round(b.width/(menu ? 50 : 62))), w = b.width/wn, kh = (menu ? bt : H)-ky;
-    x.fillStyle = grad(x, 0, ky, '#0a0a0c', '#1c1c20', '#0a0a0c'); x.fillRect(0, 0, W, H); halo(x, b.left+b.width*.72, b.top+b.height*.02, b.width*.75, '#ffffff33');
+    sky(x, () => { x.fillStyle = grad(x, 0, ky, '#0a0a0c', '#1c1c20', '#0a0a0c'); x.fillRect(0, 0, W, H); halo(x, b.left+b.width*.72, b.top+b.height*.02, b.width*.75, '#ffffff33'); });
     x.save(); x.globalAlpha = .1; x.fillStyle = '#fff'; x.beginPath(); x.moveTo(b.left+b.width*.52, 0); x.lineTo(b.left+b.width*.7, 0); x.lineTo(b.left+b.width*.5, ky); x.lineTo(b.left+b.width*.26, ky); x.fill(); x.restore();
     // дзеркальне відбиття клавіш у лаку
     x.save(); x.beginPath(); x.rect(0, ky-kh*.36, W, kh*.36); x.clip(); for (let i = -20; i < wn+20; i++) { const a = b.left+i*w; if (a > W || a+w < 0) continue; const k = x.createLinearGradient(0, ky, 0, ky-kh*.34); k.addColorStop(0, '#ffffff5c'); k.addColorStop(1, '#ffffff00'); x.fillStyle = k; x.fillRect(a+1, ky-kh*.36, w-2, kh*.36); } x.restore();
@@ -1293,8 +1306,8 @@ const ART = {
   },
   synth(x, W, H, b, hz, cx, menu) {
     const R = Math.min(b.width*(menu ? .27 : .36), b.height*.36), rnd = rng(11), sy = hz-R*.55;
-    x.fillStyle = grad(x, 0, hz, '#12042a', '#3a0f6e', '#a3238c', '#ff5f8f'); x.fillRect(0, 0, W, hz+1);
-    for (let i = 0; i < W/7; i++) { x.fillStyle = `rgba(255,240,255,${.25+rnd()*.6})`; const d = rnd() < .15 ? 2 : 1; x.fillRect(rnd()*W, rnd()*hz*.62, d, d); }
+    sky(x, () => { x.fillStyle = grad(x, 0, hz, '#12042a', '#3a0f6e', '#a3238c', '#ff5f8f'); x.fillRect(0, 0, W, hz+1);
+    for (let i = 0; i < W/7; i++) { x.fillStyle = `rgba(255,240,255,${.25+rnd()*.6})`; const d = rnd() < .15 ? 2 : 1; x.fillRect(rnd()*W, rnd()*hz*.62, d, d); } });
     halo(x, cx, sy, R*1.9, '#ff5fb099');
     x.save(); x.beginPath(); for (let i = 0, y = sy-R*.02; i < 7; i++) { const g0 = R*(.03+i*.014), st = R*(.15-i*.008); if (!i) x.rect(cx-R, sy-R, R*2, R*.98); x.rect(cx-R, y+g0, R*2, st-g0); y += st; } x.clip(); x.fillStyle = grad(x, sy-R, sy+R, '#ffe45c', '#ff8a4a', '#ff2f96'); oval(x, cx, sy, R, R); x.restore();
     for (const [amp, col, sd] of [[.17, '#5a1a80', 3], [.1, '#2c0a55', 8]]) { const q = rng(sd*7919); x.fillStyle = col; x.beginPath(); x.moveTo(0, hz+1); const n = Math.max(6, Math.round(W/70)); for (let i = 0; i <= n; i++) { const e = Math.abs(i/n*W-cx)/W; x.lineTo(i/n*W, hz-b.height*amp*(i%2 ? .35 : .55+q()*.45)*Math.min(1, .15+e*2)); } x.lineTo(W, hz+1); x.fill(); }
@@ -1303,14 +1316,14 @@ const ART = {
     if (menu) blocks(x, cx, hz, Math.min(56, b.width*.12), ['#7df6ff', '#5a6bff', '#e2fcff', '#38c8ff'], ['#ffb050', '#ff2fb0', '#ffe6d8', '#ff4f9c'], 7);
   },
   cat(x, W, H, b, hz, cx, menu) {
-    const rnd = rng(23); x.fillStyle = grad(x, 0, H, '#ffb3e4', '#cfb0fa', '#96e0f5', '#ffc9ec'); x.fillRect(0, 0, W, H); halo(x, cx, hz-b.height*.3, Math.max(b.width, b.height)*.6, '#ffffffcc');
-    for (let i = 0; i < W/22; i++) { const a = rnd()*W, y = rnd()*H, r = 5+rnd()*15; x.fillStyle = `rgba(255,255,255,${.25+rnd()*.4})`; x.save(); x.translate(a, y); x.rotate(rnd()-.5); if (i%3) { oval(x, 0, r*.3, r*.42, r*.34); for (const [p, q] of [[-.5, -.1], [-.18, -.38], [.18, -.38], [.5, -.1]]) oval(x, p*r, q*r, r*.15, r*.2); } else { x.beginPath(); for (let k = 0; k < 10; k++) { const e = k*Math.PI/5, d = k%2 ? r*.5 : r; x.lineTo(Math.sin(e)*d, -Math.cos(e)*d); } x.fill(); } x.restore(); }
+    const rnd = rng(23); sky(x, () => { x.fillStyle = grad(x, 0, H, '#ffb3e4', '#cfb0fa', '#96e0f5', '#ffc9ec'); x.fillRect(0, 0, W, H); halo(x, cx, hz-b.height*.3, Math.max(b.width, b.height)*.6, '#ffffffcc'); });
+    sky(x, () => { for (let i = 0; i < W/22; i++) { const a = rnd()*W, y = rnd()*H, r = 5+rnd()*15; x.fillStyle = `rgba(255,255,255,${.25+rnd()*.4})`; x.save(); x.translate(a, y); x.rotate(rnd()-.5); if (i%3) { oval(x, 0, r*.3, r*.42, r*.34); for (const [p, q] of [[-.5, -.1], [-.18, -.38], [.18, -.38], [.5, -.1]]) oval(x, p*r, q*r, r*.15, r*.2); } else { x.beginPath(); for (let k = 0; k < 10; k++) { const e = k*Math.PI/5, d = k%2 ? r*.5 : r; x.lineTo(Math.sin(e)*d, -Math.cos(e)*d); } x.fill(); } x.restore(); } });
     for (const [y, c] of [[0, '#ffffff66'], [.05, '#ffffff8c']]) { x.fillStyle = c; x.beginPath(); x.moveTo(0, H); x.lineTo(0, hz+b.height*y); for (let i = 0; i <= 12; i++) x.quadraticCurveTo(W*(i-.5)/12, hz+b.height*(y-.09), W*i/12, hz+b.height*y); x.lineTo(W, H); x.fill(); }
     const h = menu ? Math.min(b.height*.92, b.width*.95) : H*.4; x.globalAlpha = menu ? 1 : .75; kitten(x, menu ? Math.min(b.left+b.width-h*.36, cx+b.width*.06) : cx, menu ? b.top+b.height+h*.02 : H*.66, h/440); x.globalAlpha = 1;
   },
   rock(x, W, H, b, hz, cx, menu) {
-    const bt = b.top+b.height, rnd = rng(5); x.fillStyle = grad(x, 0, bt, '#160706', '#4d0d08', '#a81f10'); x.fillRect(0, 0, W, H);
-    for (const [p, d, c] of [[.08, .3, '#ff8a3c'], [.36, -.12, '#fff0d0'], [.64, .1, '#ff5a34'], [.94, -.32, '#ffb35c']]) { const a = b.left+b.width*p, k = x.createLinearGradient(0, 0, 0, bt); k.addColorStop(0, c+'b0'); k.addColorStop(1, c+'00'); x.fillStyle = k; x.beginPath(); x.moveTo(a-6, 0); x.lineTo(a+6, 0); x.lineTo(a+b.width*(d+.17), bt); x.lineTo(a+b.width*(d-.17), bt); x.fill(); halo(x, a, 0, 46, '#ffffffcc'); }
+    const bt = b.top+b.height, rnd = rng(5); sky(x, () => { x.fillStyle = grad(x, 0, bt, '#160706', '#4d0d08', '#a81f10'); x.fillRect(0, 0, W, H);
+    for (const [p, d, c] of [[.08, .3, '#ff8a3c'], [.36, -.12, '#fff0d0'], [.64, .1, '#ff5a34'], [.94, -.32, '#ffb35c']]) { const a = b.left+b.width*p, k = x.createLinearGradient(0, 0, 0, bt); k.addColorStop(0, c+'b0'); k.addColorStop(1, c+'00'); x.fillStyle = k; x.beginPath(); x.moveTo(a-6, 0); x.lineTo(a+6, 0); x.lineTo(a+b.width*(d+.17), bt); x.lineTo(a+b.width*(d-.17), bt); x.fill(); halo(x, a, 0, 46, '#ffffffcc'); } });
     // стіна підсилювачів
     const u = Math.min(b.width*.27, b.height*.3), amp = (a, y) => { x.fillStyle = '#0b0808'; x.fillRect(a, y, u*.96, u*1.28); x.fillStyle = '#d8b25a'; x.fillRect(a+u*.03, y+u*.05, u*.9, u*.2); x.fillStyle = '#1a1210'; for (let i = 0; i < 6; i++) oval(x, a+u*(.13+i*.14), y+u*.15, u*.042, u*.042); x.fillStyle = '#ff3a1c'; oval(x, a+u*.87, y+u*.15, u*.025, u*.025); x.fillStyle = '#2a2120'; x.fillRect(a+u*.03, y+u*.3, u*.9, u*.94); for (const [p, q] of [[.26, .54], [.7, .54], [.26, .99], [.7, .99]]) { x.fillStyle = '#120d0c'; oval(x, a+u*p, y+u*q, u*.2, u*.2); x.strokeStyle = '#594844'; x.lineWidth = 2; x.stroke(); x.fillStyle = '#3d302d'; oval(x, a+u*p, y+u*q, u*.075, u*.075); } };
     const fl = bt-b.height*(menu ? .1 : .24); for (const s of [0, 1]) for (let i = 0; i < (menu ? 2 : 1); i++) amp(s ? b.left+b.width-u*(i+1)+(menu ? 0 : u*.12) : b.left+u*i-(menu ? b.width : u*.12), fl-u*1.28); if (!menu) for (const a of [b.left-u*.12, b.left+b.width-u*.88]) amp(a, fl-u*2.56); else amp(b.left+b.width-u, fl-u*2.56);
@@ -1322,8 +1335,8 @@ const ART = {
   },
   fantasy(x, W, H, b, hz, cx, menu) {
     const rnd = rng(41), bt = b.top+b.height, bw = b.width, u = Math.min(b.height*(menu ? 1 : .62), bw*1.05), hl = menu ? hz : H*.6;
-    x.fillStyle = grad(x, 0, hl, '#090c11', '#1f2831', '#54636f', '#b8b4a8'); x.fillRect(0, 0, W, H);
-    for (let i = 0; i < W/6; i++) { x.fillStyle = `rgba(235,240,245,${.2+rnd()*.6})`; const d = rnd() < .12 ? 2 : 1; x.fillRect(rnd()*W, rnd()*hl*.6, d, d); }
+    sky(x, () => { x.fillStyle = grad(x, 0, hl, '#090c11', '#1f2831', '#54636f', '#b8b4a8'); x.fillRect(0, 0, W, H);
+    for (let i = 0; i < W/6; i++) { x.fillStyle = `rgba(235,240,245,${.2+rnd()*.6})`; const d = rnd() < .12 ? 2 : 1; x.fillRect(rnd()*W, rnd()*hl*.6, d, d); } });
     // місяць
     const mx = cx+u*.02, my = hl-u*.44, R = u*.25; halo(x, mx, my, R*2.6, '#dfe6eb80'); x.fillStyle = grad(x, my-R, my+R, '#f6f4ec', '#c6c6bf'); oval(x, mx, my, R, R); x.fillStyle = '#8d929460'; for (const [p, q, r] of [[-.35, -.3, .2], [.3, .1, .26], [-.15, .45, .15], [.42, -.42, .11]]) oval(x, mx+R*p, my+R*q, R*r, R*r*.9);
     const ridge = (y, amp, col, sd, k) => { const q = rng(sd*7919), n = Math.max(5, Math.round(W/k)); x.fillStyle = col; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= n; i++) x.lineTo(i/n*W, y-u*amp*(i%2 ? .15+q()*.3 : .6+q()*.4)); x.lineTo(W, H); x.fill(); }, mist = (y, h, c) => { x.fillStyle = grad(x, y-h, y+h, c+'00', c, c+'00'); x.fillRect(0, y-h, W, h*2); };
@@ -1355,7 +1368,7 @@ const ART = {
     for (let i = 0; i < 12; i++) { const a = b.left+rnd()*bw, y = hl+rnd()*(fy-hl); halo(x, a, y, 8, '#e8902e88'); x.fillStyle = '#ffd08a'; oval(x, a, y, 1.2, 1.2); }
   },
   cyber(x, W, H, b, hz, cx, menu) {
-    const rnd = rng(77); x.fillStyle = grad(x, 0, hz, '#04060c', '#0a2233', '#0e5566', '#ff2a5580'); x.fillRect(0, 0, W, H); halo(x, cx, hz-b.height*.1, b.width*.6, '#00e5ff55');
+    const rnd = rng(77); sky(x, () => { x.fillStyle = grad(x, 0, hz, '#04060c', '#0a2233', '#0e5566', '#ff2a5580'); x.fillRect(0, 0, W, H); halo(x, cx, hz-b.height*.1, b.width*.6, '#00e5ff55'); });
     for (const [k, col, lit, lo, hi] of [[34, '#0c3341', '#2f8fa3', .25, .62], [50, '#071922', '#fcee0a', .14, .46]]) for (let a = -10; a < W;) { const w = k*(.7+rnd()*.8), h = b.height*(lo+rnd()*(hi-lo)); x.fillStyle = col; x.fillRect(a, hz-h, w, h+2); if (rnd() < .4) x.fillRect(a+w*.45, hz-h-18, 2, 18); for (let yy = hz-h+7; yy < hz-8; yy += 9) for (let xx = a+5; xx < a+w-6; xx += 8) if (rnd() < .3) { x.fillStyle = rnd() < .12 ? '#ff2a55' : lit; x.globalAlpha = .35+rnd()*.6; x.fillRect(xx, yy, 4, 3); x.globalAlpha = 1; } a += w+2; }
     // неонові вивіски
     for (const [p, y, w, h, c] of [[.1, .42, 13, 58, '#ff2a55'], [.87, .5, 13, 70, '#00e5ff'], [.36, .3, 40, 11, '#fcee0a']]) { x.shadowColor = c; x.shadowBlur = 16; x.fillStyle = c; x.fillRect(b.left+b.width*p, hz-b.height*y*.8, w, h); x.shadowBlur = 0; x.fillStyle = '#04060c'; if (h > w) for (let i = 0; i < 4; i++) x.fillRect(b.left+b.width*p+3, hz-b.height*y*.8+6+i*h/4, w-6, h/4-7); else x.fillRect(b.left+b.width*p+4, hz-b.height*y*.8+4, w-8, 3); }
@@ -1386,7 +1399,7 @@ function kitten(x, px, py, k) {   // кошеня в навушниках; (px, 
 }
 function art() {
   const c = $('sky'), q = Math.min(1.5, devicePixelRatio || 1), menu = !G; c.width = W*q; c.height = H*q; const x = c.getContext('2d', {alpha:false}); x.scale(q, q);
-  trip(menu); if (!menu && opt.viz && !calm) { x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg'); return x.fillRect(0, 0, W, H); }   // у грі на тлі лише візуалайзер
+  trip(menu); if (opt.th === 'acid') orbsReady(); if (!menu && opt.viz && !calm) { x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg'); return x.fillRect(0, 0, W, H); }   // у грі на тлі лише візуалайзер
   const r = menu && $('scene').getBoundingClientRect(), b = r && r.width ? {left:r.left, width:r.width, top:r.top, height:r.height} : {left:0, width:W, top:0, height:H};
   ART[opt.th](x, W, H, b, b.top+b.height*(menu ? .74 : .56), b.left+b.width*(menu && b.width < 700 ? .66 : .5), menu);
 }
@@ -1412,7 +1425,7 @@ const wheel = h => [0, .33, .67].map(q => clamp(.52+.62*Math.cos(2*Math.PI*(h+q)
 const tint = () => { if (opt.th === 'acid') return [0, .37, .62].map(q => wheel(geneT*.045+heat*.5+q)); const p = [VIZ[opt.th].c, ...HOT[opt.th]], x = clamp(heat, 0, 1)*4, i = Math.min(3, Math.floor(x)); return p[i].map((c, j) => { const a = rgb(c), b = rgb(p[i+1][j]); return a.map((v, q) => v+(b[q]-v)*(x-i)); }); };
 let ana = null, vf = null, vt = null, vlast = 0, vtick = 0, goal = [0, 0, 0], bass = 0, mid = 0, high = 0, fly = 0, spin = 0, vfill = null; const peak = new Float32Array(32);
 // види фракталів беруться з fractals.glsl
-const GLSL = $('glsl').textContent, [glHead, glRest] = GLSL.split('//#body\n'), [glBody, glMain] = glRest.split('//#main\n');
+const GLSL = $('glsl').textContent, [glHead, glRest] = GLSL.split('//#body\n'), [glBody, glMainOrb] = glRest.split('//#main\n'), [glMain, glOrb] = glMainOrb.split('//#orb\n');
 const KINDS = glBody.split(/^\/\/# /m).slice(1).map(t => { const [, name, sect, far] = t.match(/^(\w+), ([\d.]+), (\d)/); return {name, sect:+sect, code:glHead+`#define SECT ${(+sect).toFixed(2)}\n#define FAR ${far}.\n#define KIND ${name}\n`+t.slice(t.indexOf('\n')+1)+glMain}; });
 const FR = (() => {
   const c = $('fract'), gl = c.getContext('webgl', {alpha:true, antialias:false, depth:false, stencil:false, powerPreference:'high-performance'}); if (!gl) return null;
@@ -1420,7 +1433,7 @@ const FR = (() => {
   const program = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs)); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); return p; };
   const spots = (p, names) => Object.fromEntries(names.map(k => [k, gl.getUniformLocation(p, k)]));
   // усе, що живе у відеопам'яті: система може її відібрати, тоді після повернення створюємо заново
-  let vs, copy, CU, buf;
+  let vs, copy, CU, buf, orbP, orbU; const par = gl.getExtension('KHR_parallel_shader_compile');
   const init = () => {
   vs = shader(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}');
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.blendFunc(gl.ONE, gl.ONE);
@@ -1430,13 +1443,13 @@ const FR = (() => {
   if (!gl.getProgramParameter(copy, gl.LINK_STATUS)) return false;
   buf = [0, 1].map(() => ({t:gl.createTexture(), b:gl.createFramebuffer(), w:0, h:0, at:null}));
   for (const {t} of buf) { gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [['MIN_FILTER','LINEAR'],['MAG_FILTER','LINEAR'],['WRAP_S','CLAMP_TO_EDGE'],['WRAP_T','CLAMP_TO_EDGE']]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_'+k], gl[v]); }
-  for (const q of KINDS) q.p = undefined; return true;
+  for (const q of KINDS) q.p = q.pre = undefined; orbP = null; return true;
   };
   if (!init()) return null;
   const fill = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
   const alloc = (o, w, h) => { o.w = w; o.h = h; gl.bindTexture(gl.TEXTURE_2D, o.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, o.b); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, o.t, 0); gl.bindTexture(gl.TEXTURE_2D, null); };
   // програма виду; перше малювання одного пікселя змушує відеочип підготувати її повністю, щоб у грі не було затримки
-  const get = k => { const q = KINDS[k]; if (q.p === undefined) { const p = program(vs, q.code); if (gl.isContextLost()) return null; q.p = gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; if (!q.p) { console.error('фрактал', q.name, gl.getShaderInfoLog(gl.getAttachedShaders(p)[1])); return null; }
+  const get = k => { const q = KINDS[k]; if (q.p === undefined) { const p = q.pre || program(vs, q.code); q.pre = null; if (gl.isContextLost()) return null; q.p = gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; if (!q.p) { console.error('фрактал', q.name, gl.getShaderInfoLog(gl.getAttachedShaders(p)[1])); return null; }
     q.U = spots(p, ['R','O','F','J','Q','N','X','Z','S','B','H','K','A','W','c1','c2','c3']); gl.useProgram(p); if (!buf[0].w) alloc(buf[0], 1, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, buf[0].b); gl.viewport(0, 0, 1, 1); fill(); buf[0].at = null; } return q.p; };
   let S, cam, colors = [];   // стан кадру, який зараз малюється
   const paint = (k, side) => {
@@ -1446,10 +1459,17 @@ const FR = (() => {
   };
   const scene = () => { if (S.edge < -8) return paint(S.a, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); paint(S.a, 1); paint(S.b, 0); gl.disable(gl.BLEND); };
   const f = {c, gl, part:0, parts:1, n:1, more:opt.hd ? 0 : frSave.more || 0, fails:{}, clean:0, made:0, back:0, on:true, lost:false, lv:opt.hd ? 0 : Math.min(frSave.lv, LOW), top:frSave.top,
-    size() { const bw = Math.max(1, LW*4), k = Math.min(devicePixelRatio || 1, f.lv ? Math.sqrt(AREA[Math.min(LOW, f.lv)]/(bw*H)) : 1080/Math.min(bw, H)), w = Math.round(bw*k), h = Math.round(H*k); if (f.w !== w || f.h !== h) { f.w = c.width = w; f.h = c.height = h; } f.part = 0; buf[0].at = buf[1].at = null; },
+    size() { const bw = Math.max(1, f.menu ? W : LW*4), lv = f.menu ? f.menu.lv : f.lv, k = Math.min(devicePixelRatio || 1, lv ? Math.sqrt(AREA[Math.min(LOW, lv)]/(bw*H)) : 1080/Math.min(bw, H)), w = Math.round(bw*k), h = Math.round(H*k); if (f.w !== w || f.h !== h) { f.w = c.width = w; f.h = c.height = h; } f.part = 0; buf[0].at = buf[1].at = null; },
     // готує види по одному, поки гравець у меню; повертає, чи лишилися ще
-    warm() { const k = KINDS.findIndex(q => q.p === undefined); if (k < 0 || !f.on || f.lost) return false; if (f.part) f.part = 0; get(k); if (!gl.isContextLost() && !KINDS.some(q => q.p !== null)) { f.on = false; vizShow(); } return true; },
+    warm() { const k = KINDS.findIndex(q => q.p === undefined); if (k < 0 || !f.on || f.lost) return false; if (f.part) f.part = 0; if (par) { const q = KINDS[k]; if (!q.pre) { q.pre = program(vs, q.code); return true; } if (!gl.getProgramParameter(q.pre, par.COMPLETION_STATUS_KHR)) return true; } get(k); if (!gl.isContextLost() && !KINDS.some(q => q.p !== null)) { f.on = false; vizShow(); } return true; },
     draw() { f.part = 0; f.next(1); },
+    ready:() => KINDS.every(q => q.p !== undefined),
+    // Full HD заставка «ЛСД»; зсув і поворот беруться за модулем періоду, щоб точність не падала з часом
+    orb(z) {
+      if (f.lost) return; if (!orbP) { orbP = program(vs, glOrb); if (!gl.getProgramParameter(orbP, gl.LINK_STATUS)) { console.error('заставка', gl.getShaderInfoLog(gl.getAttachedShaders(orbP)[1])); orbP = null; f.on = false; return vizShow(), art(); } orbU = spots(orbP, ['R', 'C', 'D', 'V']); }
+      const [n, X, g, k] = ORB[5], P = 2*Math.PI/n; gl.useProgram(orbP); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, f.w, f.h);
+      gl.uniform2f(orbU.R, f.w, f.h); gl.uniform2f(orbU.C, f.w*f.menu.x, f.h*(1-f.menu.y)); gl.uniform4f(orbU.D, n, X, k*Math.cos(g), k*Math.sin(g)); gl.uniform4f(orbU.V, z/P%2, X*z%P, z*.03%1, z*2%(20*Math.PI)); fill(); f.made++;
+    },
     next(n = f.parts) {
       if (f.lost) return;   // поки відеопам'яті немає, видно картинку стилю
       if (!f.part) { f.n = n; f.begin(); }
@@ -1468,7 +1488,7 @@ const FR = (() => {
     begin() {
       const g = gene(), q = kinds(); get(q[0]); if (q[2] >= -8) get(q[1]);   // готувати треба до малювання: get() перемикає полотно
       const x = g[0]+mid*.05, N = Math.max(3, Math.round(g[7]*.6)), v = VIZ[opt.th]; colors = tint(); cam = {z:fly, S:Math.sin(spin)*1.2, X:g[6], N, k:q[0]};
-      S = {a:q[0], b:q[1], edge:q[2], set:[-1, -1], v4:{F:[Math.cos(x), Math.sin(x), 0, 0], O:[g[3]-.05*bass, g[4]-.04*mid, 0, g[2]], J:[q[3], q[4], Math.sin(geneT*.11), Math.cos(geneT*.083)]}, v1:{X:g[6], N, A:Math.min(1, v.a*g[8]*(1+heat*.12+surge*.15)), Z:fly, S:cam.S, B:Math.min(1.3, bass+surge*.5), H:high, K:v.k, W:(opt.m === FOG && G ? 1 : 0)+(opt.th === 'acid' ? 2 : 0)}};
+      S = {a:q[0], b:q[1], edge:q[2], set:[-1, -1], v4:{F:[Math.cos(x), Math.sin(x), f.menu ? f.menu.x-.5 : 0, f.menu ? .44-f.menu.y : 0], O:[g[3]-.05*bass, g[4]-.04*mid, 0, g[2]], J:[q[3], q[4], Math.sin(geneT*.11), Math.cos(geneT*.083)]}, v1:{X:g[6], N, A:Math.min(1, v.a*g[8]*(1+heat*.12+surge*.15)), Z:fly, S:cam.S, B:Math.min(1.3, bass+surge*.5), H:high, K:v.k, W:(opt.m === FOG && G ? 1 : 0)+(opt.th === 'acid' ? 2 : 0)}};
     }};
   c.addEventListener('webglcontextlost', e => { e.preventDefault(); f.lost = true; });   // preventDefault просить браузер повернути відеопам'ять
   c.addEventListener('webglcontextrestored', () => { if (!init()) { f.on = false; return vizShow(); } f.lost = false; f.part = 0; f.size(); if (G) f.draw(); warmUp(); });
@@ -1553,52 +1573,86 @@ function vizTick(ts) {
   if (v.wave) { ana.getByteTimeDomainData(vt); vx.strokeStyle = vfill; vx.lineWidth = 1.6; vx.lineJoin = 'round'; vx.beginPath(); for (let i = 0; i <= VW; i++) vx.lineTo(i, clamp(VH/2+(vt[Math.min(1023, i*4)]-128)/128*VH*.62, 1, VH-1)); vx.stroke(); return; }
   for (let i = 0; i < 32; i++) { const a = Math.floor(2*Math.pow(150, i/32)), z = Math.max(a+1, Math.floor(2*Math.pow(150, (i+1)/32))); let m = 0; for (let k = a; k < z; k++) if (vf[k] > m) m = vf[k]; const h = Math.pow(m/255, 1.7)*(1+i*.012); peak[i] = Math.max(h, peak[i]-.05); const p = Math.max(.8, Math.min(1, peak[i])*VH); v.mirror ? vx.fillRect(i*4, (VH-p)/2, 3, p) : vx.fillRect(i*4, VH-p, 3, p); }
 }
-// ---- стиль «ЛСД»: круглі плитки й заставка ----
-function orbCanvas(o, w, h, cx, cy, R) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(new ImageData(orbPixels(o, w, h, cx, cy, R), w, h), 0, 0); return c; }
-// Диски рахує фоновий потік один раз; далі відеочип лише крутить і збільшує готові картинки, тож 120 кадрів вони не коштують
-const ORBPX = 448, TRIPPX = 1100, orbUrl = []; let orbJob = null, tripAnim = null;
-const orbsReady = () => orbJob ??= (async () => {
-  const jobs = [...ORB.map(o => [o, ORBPX]), [ORB[5], TRIPPX]], url = (d, s) => new Promise(ok => { const c = document.createElement('canvas'); c.width = c.height = s; c.getContext('2d').putImageData(new ImageData(d, s, s), 0, 0); c.toBlob(b => ok(b ? URL.createObjectURL(b) : ''), 'image/jpeg', .9); });
-  let w = null; try { w = new Worker(URL.createObjectURL(new Blob([$('core').textContent, ';onmessage = e => { const [o, s] = e.data, d = orbPixels(o, s, s); postMessage(d, [d.buffer]); };'], {type:'text/javascript'}))); } catch {}
-  const one = (o, s) => w ? new Promise(ok => { w.onmessage = e => ok(e.data); w.onerror = () => { w = null; ok(orbPixels(o, s, s)); }; w.postMessage([o, s]); }) : sleep().then(() => orbPixels(o, s, s));
-  for (const [i, [o, s]] of jobs.entries()) { orbUrl[i] = await url(await one(o, s), s); if (i === 5) document.documentElement.style.setProperty('--orb', `url("${orbUrl[5]}")`); }
-  w?.terminate(); if (!orbUrl.every(Boolean)) orbJob = null; trip(!G);
-})();
-// політ углиб: кінець кадру збігається з початком, тож повтор непомітний
-const dive = (el, o, ms, back) => { const {s, f} = orbZoom(o), z = (k, r) => ({transform:`translate(-50%,-50%) scale(${k}) rotate(${r}rad)`}), n = 24, fr = Array.from({length:n+1}, (_, i) => z(Math.pow(s, i/n-1), f*i/n)); return el.animate(back ? fr.reverse() : fr, {duration:ms, iterations:Infinity}); };
-let orbN = 0;
-function orb(e, n) {
-  const i = (orbN = (orbN*5+3+n.l)%8), o = ORB[i], b = document.createElement('b'), m = new Image(), d = Math.min(LW-10, G.th*.92), s = orbZoom(o).s; e.style.setProperty('--od', d+'px'); e.style.setProperty('--th', G.th+'px');
-  b.className = 'orb'; b.style.setProperty('--oc', `hsl(${i*45+20} 100% 60%)`); m.alt = ''; m.decoding = 'sync'; if (orbUrl[i]) m.src = orbUrl[i]; m.style.width = m.style.height = d*s*1.02+'px'; m.style.transform = `translate(-50%,-50%) scale(${1/Math.sqrt(s)})`; b.append(m); e.append(b);
-  if (!calm) dive(m, o, (1500+i*170)*Math.log(s), i%3 === 2);
-}
-// заставка меню: великий фрактал, що наближається без кінця, а перед ним гриби
+// ---- жива заставка: той самий фрактал пливе за сценою меню в кольорах стилю ----
+const idle = {p:0, sum:0, a:[], n:0, step:1, lv:1, z:0, touch:0}; addEventListener('pointerdown', () => idle.touch = performance.now(), true); addEventListener('scroll', () => idle.touch = performance.now(), true);
 function trip(menu) {
-  const on = opt.th === 'acid' && menu; show('trip', on); if (!on) { tripAnim?.cancel(); tripAnim = null; return; } if (orbUrl.length < 9) { orbsReady(); return show('trip', false); }
-  if (calm) return show('trip', false);
-  const r = $('scene').getBoundingClientRect(), b = {left:r.left, width:r.width, top:r.top, height:r.height};
-  const cx = b.left+b.width*(b.width < 700 ? .66 : .5), cy = b.top+b.height*.42, im = $('tripI'), s = orbZoom(ORB[5]).s, d = 2*Math.hypot(Math.max(cx, W-cx), Math.max(cy, H-cy))*s;
-  if (im.src !== orbUrl[8]) im.src = orbUrl[8]; im.style.cssText = `left:${cx}px;top:${cy}px;width:${d}px;height:${d}px`; tripAnim?.cancel(); tripAnim = dive(im, ORB[5], 14000);
-  const c = $('tripC'), q = Math.min(2, devicePixelRatio || 1); c.width = W*q; c.height = H*q; const x = c.getContext('2d'); x.scale(q, q); shrooms(x, W, b);
+  const on = !!(menu && FR?.on && opt.viz && !calm), was = $('trip').contains($('fract')); show('trip', on); document.documentElement.toggleAttribute('data-live', on);
+  if (!on) { if (was) { $('board').prepend($('fract')); FR.menu = null; FR.size(); if (G) FR.draw(); } return; }
+  if (!was) $('trip').prepend($('fract')); const r = $('scene').getBoundingClientRect(); if (!r.width) return FR.menu ??= {x:.5, y:.3, lv:1};
+  const b = {left:r.left, width:r.width, top:r.top, height:r.height}, cx = b.left+b.width*(b.width < 700 ? .66 : .5), bt = b.top+b.height;
+  FR.menu = {x:cx/W, y:(b.top+b.height*.42)/H, lv:opt.th === 'acid' || opt.hd ? 0 : idle.lv}; FR.size(); idle.a = []; idle.sum = 0; if (opt.th !== 'acid') grow('menu');
+  // сцена без неба на прозорому полотні перед фракталом; під списком пісень вона плавно зникає
+  const c = $('tripC'), q = Math.min(2, devicePixelRatio || 1); c.width = W*q; c.height = H*q; const x = c.getContext('2d'); x.scale(q, q); x.save(); x.beginPath(); x.rect(b.left, 0, b.width, bt+70); x.clip();
+  front = true; ART[opt.th](x, W, H, b, b.top+b.height*.74, cx, true); front = false; x.restore();
+  if (bt < H-1) { x.globalCompositeOperation = 'destination-out'; x.fillStyle = grad(x, bt+8, bt+70, '#0000', '#000'); x.fillRect(0, bt+8, W, H); }
+  idle.p = 0;
+}
+function menuTick(ts) {
+  if (!FR?.menu || FR.lost || !FR.on || document.hidden || !$('load').hidden) { idle.p = 0; return; } const d = idle.p ? ts-idle.p : 0; idle.p = ts; const k = Math.min(d, 60)/1000;
+  idle.z += k*.16; geneT += k*.75; fly += k*.55; spin += k*.14; bass = .22+.16*Math.sin(ts/1100); mid = .25; high = .3;
+  const rest = ts-idle.touch > 4e4 ? 4 : 1; if (++idle.n%Math.max(idle.step, rest) === 0 || !d) opt.th === 'acid' ? FR.orb(idle.z) : FR.next(1);   // телефон лежить без діла: бережемо батарею
+  // меню має гортатися плавно: якщо кадрів бракує, у «ЛСД» фрактал лишається чітким, але оновлюється рідше, в інших стилях знижується чіткість
+  if (!d || d > 400 || rest > 1 || !FR.ready()) { idle.a = []; idle.sum = 0; return; } idle.a.push(d); if ((idle.sum += d) < 1500) return;
+  const a = idle.a.sort((x, y) => x-y), base = Math.min(17, a[Math.floor(a.length*.1)]), slow = a.filter(x => x > base*1.7).length > a.length*.3; idle.a = []; idle.sum = 0; if (!slow) return;
+  if (opt.th === 'acid' || opt.hd || idle.lv >= 4) idle.step = Math.min(4, idle.step+1); else { FR.menu.lv = ++idle.lv; FR.size(); }
+}
+// ---- стиль «ЛСД»: гриби-плитки й заставка ----
+function orbCanvas(o, w, h, cx, cy, R) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(new ImageData(orbPixels(o, w, h, cx, cy, R), w, h), 0, 0); return c; }
+// Візерунок кнопок і гриби для плиток готуються один раз
+const ORBPX = 448, capUrl = []; let orbJob = null;
+const toUrl = (c, type) => new Promise(ok => c.toBlob(b => ok(b ? URL.createObjectURL(b) : ''), type, .9));
+const orbsReady = () => orbJob ??= (async () => {
+  const url = await toUrl(orbCanvas(ORB[5], ORBPX, ORBPX, ORBPX/2, ORBPX/2, ORBPX/2), 'image/jpeg'); if (url) document.documentElement.style.setProperty('--orb', `url("${url}")`);
+  for (let i = 0; i < CAPS.length; i++) { await sleep(); capUrl[i] = await toUrl(sprite(i), 'image/png'); }
+  if (!capUrl.every(Boolean)) orbJob = null;
+})();
+// ---- гриби ----
+const RB = ['#ff2f6e', '#ff9a2e', '#f2ff3e', '#2effa0', '#2ea8ff', '#b02eff'];
+// (a, y) — низ ніжки, h — її висота, r — півширини капелюшка, c0 — перший колір смуг, tall — висота капелюшка, tex — візерунок замість смуг
+function mushroom(x, a, y, h, r, lean, c0, tall = 1, tex = null, rim = 0) {
+  const w = h*.13, tx = a+lean*h, ty = y-h, L = Math.max(2, h*.022), T = r*1.22*tall; x.lineJoin = 'round';
+  const leg = () => { x.beginPath(); x.moveTo(a-w*1.25, y); x.quadraticCurveTo(a-w*.3, y-h*.5, tx-w*.7, ty); x.lineTo(tx+w*.7, ty); x.quadraticCurveTo(a+w*1.1, y-h*.5, a+w*1.25, y); x.quadraticCurveTo(a, y+w*.5, a-w*1.25, y); x.closePath(); };
+  const cap = () => { x.beginPath(); x.moveTo(-r, 0); x.bezierCurveTo(-r*1.02, -T*.78, -r*.4, -T, 0, -T); x.bezierCurveTo(r*.4, -T, r*1.02, -T*.78, r, 0); x.quadraticCurveTo(0, r*.34, -r, 0); x.closePath(); };
+  const tilt = f => { x.save(); x.translate(tx, ty+h*.06); x.rotate(lean*.9); f(); x.restore(); };
+  if (rim) { x.strokeStyle = '#fff'; x.lineWidth = rim*2; leg(); x.stroke(); tilt(() => { cap(); x.stroke(); }); }   // світлий контур, щоб гриб не губився на фракталі
+  x.strokeStyle = '#0d0220'; x.lineWidth = L; x.fillStyle = grad(x, ty, y, '#fff', '#ffd9f6', '#c48bff'); leg(); x.fill(); x.stroke();
+  tilt(() => {
+    cap(); x.save(); x.clip();
+    if (tex) x.drawImage(tex, -r*1.15, -T*.5-r*1.15, r*2.3, r*2.3); else for (let i = 0; i < 6; i++) { x.fillStyle = RB[(i+c0)%6]; x.beginPath(); x.ellipse(0, -T, r*(1.75-i*.29), T*(1.33-i*.22), 0, 0, 7); x.fill(); x.lineWidth = L*.6; x.stroke(); }
+    if (!tex) { x.fillStyle = '#fff'; for (const [p, q, z] of [[-.55, -.34, .13], [.06, -.51, .17], [.6, -.3, .12], [-.16, -.15, .1], [.3, -.8, .08], [-.34, -.74, .09]]) { x.beginPath(); x.ellipse(p*r, q*T, z*r, z*r*.82, 0, 0, 7); x.fill(); x.stroke(); } }
+    x.fillStyle = '#ffffff60'; x.beginPath(); x.ellipse(-r*.42, -T*.68, r*.3, r*.11, -.6, 0, 7); x.fill(); x.restore(); x.lineWidth = L; cap(); x.stroke();
+  });
+}
+// вісім грибів для плиток: [нахил, перший колір, висота капелюшка, номер візерунка чи -1 — смуги]
+const CAPS = [[.04, 0, 1, 5], [-.06, 1, 1.12, -1], [.07, 0, .86, 1], [-.03, 3, 1, -1], [-.07, 0, 1.2, 2], [.05, 5, .9, -1], [.02, 0, 1.05, 6], [-.05, 2, 1.15, -1]], CW = 300, CH = 400;
+function sprite(i) {
+  const [lean, c0, tall, k] = CAPS[i], c = document.createElement('canvas'); c.width = CW; c.height = CH; const x = c.getContext('2d'), r = CW*.44, T = r*1.22*tall, h = (CH-24-T)/.94;
+  mushroom(x, CW/2-lean*h*.5, CH-16, h, r, lean, c0, tall, k < 0 ? null : orbCanvas(ORB[k], 260, 260, 130, 150, 190), 7); return c;
+}
+let capN = 0;
+function shroomTile(e, n) {
+  const i = capN++%8, m = new Image(), w = Math.min(LW-4, G.th*CW/CH*1.02); e.style.setProperty('--th', G.th+'px'); e.style.setProperty('--mw', w+'px');
+  m.className = 'shr'; m.alt = ''; m.decoding = 'sync'; if (capUrl[i]) m.src = capUrl[i]; m.style.width = w+'px'; m.style.height = w*CH/CW+'px'; if (n.h) e.prepend(tail(n, w)); e.append(m);
+}
+// райдужний хвіст довгої плитки: напівпрозора стрічка, що звивається й звужується догори
+function tail(n, w) {
+  const c = document.createElement('canvas'), q = Math.min(1.5, devicePixelRatio || 1), W0 = LW-6, len = n.len+G.th*.2-w*.2, x = c.getContext('2d'), b = w*.62; c.width = W0*q; c.height = len*q; c.className = 'tail'; c.style.height = len+'px'; x.scale(q, q);
+  const g = x.createLinearGradient(-.5, 0, .5, 0); g.addColorStop(0, '#ff2f6e00'); RB.forEach((v, i) => g.addColorStop(.08+i*.168, v+'d0')); g.addColorStop(1, '#b02eff00'); x.fillStyle = g;
+  const wave = Math.max(70, w*1.15), ph = n.l*1.7, amp = Math.min(w*.13, (W0-b)/2);
+  for (let y = 0; y < len; y += 1) { const k = Math.min(1, y/(w*1.3)), d = len-y, a = Math.min(1, d/(w*.6)); x.save(); x.translate(W0/2+Math.sin(d/wave*Math.PI*2+ph)*amp*a, y); x.scale(b*(.25+.75*Math.sqrt(k))*(1+.07*Math.sin(d/wave*4*Math.PI+1)), 1); x.globalAlpha = .35+.5*k; x.fillRect(-.5, 0, 1, 1.02); x.restore(); }
+  return c;
 }
 function shrooms(x, W, b) {
-  const u = Math.min(b.height, b.width*.9), bt = b.top+b.height, X = k => b.left+b.width*k, RB = ['#ff2f6e', '#ff9a2e', '#f2ff3e', '#2effa0', '#2ea8ff', '#b02eff'];
+  const u = Math.min(b.height, b.width*.9), bt = b.top+b.height, X = k => b.left+b.width*k;
   // веселкові хвилі землі
   for (let i = 0; i < 6; i++) { const lo = i < 5 ? bt : bt+90; x.fillStyle = i < 5 ? RB[i] : grad(x, bt, lo, RB[5], RB[5]+'00'); x.strokeStyle = '#0d0220'; x.lineWidth = Math.max(1.5, u*.008); x.beginPath(); x.moveTo(b.left-9, bt-u*.2); for (let a = b.left-9; a <= b.left+b.width+9; a += 6) x.lineTo(a, bt-u*(.2-i*.033)+Math.sin(a/u*7+i*.55)*u*.028); x.stroke(); x.lineTo(b.left+b.width+9, lo); x.lineTo(b.left-9, lo); x.closePath(); x.fill(); }
-  const one = (a, y, h, r, lean, c0) => {   // стовбур, капелюшок зі смуг, цятки
-    const w = h*.13, tx = a+lean*h, ty = y-h, L = Math.max(2, h*.022); x.lineJoin = 'round'; x.strokeStyle = '#0d0220'; x.lineWidth = L;
-    x.fillStyle = grad(x, ty, y, '#fff', '#ffd9f6', '#c48bff'); x.beginPath(); x.moveTo(a-w*1.25, y); x.quadraticCurveTo(a-w*.3, y-h*.5, tx-w*.7, ty); x.lineTo(tx+w*.7, ty); x.quadraticCurveTo(a+w*1.1, y-h*.5, a+w*1.25, y); x.closePath(); x.fill(); x.stroke();
-    x.save(); x.translate(tx, ty+h*.06); x.rotate(lean*.9); const cap = () => { x.beginPath(); x.moveTo(-r, 0); x.bezierCurveTo(-r*1.02, -r*.95, -r*.4, -r*1.22, 0, -r*1.22); x.bezierCurveTo(r*.4, -r*1.22, r*1.02, -r*.95, r, 0); x.quadraticCurveTo(0, r*.34, -r, 0); x.closePath(); };
-    cap(); x.save(); x.clip(); for (let i = 0; i < 6; i++) { x.fillStyle = RB[(i+c0)%6]; x.beginPath(); x.ellipse(0, -r*1.22, r*(1.75-i*.29), r*(1.62-i*.27), 0, 0, 7); x.fill(); x.lineWidth = L*.6; x.stroke(); }
-    x.fillStyle = '#ffffff'; for (const [p, q, z] of [[-.55, -.42, .13], [.06, -.62, .17], [.6, -.36, .12], [-.16, -.18, .1], [.3, -.98, .08], [-.34, -.9, .09]]) { x.beginPath(); x.ellipse(p*r, q*r, z*r, z*r*.82, 0, 0, 7); x.fill(); x.stroke(); }
-    x.fillStyle = '#ffffff50'; x.beginPath(); x.ellipse(-r*.42, -r*.82, r*.3, r*.11, -.6, 0, 7); x.fill(); x.restore(); x.lineWidth = L; cap(); x.stroke(); x.restore(); };
-  const y = bt-u*.09; one(X(.46), y, u*.34, u*.17, -.12, 3); one(X(.9), y, u*.4, u*.2, .1, 1); one(X(.68), y+u*.03, u*.55, u*.29, .02, 0);
+  const y = bt-u*.09; mushroom(x, X(.46), y, u*.34, u*.17, -.12, 3); mushroom(x, X(.9), y, u*.4, u*.2, .1, 1); mushroom(x, X(.68), y+u*.03, u*.55, u*.29, .02, 0);
 }
 // ---- вибір стилю ----
 function setTheme(t) { opt.th = ART[t] ? t : 'synth'; document.documentElement.dataset.theme = opt.th; document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); saveOpt(); vizSetup(); art(); list(); if (cur) { cover($('sArt'), cur, .46, .62); cover($('pArt'), cur); } }
 function swatches() { for (const c of document.querySelectorAll('#themes canvas')) { c.width = 360; c.height = 152; const x = c.getContext('2d'); x.scale(1, 1); x.save(); ART[c.dataset.t](x, 360, 152, {left:0, width:360, top:0, height:152}, 118, 180, true); x.restore(); } }
 const pawUrl = c => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 14 80 70" fill="${c}"><ellipse cx="20" cy="44" rx="8" ry="10" transform="rotate(-20 20 44)"/><ellipse cx="38" cy="27" rx="8.500" ry="11.500"/><ellipse cx="62" cy="27" rx="8.500" ry="11.500"/><ellipse cx="80" cy="44" rx="8" ry="10" transform="rotate(20 80 44)"/><path d="M50 43c12 0 16 13 22 21 8 12-6 18-12 14-4 3-7 3-10 0-3 3-6 3-10 0-6 4-20-2-12-14 6-8 10-21 22-21z"/></svg>`)}")`;
-function frame(ts) { watch(ts); requestAnimationFrame(frame); if (G?.on) step(ts); }
+function frame(ts) { watch(ts); requestAnimationFrame(frame); if (G?.on) step(ts); else if (!G) menuTick(ts); }
 // руна на плитках фентезі
 document.documentElement.style.setProperty('--rune', `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" fill="none" stroke="#1c242c" stroke-opacity=".6" stroke-width="3.500" stroke-linejoin="round"><path d="M30 5 50 30 30 55 10 30Z"/><path d="M30 17 40 30 30 43 20 30Z"/><path d="M30 5v12M30 43v12M10 30h10M40 30h10"/></svg>')}")`);
 document.documentElement.style.setProperty('--paw', pawUrl('#fbf3a4')); document.documentElement.style.setProperty('--pawp', pawUrl('#ffffff'));
