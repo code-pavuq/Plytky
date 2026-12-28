@@ -2,7 +2,7 @@
 <html lang="uk"><head><meta charset="utf-8">
 <title>Плитки в ритм</title>
 <meta name="claude:search" content="A mobile rhythm game in Ukrainian. The player uploads any audio file, the page follows its beat and melody and builds a four-lane level of falling tiles, and the player taps them in time with two thumbs. Classic piano look by default: ivory, sky blue and gold with black lacquer tiles, plus synthwave, cat, rock, cyberpunk, fantasy and psychedelic themes, with a music visualizer. Lives mode and a classic one-miss mode; tiles speed up through the song. Eighteen built-in melodies, three difficulties, double tiles, long hold tiles, combos and stars.">
-<meta name="tiles-build" content="26"><meta name="tiles-version" content="1.3.3">
+<meta name="tiles-build" content="27"><meta name="tiles-version" content="1.3.4">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#160630"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Плитки">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
@@ -130,7 +130,6 @@ input[type=range]{width:100%;accent-color:var(--cy);margin:0}
 #combo{top:calc(18% + 38px + var(--st)*.6);height:20px;font-size:15px;contain:strict;will-change:transform}
 #count{top:40%;font-size:60px}
 #tip{top:52%;font-size:17px;font-weight:500}
-#hud #tip.fast{font:600 34px/1.2 var(--f),Rubik,sans-serif;color:var(--ink);top:34%}
 #fps{position:absolute;left:12px;bottom:calc(10px + var(--sb));font-size:14px;font-variant-numeric:tabular-nums;pointer-events:none;contain:content;padding:3px 8px;border-radius:6px;background:var(--bg);color:var(--ink)}
 #fps:empty{display:none}
 #res .stars{justify-content:center}
@@ -957,7 +956,7 @@ const meta = n => document.querySelector(`meta[name=${n}]`).content, BUILD = +me
 const LIFE = 0, CLASSIC = 1, RUSH = 2, ZEN = 3, FOG = 4, SOLO = 5, MODES = [
   {k:'', name:'З життями', note:'П’ять життів. Пропуск плитки або натиск повз неї забирає одне.'},
   {k:':c', name:'Класичний', note:'Пропущена плитка або натиск повз неї, і пісня починається спочатку.'},
-  {k:':r', name:'Розгін', note:'Кожні кілька секунд музика й плитки разом стають швидшими, аж до ×2. Протримайся якнайдовше.'},
+  {k:':r', name:'Розгін', note:'Музика й плитки плавно пришвидшуються всю пісню, найшвидше наприкінці. Далі нове коло, ще швидше.'},
   {k:':z', name:'Дзен', note:'Без життів, балів і програшу. Просто грай улюблену пісню.'},
   {k:':f', name:'Туман', note:'Плитки розчиняються у фракталі перед лінією. Довірся ритму. П’ять життів.'},
   {k:':o', name:'Один палець', note:'Плитки лише по одній, встигнеш однією рукою. П’ять життів.'}];
@@ -1140,42 +1139,37 @@ const D = t => { const i = clamp((t-T0)/G.dt, 0, G.path.length-1.001), k = Math.
 const reach = () => { const v = speed(G.t); G.late = Math.min((H-hitY+G.th/2)/v, .8); G.ahead = (hitY+G.th)/v+.6; };
 const clearTiles = () => { for (const n of [...live]) drop(n); };
 // ---- час ----
-// Увесь час у грі — це час пісні. G.R каже, у скільки разів пісня йде швидше за годинник («Розгін»), решта режимів мають 1
-const model = stamp => (anim.currentTime+G.R*clamp((stamp ?? performance.now())-(document.timeline.currentTime ?? performance.now()), -60, 60))/1000+T0;
-const heard = () => G.base.p+(ctx.currentTime-G.base.c)*G.R;   // місце пісні, яке зараз віддає звукова карта
-function faster(R) {
-  const c = ctx.currentTime+.01; G.base = {c, p:G.base.p+(c-G.base.c)*G.R}; G.R = R; src.playbackRate.setValueAtTime(R, c);
-  anim.updatePlaybackRate(R); prog.updatePlaybackRate(R); G.rate = 1; G.err = null; G.next = performance.now()+300; hud();
-}
+// Увесь час у грі — це час пісні, а стрічку й звук веде рівний годинник (tau, секунди від початку стрічки). У більшості режимів вони збігаються,
+// а в «Розгоні» пісня плавно випереджає годинник. Криву рахуємо наперед, раз на коло, і вона одна для плиток і звуку, тож розійтися вони не можуть.
+// G.song[i] — місце пісні в мить i*STEP; G.R — теперішня швидкість пісні
+const STEP = .2, PEAK = [1, 1.4, 1.7, 1.9, 2], topOf = lap => PEAK[Math.min(lap, PEAK.length-1)];
+const rateAt = t => { if (opt.m !== RUSH) return 1; const a = topOf(G.lap), x = clamp(t/cur.an.dur, 0, 1); return a+(topOf(G.lap+1)-a)*x*(.5+.5*x); };   // спершу ледь помітно, найшвидше — в самому кінці пісні
+function warp(end) { const s = G.song = [T0]; while (s.at(-1) < end) s.push(s.at(-1)+rateAt(s.at(-1))*STEP); s.push(s.at(-1)+rateAt(end)*STEP); }
+const songAt = u => { const s = G.song, i = clamp(Math.floor(u/STEP), 0, s.length-2); return s[i]+(s[i+1]-s[i])*(u/STEP-i); };
+const tau = t => { const s = G.song; let a = 0, b = s.length-2; while (a < b) { const m = (a+b+1) >> 1; if (s[m] <= t) a = m; else b = m-1; } return (a+(t-s[a])/(s[a+1]-s[a]))*STEP; };
+const model = stamp => songAt((anim.currentTime+clamp((stamp ?? performance.now())-(document.timeline.currentTime ?? performance.now()), -60, 60))/1000);
+const heard = () => G.base.u+ctx.currentTime-G.base.c;   // мить годинника, яку зараз віддає звукова карта
 function sync(ts) {
   const lat = Math.min(.5, ctx.outputLatency || ctx.baseLatency || 0), age = ts-G.start; G.lat = G.lat == null ? lat : age < 1300 ? G.lat+(lat-G.lat)*.1 : G.lat;
-  const e = heard()-(G.lat+opt.of/1000)*G.R-model(); G.err = G.err == null ? e : G.err+(e-G.err)*.06;
+  const e = heard()-G.lat-opt.of/1000-anim.currentTime/1000; G.err = G.err == null ? e : G.err+(e-G.err)*.06;
   if (ts < G.next) return;
   if (age < 1300 || Math.abs(G.err) > .25) { G.next = ts+200; if (Math.abs(G.err) > .004) { anim.currentTime += G.err*1000; G.err = null; } }   // під час відліку
-  else { G.next = ts+2000; const r = Math.abs(G.err) > .012 ? 1+clamp(G.err/2, -.015, .015) : 1; if (r !== G.rate) { G.rate = r; anim.updatePlaybackRate(r*G.R); } }   // далі лише непомітне підтягування
+  else { G.next = ts+2000; const r = Math.abs(G.err) > .012 ? 1+clamp(G.err/2, -.015, .015) : 1; if (r !== G.rate) { G.rate = r; anim.updatePlaybackRate(r); } }   // далі лише непомітне підтягування
 }
 // ---- перебіг гри ----
-// ---- «Розгін» ----
-const pace2 = g => Math.min(2, 1+g*.1);
-const marksOf = () => { const m = []; for (let k = 12; k < cur.an.dur-5; k += 12) { const n = level.find(n => n.t >= k); if (n && n.t < cur.an.dur-4 && n.t > (m.at(-1) ?? 0)+6) m.push(n.t); } return m; };
-function boost() {
-  surge = 1;
-  $('tip').textContent = 'Швидше '+times(G.R); $('tip').classList.add('fast');
-  fx($('tip'), [{opacity:0, transform:'scale(.6)'}, {opacity:1, transform:'scale(1.15)', offset:.15}, {opacity:1, transform:'scale(1)', offset:.6}, {opacity:0, transform:'scale(1)'}], 1200).onfinish = () => { $('tip').classList.remove('fast'); if (G?.on && G.t > G.from) $('tip').textContent = ''; };
-  flashes.forEach(e => fx(e, [{opacity:.8}, {opacity:0}], 500));
-}
 const fresh = () => level.map(n => ({...n, st:0, el:null})), times = v => '×'+v.toFixed(2).replace('.', ',');
-function newGame() { if (opt.viz && !calm && FR?.on) grow(String(cur.id)); clearTiles(); heat = surge = 0; G = {tiles:fresh(), R:1, lap:0, stage:0, marks:marksOf(), sc:0, combo:0, max:0, lives:LIVES, n:[0,0,0,0], used:false, on:false, stars:-1, t:0}; hud(); run(0, 2.2); }
+function newGame() { if (opt.viz && !calm && FR?.on) grow(String(cur.id)); clearTiles(); heat = surge = 0; G = {tiles:fresh(), R:1, lap:0, sc:0, combo:0, max:0, lives:LIVES, n:[0,0,0,0], used:false, on:false, stars:-1, t:0}; hud(); run(0, 2.2); }
 function run(from, lead) {
-  lead *= G.R; audio(); stop(); clearTiles(); held.clear();
+  audio(); stop(); clearTiles(); held.clear();
   const st = level.step, row = H*.225*clamp(st/.2, .75, 1.15), th = Math.min(row, row*.9*opt.sp); if (G.th !== th || G.w !== LW) { (pool.tap || []).forEach(e => e.remove()); pool.tap = []; }
   G.v0 = Math.min(row/st*.9, H)*opt.sp;   // не швидше за екран на секунду на старті, хоч який темп
-  G.th = th; G.w = LW; const dur = cur.an.dur+8, n = 90; G.dt = dur/n; G.path = [0]; for (let i = 0; i < n; i++) G.path.push(G.path[i]+G.dt*speed(T0+(i+.5)*G.dt)); G.t = from-lead; reach();
-  src = ctx.createBufferSource(); src.buffer = cur.buf; src.playbackRate.value = G.R; src.connect(gain); src.connect(ana); gain.gain.cancelScheduledValues(0); gain.gain.setValueAtTime(1, ctx.currentTime); quiet = false;
-  const when = ctx.currentTime+lead/G.R; src.start(when, from); Object.assign(G, {base:{c:when, p:from}, from, t:from-lead, on:true, err:null, lat:null, rate:1, next:0, start:performance.now(), i:0, count:9});
-  while (G.i < G.tiles.length && G.tiles[G.i].t+G.tiles[G.i].h < from-lead-1) G.i++;
-  strip.getAnimations().forEach(a => a.cancel()); anim = strip.animate(G.path.map(y => ({transform:`translate3d(0,${y}px,0)`})), {duration:dur*1000, fill:'both'}); anim.currentTime = (from-lead-T0)*1000; anim.playbackRate = G.R;
-  prog?.cancel(); prog = $('fill').animate([{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], {duration:cur.an.dur*1000, delay:lead*1000, fill:'both'}); if (from) prog.currentTime = from*1000; prog.playbackRate = G.R; $('board').dataset.m = opt.m;
+  G.th = th; G.w = LW; const dur = cur.an.dur+8, n = 90; G.dt = dur/n; G.path = [0]; for (let i = 0; i < n; i++) G.path.push(G.path[i]+G.dt*speed(T0+(i+.5)*G.dt)); warp(T0+dur); const u0 = tau(from), z = tau(0); G.R = rateAt(from); G.t = songAt(u0-lead); reach();
+  src = ctx.createBufferSource(); src.buffer = cur.buf; src.playbackRate.value = rateAt(songAt(Math.floor(u0/STEP+1e-6)*STEP)); src.connect(gain); src.connect(ana); gain.gain.cancelScheduledValues(0); gain.gain.setValueAtTime(1, ctx.currentTime); quiet = false;
+  const when = ctx.currentTime+lead; src.start(when, from); if (opt.m === RUSH) for (let i = Math.ceil(u0/STEP+1e-6); i < G.song.length-1; i++) src.playbackRate.setValueAtTime((G.song[i+1]-G.song[i])/STEP, when+i*STEP-u0);
+  Object.assign(G, {base:{c:when, u:u0}, from, on:true, err:null, lat:null, rate:1, next:0, start:performance.now(), i:0, count:9});
+  while (G.i < G.tiles.length && G.tiles[G.i].t+G.tiles[G.i].h < G.t-1) G.i++;
+  strip.getAnimations().forEach(a => a.cancel()); anim = strip.animate(G.path.map((y, i) => ({transform:`translate3d(0,${y}px,0)`, offset:Math.min(1, tau(T0+i*G.dt)/tau(T0+dur))})), {duration:tau(T0+dur)*1000, fill:'both'}); anim.currentTime = (u0-lead)*1000;
+  prog?.cancel(); prog = $('fill').animate(Array.from({length:21}, (_, i) => ({transform:`scaleX(${i/20})`, offset:Math.min(1, (tau(cur.an.dur*i/20)-z)/(tau(cur.an.dur)-z))})), {duration:(tau(cur.an.dur)-z)*1000, delay:lead*1000, fill:'both'}); if (from) prog.currentTime = (u0-z)*1000; $('board').dataset.m = opt.m;
   for (const id of ['menu','song','paused','res']) show(id, false); show('hud'); show('board'); if (!from && !G.lap) art(); $('tip').textContent = from ? '' : G.lap ? `Коло ${G.lap+1}. Швидше!` : 'Торкайся плиток у ритм'; hud(); step(performance.now());
 }
 const stop = () => { if (src) { try { src.stop(); } catch {} src.disconnect(); src = null; } };
@@ -1221,8 +1215,8 @@ function down(l, id, x, y, stamp) {
   const e = Math.abs(n.t-t)/G.R, q = e < .08 ? 0 : e < .17 ? 1 : 2; n.st = 1; n.at = t; G.n[q]++; G.combo++; G.max = Math.max(G.max, G.combo);
   G.sc += 3-q; say(q < 2 ? q : n.t > t ? 2 : 3); tone(true); if (G.combo % 25 === 0 && G.lives < LIVES) G.lives++;
   if (n.h) {
-    n.st = 2; n.t1 = t; held.set(id, n); const i = n.el.firstChild, full = G.th+n.len, a = clamp(D(t)-D(n.t)+G.th/2, 12, full), left = Math.max(.05, n.t+n.h-t);
-    i.animate([{transform:`scaleY(${a/full})`}, {transform:`scaleY(${1-G.th*.3/full})`}], {duration:left*1000/G.R, fill:'both'}); if (opt.th === 'acid') reel(n, left*1000/G.R);
+    n.st = 2; n.t1 = t; held.set(id, n); const i = n.el.firstChild, full = G.th+n.len, a = clamp(D(t)-D(n.t)+G.th/2, 12, full), left = Math.max(.05, tau(n.t+n.h)-tau(t));
+    i.animate([{transform:`scaleY(${a/full})`}, {transform:`scaleY(${1-G.th*.3/full})`}], {duration:left*1000, fill:'both'}); if (opt.th === 'acid') reel(n, left*1000);
   } else pop(n, clamp(hitY-D(n.t)+D(t), 60, H-40));
   hud();
 }
@@ -1237,13 +1231,11 @@ function step(ts) {
     else if (n.st === 2 && t >= n.t+n.h) { for (const [k, m] of held) if (m === n) held.delete(k); endHold(n); }
     if (t-n.t-n.h > G.late+.25) drop(n);
   }
-  if (G.count) { const c = Math.max(0, Math.ceil((G.from-t)/G.R/.6)); if (c !== G.count) { G.count = c; $('count').textContent = c || ''; if (!c) $('tip').textContent = ''; } }
+  if (G.count) { const c = Math.max(0, Math.ceil((tau(G.from)-tau(t))/.6)); if (c !== G.count) { G.count = c; $('count').textContent = c || ''; if (!c) $('tip').textContent = ''; } }
   const s = Math.floor(clamp(t/cur.an.dur, 0, 1)*3+.01); if (s !== G.stars) { G.stars = s; document.querySelectorAll('#track b').forEach((e, i) => e.classList.toggle('on', i < s)); }
-  // «Розгін»: кожні 12 секунд пісні, рівно на плитці, музика й плитки разом додають 10%; після кінця йде нове коло
   if (opt.m === RUSH) {
-    const g = G.lap*(G.marks.length+1)+G.marks.filter(m => t >= m).length;
-    if (g > G.stage) { G.stage = g; const R = pace2(g); if (R > G.R) { faster(R); boost(); } }
-    if (t > cur.an.dur+.4) { for (const n of [...held.values()]) endHold(n); G.lap++; G.stage = G.lap*(G.marks.length+1); G.R = pace2(G.stage); G.tiles = fresh(); G.stars = -1; G.slipAt = -9; run(0, 1.4); }
+    const was = times(G.R); G.R = rateAt(t); if (times(G.R) !== was) hud();
+    if (t > cur.an.dur+.4) { for (const n of [...held.values()]) endHold(n); G.lap++; surge = 1; G.tiles = fresh(); G.stars = -1; G.slipAt = -9; run(0, 1.4); }   // після кінця — нове коло, ще швидше
     return;
   }
   if (t > cur.an.dur+.4) finish(false);
@@ -1419,7 +1411,7 @@ const HOT = {
   piano:[['#a8d8c8','#b8c8f0','#ffe08a'], ['#ffdc8c','#a8d4c0','#ffc890'], ['#ffc27a','#f0a0a0','#fff0b0'], ['#ff9a7a','#ffcf60','#ffffff']],
   fantasy:[['#9a8f9c','#5a3a40','#e89a3a'], ['#b8705a','#6a2420','#f3ac40'], ['#d8602e','#8e1a16','#ffc45c'], ['#ffa23a','#c2200f','#ffe9a0']]};
 const rgb = x => [1, 3, 5].map(j => parseInt(x.slice(j, j+2), 16)/255);
-let heat = 0, surge = 0;   // heat: 0 — звичайна швидкість, 1 — подвійна; surge — короткий ривок у мить пришвидшення
+let heat = 0, surge = 0;   // heat: 0 — звичайна швидкість, 1 — подвійна; surge — короткий ривок на початку нового кола
 // «ЛСД»: кольори весь час пливуть по колу веселки
 const wheel = h => [0, .33, .67].map(q => clamp(.62+.48*Math.cos(2*Math.PI*(h+q)), 0, 1));
 const tint = () => { const v = VIZ[opt.th], g = v.g || 1; if (v.m && FR?.menu) return v.m.map(rgb); const c = tones(); return g === 1 ? c : c.map(a => a.map(v => v*g)); };   // g — посвітлення для зовсім світлих стилів, m — насиченіші кольори для меню
