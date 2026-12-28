@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Плитки в ритм</title>
+<meta name="claude:search" content="A mobile rhythm game in Ukrainian. The player uploads any audio file, the page follows its beat and melody and builds a four-lane level of falling tiles, and the player taps them in time with two thumbs. Synthwave look: striped sunset sun, purple sky, striped sun by default, plus cat, rock, cyberpunk, black-and-white piano and fantasy themes, with a music visualizer. Lives mode and a classic one-miss mode; tiles speed up through the song. Fifteen built-in melodies, three difficulties, double tiles, long hold tiles, combos and stars.">
+<meta name="tiles-build" content="17"><meta name="tiles-version" content="1.4">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#160630"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Плитки">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Forum&family=Oswald:wght@600&family=Playfair+Display:wght@600&family=Rubik:wght@400;500;700&family=Rubik+Dirt&family=Tektur:wght@600&family=Unbounded:wght@600&display=swap">
+<style>
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark;--f:Unbounded;--bg:#160630;--ink:#fff4fb;--line:#5a2a86;--soft:#cdb2e6;--cy:#38e8ff;--ac:#160630;--mg:#ff3fa8;--or:#ff9a4a;--card:#210a44;--veil:#12042ad9;--top:#12042acc;--main:linear-gradient(90deg,#ff3fa8,#ff7d5c 60%,#ffb050);--mink:#22063f;--mglow:0 0 20px #ff3fa866;--rad:12px;--board:#0f03268c;--lane:#ff8fe066;--hl:#fff;--tap:linear-gradient(#7df6ff,#2fb4ff 55%,#5a6bff);--tapb:#e2fcff;--tapg:#38c8ff;--hold:linear-gradient(#ffb050,#ff5f86 50%,#ff2fb0);--holdb:#ffe6d8;--holdg:#ff4f9c;--rail:#fff;--fill:#3a1fd0;--flash:#ff3fa88c;--tr:9px;--title:linear-gradient(#fff 20%,#ffc4ec 48%,#ff5fb8 54%,#ffd9a0)}
+[data-theme=cat]{color-scheme:light;--f:Comfortaa;--bg:#fff7fb;--ink:#3a1c3c;--line:#ecd3e6;--soft:#7c5a80;--cy:#e0468f;--ac:#fff;--mg:#e0468f;--or:#e0468f;--card:#fff;--veil:#7a4f96a6;--top:#ffffffd9;--main:#2a1328;--mink:#fbf3a4;--mglow:inset 0 -4px 0 #ecd67c;--rad:20px;--board:#ffffff38;--lane:#fff;--hl:#fff;--tap:#1b0a14;--tapb:#1b0a14;--tapg:#7a4f9680;--hold:#1b0a14;--holdb:#1b0a14;--holdg:#e0468f99;--rail:#fbf3a4;--fill:#ff7fb2;--flash:#ffffffb0;--tr:20px;--title:linear-gradient(#3a1c3c,#3a1c3c)}
+[data-theme=rock]{--f:Oswald;--bg:#120c0b;--ink:#f6eee4;--line:#4d3832;--soft:#c5afa4;--cy:#ff4a2e;--ac:#120c0b;--mg:#ff4a2e;--or:#ff4a2e;--card:#1f1513;--veil:#0a0605d9;--top:#0a0605d9;--main:#e8321c;--mink:#fff;--mglow:0 4px 0 #7d1206;--rad:4px;--board:#0a0605a6;--lane:#ffffff30;--hl:#ff4a2e;--tap:linear-gradient(#fffaf0,#d9cdbb 60%,#a89a88);--tapb:#fff;--tapg:#00000080;--hold:linear-gradient(#ff5a34,#b3150a);--holdb:#ffb199;--holdg:#ff3a1c;--rail:#fff;--fill:#ff9d1e;--flash:#ff4a2e80;--tr:4px;--title:linear-gradient(#fff,#d9cdbb)}
+[data-theme=cyber]{--f:Tektur;--bg:#07090d;--ink:#eefcff;--line:#23404a;--soft:#9fc0c9;--cy:#fcee0a;--ac:#07090d;--mg:#00e5ff;--or:#ff2a55;--card:#0c1218;--veil:#04060ae0;--top:#04060ad9;--main:#fcee0a;--mink:#07090d;--mglow:5px 5px 0 #ff2a55;--rad:0px;--board:#04060a99;--lane:#00e5ff50;--hl:#00e5ff;--tap:linear-gradient(#fff76a,#fcee0a 40%,#e0b400);--tapb:#fffbb0;--tapg:#fcee0a80;--hold:linear-gradient(#5cf2ff,#00a8d6);--holdb:#d6fbff;--holdg:#00e5ff;--rail:#04121a;--fill:#ff4f7a;--flash:#00e5ff80;--tr:0px;--title:linear-gradient(#fcee0a,#fcee0a)}
+[data-theme=piano]{color-scheme:light;--f:"Playfair Display";--bg:#f7f7f5;--ink:#111113;--line:#cfcfcc;--soft:#5c5c60;--cy:#111113;--ac:#fff;--mg:#111113;--or:#6a6a6e;--card:#fff;--veil:#000000b3;--top:#ffffffd9;--main:linear-gradient(#3a3a3e,#0b0b0d 55%);--mink:#fff;--mglow:0 8px 18px #00000047;--rad:8px;--board:#ffffff2e;--lane:#00000030;--hl:#111113;--tap:linear-gradient(100deg,#3b3b40,#0c0c0e 26%,#0c0c0e 78%,#2a2a2e);--tapb:#0c0c0e;--tapg:#0000004d;--hold:linear-gradient(100deg,#3b3b40,#0c0c0e 26%,#0c0c0e 78%,#2a2a2e);--holdb:#0c0c0e;--holdg:#0000004d;--rail:#fff;--fill:#77777d;--flash:#00000038;--tr:0 0 7px 7px;--title:linear-gradient(#fff,#d8d8d8);--ht:#111113;--q:#a8a8ad}
+[data-theme=fantasy]{--f:Forum;--bg:#0c0e11;--ink:#e9e4d8;--line:#3b3f45;--soft:#a8a49a;--cy:#d2ab66;--ac:#14100a;--mg:#c23a2c;--or:#d2ab66;--card:#16191d;--veil:#050608d9;--top:#07090bcc;--main:linear-gradient(#a3302a,#74191a 55%,#4d0f11);--mink:#f6e8cd;--mglow:inset 0 0 0 1px #d2ab6680,0 6px 18px #000a;--rad:4px;--board:#07090ba6;--lane:#c3ccd438;--hl:#ecd9ac;--tap:linear-gradient(#f3f5f6,#b4bec7 48%,#717c87);--tapb:#fbfcfc;--tapg:#00000090;--hold:linear-gradient(#b93a2c,#7d1a1a 60%,#4d0f11);--holdb:#e0b980;--holdg:#c23a2c70;--rail:#f3dfb4;--fill:#e39a3c;--flash:#d2ab6660;--tr:4px;--title:linear-gradient(#fbf9f2,#c9c6bc 58%,#8f8c84)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body{color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+#board{position:fixed;top:0;bottom:0;overflow:hidden;contain:strict;background:repeating-linear-gradient(90deg,var(--lane) 0 1px,#fff0 1px 25%),var(--board);border-right:1px solid var(--lane)}
+#viz{position:absolute;left:0;width:100%;opacity:.8;will-change:contents}
+#fract{position:absolute;inset:0;width:100%;height:100%}
+#glow{position:absolute;left:-30%;right:-30%;top:10%;height:60%;background:radial-gradient(closest-side,var(--mg),#fff0);opacity:0;will-change:opacity}
+#strip{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.tile{position:absolute;left:0;top:0;border-radius:var(--tr);background:var(--tap);border:2px solid var(--tapb);box-shadow:0 0 14px var(--tapg);will-change:transform,opacity;overflow:hidden}
+.tile.hold{background:var(--hold);border-color:var(--holdb);box-shadow:0 0 14px var(--holdg)}
+/* довга плитка: кільце для пальця внизу, рейка вгору й точка, де відпускати */
+.hold i{position:absolute;inset:0;background:var(--fill);transform:scaleY(0);transform-origin:50% 100%;will-change:transform}
+.hold u{position:absolute;left:50%;width:4px;margin-left:-2px;top:22px;bottom:calc(var(--rg) + 13px);border-radius:2px;background:var(--rail)}
+.hold u::before{content:"";position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--rail)}
+.hold s{position:absolute;left:50%;bottom:13px;width:var(--rg);height:var(--rg);margin-left:calc(var(--rg)/-2);border:4px solid var(--rail);border-radius:50%}
+.hold s::before{content:"";position:absolute;inset:22%;border-radius:50%;background:var(--rail)}
+.hold em{position:absolute;left:0;right:0;bottom:calc(var(--rg) + 20px);margin:auto;width:max-content;padding:3px 7px;border-radius:6px;background:var(--rail);color:var(--ht,#7a0b52);font:700 13px/1.2 Rubik,sans-serif}
+[data-theme=cat]{--ht:#1b0a14}
+[data-theme=rock]{--ht:#8d1408}
+[data-theme=cyber]{--ht:#5cf2ff}
+[data-theme=fantasy]{--ht:#5c1212}
+.tile.bad{background:#ff1f3d;border-color:#fff}
+[data-theme=cat] .tile:not(.hold){background:var(--paw) 50% 14px/62% auto no-repeat,var(--tap)}
+[data-theme=fantasy] .tile:not(.hold):not(.bad){background:var(--rune) 50% 50%/auto 58% no-repeat,var(--tap)}
+[data-theme=cat] .tile.bad{background:#ff5b73}
+#slip{position:absolute;left:0;top:0;width:25%;border-radius:var(--tr);background:#ff1f3d;border:2px solid #fff;opacity:0;pointer-events:none}
+#line{position:absolute;left:0;right:0;height:3px;margin-top:-1.5px;background:var(--hl);box-shadow:0 0 6px var(--hl),0 0 16px var(--mg);will-change:transform}
+.flash{position:absolute;top:0;height:var(--hit);width:25%;background:linear-gradient(#fff0 45%,var(--flash));opacity:0;will-change:opacity}
+.burst{position:absolute;width:25%;aspect-ratio:1;margin-top:-12.5%;border:3px solid var(--hl);border-radius:50%;opacity:0;will-change:transform,opacity;pointer-events:none}
+[data-theme=cyber] .burst{border-radius:0}
+[data-theme=cat] .burst{border:0;background:var(--pawp) center/contain no-repeat;border-radius:0}
+.flash:nth-of-type(3),.burst:nth-last-of-type(3){left:25%}
+.flash:nth-of-type(4),.burst:nth-last-of-type(2){left:50%}
+.flash:nth-of-type(5),.burst:nth-last-of-type(1){left:75%}
+h1,h2,.num{font-family:var(--f),Unbounded,Rubik,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,.up{font:500 16px/1.2 Rubik,sans-serif;color:inherit;border:1px solid var(--line);border-radius:var(--rad);min-height:48px;padding:12px 18px;cursor:pointer;touch-action:manipulation}
+:focus-visible,.up:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.main{color:var(--mink);font-weight:700}
+#menu{position:fixed;inset:0;display:grid}
+#scene{position:relative;padding:calc(22px + var(--st)) 20px 22px;pointer-events:none}
+h1{position:relative;font-size:clamp(28px,7.6vw,46px);max-width:5.4em;background:var(--title);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 var(--bg))}
+[data-theme=rock] h1{font-family:"Rubik Dirt",Oswald,sans-serif;font-weight:400;font-size:clamp(30px,8.4vw,64px);text-transform:uppercase;line-height:.98}
+.panel{padding:20px max(16px,calc(50% - 300px)) calc(28px + var(--sb));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.up{display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;position:relative}
+.up input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.note{color:var(--soft);font-size:14px;margin:10px 0 0}
+#err{color:var(--mg);font-weight:500;margin:10px 0 0}
+ul{list-style:none;padding:0;border-bottom:1px solid var(--line)}
+li{display:flex;align-items:center}
+li .go{border:0;flex:1;display:grid;align-items:center;background:none;text-align:left;border-radius:0}
+li .go>svg{width:44px;height:44px}
+li b{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+li small{color:var(--soft);font-size:14px}
+.stars{display:inline-flex;gap:2px}
+.stars svg{width:18px;height:18px}
+.x{border:0;width:44px;padding:0;color:var(--soft);font-size:22px}
+.cover{position:fixed;inset:0;background:var(--veil);display:grid;place-items:center;padding:calc(16px + var(--st)) 16px calc(16px + var(--sb));overflow:auto}
+.card{width:min(100%,430px);border:1px solid var(--mg);padding:22px;display:grid;gap:14px}
+.card h2{font-size:24px;overflow-wrap:anywhere}
+.card p{margin:0;color:var(--soft)}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+fieldset{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:var(--rad)}
+#mode{grid-template-columns:repeat(2,minmax(0,1fr))}
+fieldset label{position:relative;text-align:center;border-radius:max(0px,calc(var(--rad) - 3px));padding:12px 2px;font-weight:500;font-size:15px;cursor:pointer}
+fieldset input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+fieldset label:has(:checked){background:var(--cy);color:var(--ac)}
+fieldset label:has(:focus-visible){outline:2px solid var(--ink)}
+#themes{border:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#themes label{padding:0;border:2px solid var(--line);border-radius:var(--rad);overflow:hidden;color:inherit}
+#themes label:has(:checked){background:none;color:inherit}
+#themes canvas{display:block;width:100%}
+#themes span{display:block;padding:9px 4px}
+#map{display:flex}
+#map i{flex:1;background:linear-gradient(var(--or),var(--mg))}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+summary::before{content:"";border:6px solid transparent;border-left-color:currentColor;margin-right:6px}
+details[open] summary::before{transform:rotate(90deg) translateX(3px)}
+.set{display:grid}
+.set span{display:flex;justify-content:space-between;gap:10px}
+input[type=text]{width:100%;min-height:48px;font:16px Rubik,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:var(--rad);padding:0 14px;-webkit-user-select:text;user-select:text}
+#updGo{width:100%;margin-top:8px}
+input[type=range]{width:100%;accent-color:var(--cy);margin:0}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px}
+.chk input{flex:none;accent-color:var(--cy)}
+#bar{height:4px;background:var(--line);border-radius:7px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--cy)}
+#hud{position:fixed;top:0;bottom:0;left:0;right:0;touch-action:none}
+#top{position:absolute;top:0;left:50%;width:var(--bw,100%);transform:translateX(-50%);height:calc(66px + var(--st));padding:calc(12px + var(--st)) 16px 0;will-change:transform;display:grid;align-items:center;text-shadow:0 0 3px var(--bg),0 0 6px var(--bg),0 0 12px var(--bg)}
+#track{position:absolute;top:var(--st);left:0;right:0;height:4px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+#fill{position:absolute;inset:0;background:var(--cy);transform:scaleX(0);transform-origin:0 0;will-change:transform}
+#pause{width:48px;padding:0;border:0;display:grid;place-items:center}
+#pause svg{width:22px;fill:var(--ink);filter:drop-shadow(0 0 3px var(--bg)) drop-shadow(0 0 5px var(--bg))}
+#score{font-size:28px;text-align:center;contain:content}
+#lives{display:flex;justify-content:flex-end;font-size:13px;color:var(--soft)}
+#words,#combo,#count,#tip{position:absolute;left:0;right:0;text-align:center;pointer-events:none;margin:0;text-shadow:0 0 3px var(--bg),0 0 6px var(--bg),0 0 12px var(--bg)}
+#words{top:calc(18% + var(--st)*.6);height:34px}
+#words b{position:absolute;left:0;right:0;font-weight:600;opacity:0;text-shadow:0 0 3px var(--bg),0 0 6px var(--bg),0 0 16px var(--cy);will-change:transform,opacity}
+#combo{top:calc(18% + 38px + var(--st)*.6);height:20px;font-size:15px;contain:strict;will-change:transform}
+#count{top:40%;font-size:60px}
+#tip{top:52%;font-size:17px;font-weight:500}
+#fps{position:absolute;left:12px;bottom:calc(10px + var(--sb));font-size:14px;font-variant-numeric:tabular-nums;pointer-events:none;contain:content;padding:3px 8px;border-radius:6px;background:var(--bg);color:var(--ink)}
+#fps:empty{display:none}
+#res .stars{justify-content:center}
+#res .big{font-size:44px;text-align:center}
+dl{display:grid;grid-template-columns:1fr auto;margin:0;gap:6px 12px}
+dt{color:var(--soft)}
+dd{margin:0;font-weight:700;text-align:right}
+/* ---- оздоблення ---- */
+li.hd.hd{border:0;background:none;box-shadow:none;font-weight:500;color:var(--soft);padding-top:8px;grid-column:1/-1}
+:root{--up:color-mix(in srgb,var(--ink) 8%,var(--card));--rim:color-mix(in srgb,var(--ink) 16%,transparent);--shade:0 18px 50px #0009}
+[data-theme=cat]{--up:#fff5fa;--rim:#f0d3e5;--shade:0 18px 44px #7a4f9640}
+[data-theme=piano]{--up:#f6f6f3;--rim:#d9d9d5;--shade:0 18px 44px #0006}
+[data-theme=piano] fieldset{background:#ececea;box-shadow:inset 0 1px 3px #0003}
+[data-theme=piano] #themes{background:none;box-shadow:none}
+[data-theme=piano] .stars .on{fill:#111113;filter:none}
+[data-theme=fantasy] h1{font-size:clamp(38px,11vw,64px);line-height:1}
+[data-theme=fantasy] h2{font-size:26px}
+[data-theme=piano] h1{filter:none;font-size:clamp(32px,9vw,54px)}
+[data-theme=piano] .panel{box-shadow:0 -3px 0 #0b0b0d,0 -12px 30px #0008}
+[data-theme=rock]{--q:#ffb347}
+[data-theme=cyber]{--q:#ff2a55}
+.ic{width:22px;height:22px;flex:none;fill:currentColor}
+button,.up{display:flex;align-items:center;justify-content:center;gap:9px;border-color:var(--rim);background:linear-gradient(color-mix(in srgb,var(--ink) 9%,transparent),color-mix(in srgb,var(--ink) 3%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 14%,transparent);transition:transform .12s}
+button:active,.up:active{transform:scale(.97)}
+.main{border:0;background:var(--main);box-shadow:inset 0 1.5px 0 #ffffff8c,inset 0 -3px 0 #00000026,var(--mglow)}
+.big{min-height:60px;font-size:19px}
+.big .ic{width:26px;height:26px}
+.l{justify-content:flex-start;padding-left:20px}
+.pill{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(18px + var(--st));pointer-events:auto;border-radius:max(var(--rad),0px);background:color-mix(in srgb,var(--bg) 72%,transparent);padding:10px 14px;font-size:15px}
+#menu{grid-template-rows:minmax(200px,38%) minmax(0,1fr)}
+.panel{position:relative;border:0;border-radius:calc(var(--rad)*2) calc(var(--rad)*2) 0 0;padding-top:22px;background:linear-gradient(var(--card),var(--bg) 220px);box-shadow:inset 0 1.5px 0 var(--mg),0 -16px 40px #0007}
+[data-theme=cat] .panel{box-shadow:inset 0 2px 0 #fff,0 -12px 34px #7a4f9640}
+.up{min-height:64px}
+.sec{font-size:19px;margin:24px 0 10px}
+ul{margin:0 0 18px;border:0;display:grid;gap:10px}
+li{border:1px solid var(--rim);border-radius:calc(var(--rad)*1.3);background:linear-gradient(100deg,var(--up),var(--card));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent),0 6px 16px #0003;overflow:hidden}
+li .go{grid-template-columns:64px minmax(0,1fr) 40px;gap:14px;padding:10px 12px 10px 10px;box-shadow:none;justify-content:stretch}
+li .art{display:block;border-radius:var(--rad);overflow:hidden;height:64px;box-shadow:0 0 0 1px #ffffff40,0 4px 12px #0005}
+li img{display:block;width:64px;height:64px}
+li b{font-size:17px;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+li .stars{margin-top:5px}
+li .stars svg{width:16px;height:16px}
+li small{display:block}
+.pl{width:40px;height:40px;display:grid;place-items:center;border-radius:max(0px,calc(var(--rad)*5 - 10px));background:var(--main);color:var(--mink);box-shadow:inset 0 1px 0 #ffffff80}
+.x{background:none;box-shadow:none;align-self:stretch;min-height:44px}
+.stars svg{fill:color-mix(in srgb,var(--ink) 20%,transparent)}
+.stars .on{fill:#ffc93c;filter:drop-shadow(0 1px 0 #b36a00)}
+.card{border-color:var(--rim);border-radius:calc(var(--rad)*2);background:linear-gradient(var(--up),var(--card) 45%);box-shadow:inset 0 1.5px 0 color-mix(in srgb,var(--mg) 75%,#fff),var(--shade);animation:rise .3s cubic-bezier(.2,.9,.3,1)}
+.cover{animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{transform:translateY(36px);opacity:0}}
+#hero{position:relative;margin:-22px -22px 0;height:200px;overflow:hidden;border-radius:calc(var(--rad)*2) calc(var(--rad)*2) 0 0;display:flex;align-items:flex-end;padding:0 22px 4px}
+#sArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(#000 45%,#0000);mask:linear-gradient(#000 45%,#0000)}
+#hero h2{position:relative;font-size:26px;text-shadow:0 0 4px var(--card),0 0 10px var(--card),0 0 22px var(--card),0 1px 2px var(--card)}
+#sInfo{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+#sInfo div{display:flex;flex-direction:column;align-items:center;border-left:1px solid var(--rim)}
+#sInfo div:first-child{border:0}
+#sInfo dd{font:600 19px/1.3 var(--f),Rubik,sans-serif;text-align:center}
+#sInfo dt{font-size:13px}
+#map{height:48px;align-items:center;gap:3px}
+#map i{border-radius:9px;min-height:4px}
+[data-theme=cyber] #map i{border-radius:0}
+fieldset{border:0;background:color-mix(in srgb,var(--bg) 70%,#000 12%);box-shadow:inset 0 1px 4px #0006,inset 0 0 0 1px var(--rim);padding:4px}
+[data-theme=cat] fieldset{background:#f6e6f0;box-shadow:inset 0 1px 3px #7a4f9630}
+fieldset label:has(:checked){box-shadow:inset 0 1px 0 #ffffff90,0 3px 10px #0005}
+#themes{background:none;box-shadow:none;padding:0}
+#themes label{background:var(--up);border-color:var(--rim)}
+#themes label:has(:checked){border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 6px 18px color-mix(in srgb,var(--cy) 35%,transparent)}
+#themes canvas{height:88px;object-fit:cover}
+.grp{display:grid;gap:14px;padding:16px;margin:0 -8px;border:1px solid var(--rim);border-radius:calc(var(--rad)*1.4);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+h3{margin:0;font:600 17px/1.2 var(--f),Rubik,sans-serif}
+.grp .note{margin:-4px 0 0;color:var(--soft)}
+.set{gap:8px}
+.set b{color:var(--cy)}
+[data-theme=cat] .set b{color:#b8246a}
+.chk{justify-content:space-between;cursor:pointer}
+.chk span{flex:1}
+.chk small{display:block;color:var(--soft);font-size:14px}
+.chk input{appearance:none;-webkit-appearance:none;position:relative;width:54px;height:32px;margin:0;border-radius:var(--sw,16px);background:color-mix(in srgb,var(--ink) 22%,transparent);box-shadow:inset 0 1px 4px #0006;cursor:pointer;transition:background .15s}
+.chk input::before{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:var(--sw,50%);background:#fff;box-shadow:0 2px 5px #0006;transition:transform .15s}
+.chk input:checked{background:var(--cy)}
+.chk input:checked::before{transform:translateX(22px);background:var(--ac)}
+[data-theme=cyber]{--sw:0px}
+[data-theme=rock]{--sw:4px}
+input[type=range]{appearance:none;-webkit-appearance:none;height:32px;background:linear-gradient(90deg,var(--mg),var(--cy)) 0 50%/calc(14px + (100% - 28px)*var(--v,.5)) 8px no-repeat,linear-gradient(color-mix(in srgb,var(--ink) 20%,transparent) 0 0) 0 50%/100% 8px no-repeat;border-radius:var(--sw,16px);cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:var(--sw,50%);background:#fff;border:5px solid var(--cy);box-shadow:0 3px 9px #0007}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--sw,50%);background:#fff;border:5px solid var(--cy)}
+#setOk{position:sticky;bottom:calc(12px + var(--sb));box-shadow:inset 0 1.5px 0 #ffffff8c,0 0 0 8px var(--card),0 -10px 24px 8px var(--card)}
+.now{display:flex;gap:16px;align-items:center}
+.now canvas{width:84px;height:84px;border-radius:var(--rad);box-shadow:0 0 0 1px #ffffff40,0 6px 16px #0006}
+.now p{margin-top:5px}
+.pbar,#bar{height:8px;border-radius:var(--sw,8px);background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}
+.pbar i,#bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mg),var(--cy))}
+.eq{display:flex;align-items:center;justify-content:center;gap:7px;height:84px}
+.eq i{width:10px;height:76px;border-radius:var(--sw,6px);background:linear-gradient(var(--or),var(--mg));animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.35s}
+.eq i:nth-child(3){animation-delay:-.8s}
+.eq i:nth-child(4){animation-delay:-.15s}
+.eq i:nth-child(5){animation-delay:-.6s}
+.eq i:nth-child(6){animation-delay:-1.1s}
+.eq i:nth-child(7){animation-delay:-.45s}
+@keyframes eq{from{transform:scaleY(.18)}}
+#res h2{text-align:center;font-size:26px}
+#res .stars{align-items:flex-end;gap:4px;margin-top:2px}
+#res .stars svg{width:76px;height:76px;animation:pop .5s cubic-bezier(.2,1.6,.4,1) backwards .15s}
+#res .stars svg:nth-child(2){width:100px;height:100px;margin-bottom:12px;animation-delay:.3s}
+#res .stars svg:nth-child(3){animation-delay:.45s}
+@keyframes pop{from{transform:scale(.2) rotate(-30deg);opacity:0}}
+#res .big.num{font-size:58px;min-height:0;background:var(--title);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=synth] #res .big.num,:root:not([data-theme]) #res .big.num{background-image:linear-gradient(#fff,#ffb7e4)}
+[data-theme=piano] #res .big.num{background-image:linear-gradient(#111113,#4a4a4e)}
+#rM{display:flex;gap:3px;height:14px}
+#rM i{border-radius:var(--sw,5px);min-width:5px}
+.q0{--c:var(--cy)}
+.q1{--c:var(--mg)}
+.q2{--c:var(--q,#ffb050)}
+.q3{--c:color-mix(in srgb,var(--ink) 38%,transparent)}
+[data-theme=piano] .q1{--c:#6d6d72}
+[data-theme=rock] .q1{--c:#ffe3c2}
+[data-theme=cat] .q1{--c:#6db8f5}
+#rM i{background:var(--c)}
+#rD{gap:8px 12px}
+#rD dt{display:flex;align-items:center;gap:10px}
+#rD dt::before{content:"";width:12px;height:12px;border-radius:var(--sw,4px);background:var(--c,#0000)}
+#top{grid-template-columns:96px 1fr 96px}
+#pause{border-radius:var(--sw,50%);background:color-mix(in srgb,var(--bg) 62%,transparent);box-shadow:inset 0 0 0 1px var(--rim);margin-left:-4px}
+#lives{gap:3px;flex-wrap:nowrap}
+#lives i{width:16px;height:15px;box-shadow:none;background:color-mix(in srgb,var(--ink) 34%,transparent);-webkit-mask:var(--heart) center/contain no-repeat;mask:var(--heart) center/contain no-repeat}
+#lives .on{background:var(--mg)}
+:root{--heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 18C4 13 0 10 0 5.500A5.200 5.200 0 0 1 10 3a5.200 5.200 0 0 1 10 2.500C20 10 16 13 10 18z'/%3E%3C/svg%3E")}
+#words b{font-size:27px}
+@media(max-width:599px){.sheet{place-items:end center;padding:calc(16px + var(--st)) 0 0}.sheet .card{border-width:0;border-radius:calc(var(--rad)*2) calc(var(--rad)*2) 0 0;padding-bottom:calc(20px + var(--sb))}#set{padding:0;display:block}#set .card{border:0;border-radius:0;min-height:100%;padding:calc(20px + var(--st)) 22px calc(14px + var(--sb))}}
+@media(min-width:600px) and (max-width:899px){.card{width:min(100%,520px)}ul{grid-template-columns:1fr 1fr}#hero{height:250px}}
+@media(min-width:900px){#menu{grid-template:none;grid-template-columns:1fr 480px}.panel{padding:36px 32px;border-radius:0}#scene{padding:44px}}
+@media(min-width:600px) and (min-height:600px){#score{font-size:36px}#words b{font-size:34px}#words{height:46px}#combo{top:calc(18% + 52px + var(--st)*.6);font-size:20px;height:26px}#tip{font-size:22px}#count{font-size:88px}#lives i{width:22px;height:20px}#top{grid-template-columns:140px 1fr 140px}.hold em{font-size:17px}.hold u{width:6px;margin-left:-3px}}
+@media(max-height:520px) and (max-width:899px){#menu{grid-template:none;grid-template-columns:2fr 3fr}h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){#viz,#fract,#glow{display:none}.card,.cover,.eq i,#res .stars svg{animation:none!important}}
+</style></head><body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="board" aria-hidden="true" hidden><canvas id="fract"></canvas><canvas id="viz"></canvas><div id="glow"></div><div class="flash"></div><div class="flash"></div><div class="flash"></div><div class="flash"></div><div id="line"></div><div id="strip"></div><div id="slip"></div><div class="burst"></div><div class="burst"></div><div class="burst"></div><div class="burst"></div></div>
+
+<main id="menu">
+  <div id="scene"><h1>Плитки в&nbsp;ритм</h1><button class="pill" data-set><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h9v2H4zM18 6.500h2v2h-2zM4 15.500h2v2H4zM11 15.500h9v2h-9z"/><circle cx="15.500" cy="7.500" r="3"/><circle cx="8.500" cy="16.500" r="3"/></svg>Налаштування</button></div>
+  <div class="panel">
+    <label class="up main"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4h3v6.500H20v3h-6.500V20h-3v-6.500H4v-3h6.500z"/></svg>Додати свою музику<input type="file" id="file" multiple accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac"></label>
+    <p id="err" role="alert" hidden></p>
+    <h2 class="sec">Пісні</h2>
+    <ul id="list"></ul>
+    <p class="note" id="ios" hidden><b>Щоб гра стала застосунком:</b> у Safari натисни «Поділитися», потім «На екран “Додому”». Пісні додавай уже з нової іконки, бо список у Safari окремий.</p>
+    <details id="upd" hidden><summary><span>Оновлення гри <span id="ver"></span></span></summary>
+      <label class="set"><span>Адреса репозиторію GitHub</span><input type="text" id="updUrl" placeholder="власник/назва" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+      <button id="updGo">Зберегти й перевірити</button><p class="note" id="updMsg" role="status"></p></details>
+    <p class="note">Можна вибрати кілька пісень одразу: MP3, M4A, WAV, OGG або FLAC. Музика обробляється й зберігається лише на цьому пристрої. Посилання Spotify не підійдуть: сервіс не віддає аудіофайли.</p>
+  </div>
+</main>
+
+<div class="cover" id="load" hidden><div class="card"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h2 id="loadT">Слухаю музику</h2><div id="bar"><i></i></div><p id="loadP"></p></div></div>
+
+<div class="cover sheet" id="song" hidden><div class="card">
+  <div id="hero"><canvas id="sArt" width="860" height="440" aria-hidden="true"></canvas><h2 id="sName"></h2></div>
+  <dl id="sInfo"></dl><div id="map" aria-hidden="true"></div>
+  <fieldset id="diff" aria-label="Складність">
+    <label><input type="radio" name="d" id="d0" value="0">Легко</label>
+    <label><input type="radio" name="d" id="d1" value="1">Нормально</label>
+    <label><input type="radio" name="d" id="d2" value="2">Складно</label></fieldset>
+  <fieldset id="mode" aria-label="Режим">
+    <label><input type="radio" name="m" id="m0" value="0">З життями</label>
+    <label><input type="radio" name="m" id="m1" value="1">Класичний</label></fieldset>
+  <p class="note" id="mNote" style="margin:-6px 0 0"></p>
+  <button class="main big" id="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.800a1 1 0 0 0 1.500.870l12.200-7.400a1 1 0 0 0 0-1.740L8.500 3.730A1 1 0 0 0 7 4.600z"/></svg>Грати</button>
+  <div class="row"><button id="back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 4.500l2 2L12 12l5.500 5.500-2 2L8 12z"/></svg>До списку</button><button data-set><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h9v2H4zM18 6.500h2v2h-2zM4 15.500h2v2H4zM11 15.500h9v2h-9z"/><circle cx="15.500" cy="7.500" r="3"/><circle cx="8.500" cy="16.500" r="3"/></svg>Налаштування</button></div>
+</div></div>
+
+<div id="hud" aria-label="Ігрове поле" hidden><div id="top"><div id="track"><i id="fill"></i></div><button id="pause" aria-label="Пауза"><svg viewBox="0 0 20 20"><path d="M5 3h3v14H5zM12 3h3v14h-3z"/></svg></button><div id="score" class="num">0</div><div id="lives"></div></div>
+<div id="words" class="num"><b>Ідеально</b><b class="m">Чудово</b><b class="o">Рано</b><b class="o">Пізно</b><b class="r">Повз</b></div><div id="combo" class="num"></div><div id="count" class="num"></div><p id="tip"></p><div id="fps"></div></div>
+
+<div class="cover" id="paused" hidden><div class="card"><div class="now"><canvas id="pArt" width="168" height="168" aria-hidden="true"></canvas><div><h2>Пауза</h2><p id="pName"></p></div></div><div class="pbar" aria-hidden="true"><i id="pFill"></i></div><button class="main big" id="resume"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.800a1 1 0 0 0 1.500.870l12.200-7.400a1 1 0 0 0 0-1.740L8.500 3.730A1 1 0 0 0 7 4.600z"/></svg>Продовжити</button><button class="l" id="again1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.500L6.500 6.500 12 11.500V8a5 5 0 1 1-5 5H4a8 8 0 1 0 8-8z"/></svg>Почати спочатку</button><button class="l" data-set><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h9v2H4zM18 6.500h2v2h-2zM4 15.500h2v2H4zM11 15.500h9v2h-9z"/><circle cx="15.500" cy="7.500" r="3"/><circle cx="8.500" cy="16.500" r="3"/></svg>Налаштування</button><button class="l" id="quit1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v2.600H4zM4 10.700h16v2.600H4zM4 15.900h16v2.600H4z"/></svg>Вийти до списку</button></div></div>
+
+<div class="cover" id="res" hidden><div class="card"><h2 id="rT"></h2><div class="stars" id="rS"></div><div class="num big" id="rN"></div><p id="rB" style="text-align:center"></p><div id="rM" aria-hidden="true"></div><dl id="rD"></dl>
+  <button class="main" id="cont">Продовжити звідси</button><div class="row"><button id="again2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.500L6.500 6.500 12 11.500V8a5 5 0 1 1-5 5H4a8 8 0 1 0 8-8z"/></svg>Ще раз</button><button id="quit2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v2.600H4zM4 10.700h16v2.600H4zM4 15.900h16v2.600H4z"/></svg>До списку</button></div></div></div>
+
+<div class="cover" id="set" hidden><div class="card">
+  <h2>Налаштування</h2>
+  <section class="grp"><h3>Стиль</h3>
+    <fieldset id="themes" aria-label="Стиль"><label><input type="radio" name="th" id="th-synth" value="synth"><canvas data-t="synth"></canvas><span>Сінтвейв</span></label><label><input type="radio" name="th" id="th-cat" value="cat"><canvas data-t="cat"></canvas><span>Котячий</span></label><label><input type="radio" name="th" id="th-rock" value="rock"><canvas data-t="rock"></canvas><span>Рок</span></label><label><input type="radio" name="th" id="th-cyber" value="cyber"><canvas data-t="cyber"></canvas><span>Кіберпанк</span></label><label><input type="radio" name="th" id="th-piano" value="piano"><canvas data-t="piano"></canvas><span>Піаніно</span></label><label><input type="radio" name="th" id="th-fantasy" value="fantasy"><canvas data-t="fantasy"></canvas><span>Фентезі</span></label></fieldset></section>
+  <section class="grp"><h3>Візуалізатор</h3>
+    <label class="chk"><span>Візуалізатор<small>Без нього на тлі буде картинка</small></span><input type="checkbox" id="vizOn"></label>
+    <div class="set" id="hdBox"><span>Чіткість візуалізатора</span><fieldset id="hd" aria-label="Чіткість візуалізатора" style="grid-template-columns:1fr 1fr"><label><input type="radio" name="hd" id="hd0" value="0">Авто</label><label><input type="radio" name="hd" id="hd1" value="1">Завжди Full HD</label></fieldset></div>
+    <p class="note" id="hdNote">«Авто» вмикає Full HD, якщо пристрій встигає. Якщо із «Завжди Full HD» плитки смикаються, поверни «Авто».</p></section>
+  <section class="grp"><h3>Плитки</h3>
+    <label class="set"><span>Кількість плиток <b id="deV"></b></span><input type="range" id="de" min="0.6" max="1.5" step="0.1"></label>
+    <label class="set"><span>Швидкість плиток <b id="spV"></b></span><input type="range" id="sp" min="0.6" max="1.8" step="0.1"></label>
+    <label class="set"><span>Прискорення до кінця пісні <b id="acV"></b></span><input type="range" id="ac" min="0" max="1.5" step="0.1"></label>
+    <label class="chk"><span>Без програшу<small>Діє в режимі «З життями»</small></span><input type="checkbox" id="nf"></label></section>
+  <section class="grp"><h3>Звук і екран</h3>
+    <label class="set"><span>Затримка звуку <b id="ofV"></b></span><input type="range" id="of" min="-150" max="400" step="10"></label>
+    <p class="note">Збільш затримку, якщо у Bluetooth-навушниках звук відстає від плиток.</p>
+    <label class="chk"><span>Показувати FPS під час гри</span><input type="checkbox" id="fpsOn"></label>
+    <p class="note" id="hzNote" hidden></p>
+    <button class="btn ghost" id="hzGo" hidden>Відкрити налаштування екрана</button></section>
+  <button class="main big" id="setOk">Готово</button></div></div>
+
+<script type="x-shader" id="glsl">
+// Фрактали фону. Кожен вид — окрема маленька програма: спільна частина + одна функція вигляду vec4 name(vec2 q,float e),
+// де q — точка всередині дзеркальної плитки (±.75), e — розмір пікселя в цих одиницях. Рядок «//# назва, сектори, дальній шар» додає новий вид.
+// O — зсув і масштаб складання, F — його кут, J — повільні змінні, B H — баси й високі, K — світла тема, c1 c2 c3 — кольори стилю
+precision highp float;
+uniform vec2 R;uniform vec4 O,F,J;uniform vec2 Q;uniform float N,X,Z,S,B,H,K,A;uniform vec3 c1,c2,c3;
+//#body
+//# tiles, 1, 1  — мозаїка зі складанням
+vec4 tiles(vec2 q,float e){
+  float s=1.,tr=9.;
+  for(int i=0;i<4;i++){q=abs(q);q=vec2(F.x*q.x+F.y*q.y,F.x*q.y-F.y*q.x)*O.w-O.xy;s*=O.w;tr=min(tr,dot(q,q));}
+  q=abs(q);float D=mix(max(q.x-.72,q.y-.6),length(q)-.86,K),px=.75*s*e,on=1.-smoothstep(-px,px,D),rim=exp(-abs(D)*7.)*min(1.,.6/px);tr=sqrt(tr);
+  float bev=clamp(-D*1.6,0.,1.);
+  vec3 c=mix(c1,c2,clamp(tr*1.5-.1,0.,1.))*(.26+.32*K+.5*bev)+c3*pow(clamp(1.-tr*2.2,0.,1.),2.)*(.5+1.3*H+.6*B)+mix(c1,c3,.35)*rim*(.2+.7*H+.45*B);
+  return vec4(c,1.)*on+vec4(mix(c1,c3,.35)*rim*.35,rim*.3)*(1.-on);}
+//# julia, 0.5, 1  — спіралі Жуліа
+vec4 julia(vec2 q,float e){
+  vec2 z=q*1.55;float m=1.,n=0.,tr=9.,l=0.;
+  for(int i=0;i<11;i++){m*=2.*sqrt(l=dot(z,z));z=vec2(z.x*z.x-z.y*z.y,2.*z.x*z.y)+J.xy;tr=min(tr,abs(z.x*z.y)+.15*l);if(l>12.)break;n+=1.;}
+  l=max(dot(z,z),1.0001);float d=sqrt(l)*log(l)*.5/max(m,1e-3)/1.55,g=n>10.5?1.:exp(-d*13.),ln=n>10.5?0.:exp(-d/(e*1.6+.004));
+  float t=clamp(n/11.,0.,1.);vec3 c=mix(c2,c1,t)*(.2+.9*g)+c3*(ln*(.35+.7*H)+pow(clamp(1.-tr*5.,0.,1.),3.)*(.3+.9*H+.6*B));
+  return vec4(c,1.)*clamp(g*1.1+.12*t,0.,1.);}
+//# bubbles, 0.75, 1  — бульбашки Аполлонія
+vec4 bubbles(vec2 q,float e){
+  vec2 p=q*1.25+J.zw*.25;float s=1.25,tr=9.,t2=9.;
+  for(int i=0;i<5;i++){p=2.*fract(.5*p+.5)-1.;float l=dot(p,p),k=(1.12+.1*J.z+.05*B)/max(l,.02);p*=k;s*=k;tr=min(tr,l);t2=min(t2,abs(p.x));}
+  float d=.3*abs(p.y)/s,ln=exp(-d/(e*.8+.0035)),f=clamp(1.-e*s*.02,0.,1.);
+  vec3 c=mix(c1,c2,clamp(sqrt(tr)*1.7-.1,0.,1.))*(.3+.3*K+.6*sqrt(tr))*(.55+.75*clamp(t2*2.2,0.,1.))+c3*pow(clamp(1.-tr*3.2,0.,1.),4.)*(.35+1.2*H+.6*B)+mix(c1,c3,.5)*ln*(.45+.8*H)*f;
+  return vec4(c,1.)*clamp(.25+tr*1.7+ln,0.,1.);}
+//# nebula, 0.5, 1  — туманність Калі
+vec4 nebula(vec2 q,float e){
+  vec2 p=q*.95+vec2(.62,.5)+J.zw*.12;float pl=0.,g=0.,tr=9.,l;
+  for(int i=0;i<6;i++){l=max(dot(p,p),.004);p=abs(p)/l-vec2(.82+.08*J.x,.6+.1*J.y);l=length(p);g+=abs(l-pl)/(abs(l-pl)+.9);tr=min(tr,l);pl=l;}
+  g*=.1667;float v=clamp(g*2.1-.38,0.,1.);v*=v;float st=pow(clamp(1.-tr*2.6,0.,1.),3.);
+  vec3 c=mix(c2,c1,clamp(v*1.6,0.,1.))*(.15+1.*v+.7*K)+c3*(st*(.4+1.*H+.6*B)+v*v*.35);
+  return vec4(c,1.)*clamp(v*1.3+st,0.,1.);}
+//# neon, 0.75, 1  — неонові блискавки
+vec4 neon(vec2 q,float e){
+  float s=1.,g=0.,f=0.,w=1.;vec2 p=q*1.3;p.y+=.12;
+  for(int i=0;i<4;i++){p.x=abs(p.x);p-=2.*min(0.,dot(p,vec2(-.866,.5)))*vec2(-.866,.5);
+    float d=max(p.x*.866+p.y*.5,-p.y)-.42,a=abs(d);g+=w*exp(-a/(e*s*1.3+.022));f+=w*exp(-a*7.)*.3;p=vec2(F.x*p.x+F.y*p.y,F.x*p.y-F.y*p.x);p=p*1.75-vec2(.0,.52);p.y=abs(p.y)-.18;s*=1.75;w*=.82;}
+  vec3 c=mix(c1,c2,clamp(f*.8,0.,1.))*(f*.75+g*.45+.45*K)+c3*g*(.16+.4*H+.25*B);
+  return vec4(c,1.)*clamp(g*.8+f*.55,0.,1.);}
+//# newton, 0.5, 0  — сплетені пелюстки Ньютона
+vec4 newton(vec2 q,float e){
+  vec2 z=q*1.7+J.zw*.12+vec2(.21,.13),w;float g=0.,l;
+  for(int i=0;i<7;i++){w=vec2(z.x*z.x-z.y*z.y,2.*z.x*z.y);l=max(dot(w,w),.002);w=(z-vec2(w.x,-w.y)/l)*(.34+.05*J.z);z-=w;g+=exp(-dot(w,w)*9.);}
+  g=clamp(1.-g/7.,0.,1.);float k=clamp(z.y*.6+.5,0.,1.),b=smoothstep(.2,.62,g);
+  vec3 c=mix(mix(c1,c2,k),mix(c1,c3,.4),step(.3,z.x)*.7)*(.25+.3*K+1.3*g)+c3*b*(.3+.9*H+.4*B);
+  return vec4(c,1.)*clamp(.45+g*1.2,0.,1.);}
+//# carpet, 0.6, 1  — килим Серпінського
+vec4 carpet(vec2 q,float e){
+  vec2 p=clamp(q/1.5+.5,0.,.9999),a;float s=1.5,g=0.,f=0.,d,o=1.,h;
+  for(int i=0;i<4;i++){p*=3.;s/=3.;a=abs(p-1.5)-.5;d=max(a.x,a.y);h=.5+.5*sin(dot(floor(p*.0+q*3./s/9.),vec2(3.1,5.7))+Z*2.+float(i)*2.1);
+    float n=smoothstep(e/s,-e/s,d);f+=o*n*(.35+.65*h)*(1.-.15*float(i));g+=o*exp(-abs(d)*s/(e+.006))*(.9-.15*float(i));o*=1.-n;p=fract(p);}
+  vec3 c=mix(c1,c2,clamp(f,0.,1.))*(f*.8+.1+.4*K)+mix(c3,c1,.35)*g*(.3+.7*H+.3*B);
+  return vec4(c,1.)*clamp(f*.8+g*.8+.12,0.,1.);}
+//# koch, 0.5, 1  — хвилі довкола сніжинки Коха
+vec4 koch(vec2 q,float e){
+  vec2 p=q*.86,n=vec2(.5,-.866);p.x=abs(p.x);p.y-=.2887;p-=n*max(0.,dot(p-vec2(.5,0.),n))*2.;n=vec2(.866,-.5);p.x+=.5;float s=1.16;
+  for(int i=0;i<4;i++){p*=3.;s*=3.;p.x-=1.5;p.x=abs(p.x)-.5;p-=n*min(0.,dot(p,n))*2.;}
+  float d=length(p-vec2(clamp(p.x,-1.,1.),0.))/s,v=abs(fract(d*8.-Z*.8)-.5)*2.,w=clamp(e*18.,.05,1.),ln=smoothstep(.55-w,.55+w,v),ed=exp(-d/(e+.006));
+  vec3 c=mix(c1,c2,clamp(d*3.2,0.,1.))*(.18+.85*ln+.3*K)+c3*ed*(.6+.9*H+.4*B)+c3*ln*exp(-d*7.)*.35;
+  return vec4(c,1.)*clamp(.2+.75*ln+ed,0.,1.);}
+//# silk, 0.5, 0  — шовк
+vec4 silk(vec2 q,float e){
+  vec2 p=q*2.1+J.zw*.5;float f=1.,a=0.;
+  for(int i=0;i<5;i++){p+=.72*sin(p.yx*f*1.3+vec2(1.7,4.1)*float(i)+J.zw*1.6)/f;f*=1.55;a+=length(sin(p))*.2;}
+  float v=.5+.5*sin(p.x*3.+p.y*2.),ln=pow(1.-abs(sin(p.x*2.6-p.y*1.4)),6.);
+  vec3 c=mix(c2,c1,v)*(.12+.95*v*a+.6*K)+c3*ln*(.3+.8*H+.4*B);
+  return vec4(c,1.)*clamp(.25+.5*K+v*a+ln,0.,1.);}
+//# weave, 0.6, 0  — плетиво стрічок
+vec4 weave(vec2 q,float e){
+  vec2 p=q*1.6+3.;float s=1.6,o=1.;vec4 r=vec4(0.);
+  for(int i=0;i<3;i++){vec2 b=floor(p),f=p-b-.5;float h=fract(sin(dot(b,vec2(12.98,78.23))+float(i)*3.7)*437.5);if(h<.5)f.x=-f.x;
+    float d=abs(min(length(f-.5),length(f+.5))-.5),x=smoothstep(.17+e*s,.17-e*s,d),l=1.-d/.17,g=exp(-max(d-.17,0.)*14.)*.3;
+    vec3 c=mix(c1,c2,fract(h*7.+float(i)*.5))*(.3+.3*K+.75*l)+c3*pow(max(l,0.),5.)*(.3+.9*H+.5*B);
+    r+=o*(vec4(c,1.)*x+vec4(c2,1.)*g*(1.-x)*.4)*(1.-.25*float(i));o*=1.-x;p=p*2.+7.;s*=2.;}
+  return r;}
+//# web, 0.5, 1  — павутина трикорна
+vec4 web(vec2 q,float e){
+  vec2 z=q*1.7,c0=vec2(-.32+.09*J.z,.58+.07*J.w);float m=1.7,t=9.,g=0.,l;
+  for(int i=0;i<9;i++){l=dot(z,z);if(l>9.)break;m*=2.*sqrt(l);z=vec2(z.x*z.x-z.y*z.y,-2.*z.x*z.y)+c0;t=min(t,abs(z.x)/m);g+=exp(-abs(length(z)-.62)/(m*(e+.004)))*.7;t=min(t,abs(z.y)/m);}
+  float ln=exp(-t/(e*.7+.0028)),b=clamp(1.-l*.14,0.,1.);
+  vec3 c=mix(c2,c1,b)*(.1+.42*b+.3*K)*(1.+.9*K)+mix(c1,c3,.35)*(ln*.7+min(g,1.4)*.55)*(.55+.7*H+.3*B);
+  return vec4(c,1.)*clamp(.15+.45*b+ln+g*.6,0.,1.);}
+//# tree, 0.6, 1  — гілки
+vec4 tree(vec2 q,float e){
+  vec2 p=q*1.25+vec2(0.,.62);float s=1.25,g=0.,f=0.,tip=0.,A=.52+.1*J.z+.05*B,c0=cos(A),s0=sin(A);
+  for(int i=0;i<7;i++){float h=clamp(p.y,0.,.42),d=length(vec2(p.x,p.y-h)),w=.05*(1.-.4*h);g=max(g,smoothstep(w+e*s,w-e*s,d)*(1.-.09*float(i)));f+=exp(-max(d-w,0.)*9.)*.16;
+    p.y-=.42;p.x=abs(p.x);p=vec2(c0*p.x-s0*p.y,s0*p.x+c0*p.y);p*=1.38;s*=1.38;}
+  tip=exp(-dot(p,p)*1.6);
+  vec3 c=mix(c2,c1,g)*(.18+.35*K+.95*g+.5*f)+c3*tip*(.5+1.1*H+.5*B)+c1*f*.35;
+  return vec4(c,1.)*clamp(.12+.35*K+g+f*.8+tip,0.,1.);}
+//# hive, 0.5, 1  — стільники
+vec4 hive(vec2 q,float e){
+  vec2 p=q*2.3+J.zw*.15;float s=2.3,o=1.,g=0.;vec3 c=vec3(0.);
+  for(int i=0;i<3;i++){vec2 t=vec2(1.,1.732),a=mod(p,t)-t*.5,b=mod(p-t*.5,t)-t*.5,h=dot(a,a)<dot(b,b)?a:b,id=p-h;vec2 u=abs(h);
+    float d=.5-max(u.x,dot(u,vec2(.5,.866))),n=fract(sin(dot(floor(id*2.+.5),vec2(12.98,78.23)))*437.5),y=.5+.5*sin(Z*1.6+n*6.28),x=smoothstep(.05-e*s,.05+e*s,d);
+    float open=step(.55,n)*step(float(i),1.5);c+=o*(mix(c1,c2,fract(n*3.))*x*(1.-open)*(.22+.35*K+.8*y*smoothstep(0.,.45,d)+.3*y)+mix(c1,c3,.4)*exp(-abs(d-.05)*26.)*(.25+.6*H+.3*B));
+    g+=o*(x*(1.-open)*.8+exp(-abs(d-.05)*26.));o*=open*x;p=p*2.5+3.1;s*=2.5;}
+  return vec4(c,1.)*clamp(g,0.,1.);}
+//# gems, 0.6, 0  — кристали
+vec4 gems(vec2 q,float e){
+  vec2 p=q*2.4+4.,b=floor(p),f=p-b,v=vec2(0.),id=v;float d1=9.,d2=9.;
+  for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(float(x),float(y)),h=fract(sin(vec2(dot(b+g,vec2(127.1,311.7)),dot(b+g,vec2(269.5,183.3))))*437.58),o=g+.5+.36*sin(h*6.28+J.zw*2.5)-f;float d=dot(o,o);if(d<d1){d2=d1;d1=d;v=o;id=h;}else d2=min(d2,d);}
+  d2=sqrt(d2);d1=sqrt(d1);float ed=d2-d1,a=atan(v.y,v.x),n=5.+floor(id.x*3.),fc=abs(fract(a*n/6.2832+id.y)-.5)*2.,ring=fract(log2(max(ed,.004))*1.1+Z*.35);
+  float ln=exp(-ed/(e*2.4+.03)),l=.35+.65*fc,cut=smoothstep(0.,.12,ring)*smoothstep(1.,.75,ring);
+  vec3 c=mix(c1,c2,id.x)*(.15+.35*K+.8*l*(.45+.55*cut))+c3*(pow(fc,10.)*.35+ln*(.35+.7*H)+exp(-d1*9.)*(.3+.9*H+.5*B));
+  return vec4(c,1.)*clamp(.3+.3*K+.6*l+ln,0.,1.);}
+//# ship, 0.5, 1  — «Палаючий корабель»
+vec4 ship(vec2 q,float e){
+  vec2 z=q*1.9,c0=vec2(-.62+.1*J.z,-.34+.08*J.w);float m=1.,n=0.,l=0.,t=9.,st=0.;
+  for(int i=0;i<11;i++){z=abs(z);m*=2.*sqrt(max(dot(z,z),1e-5));z=vec2(z.x*z.x-z.y*z.y,2.*z.x*z.y)+c0;l=dot(z,z);t=min(t,abs(z.x+z.y*.35));st+=.5+.5*sin(atan(z.y,z.x)*3.);if(l>30.)break;n+=1.;}
+  l=max(l,1.001);float in1=step(10.5,n),d=sqrt(l)*log(l)*.5/m/1.9,ln=(1.-in1)*exp(-d/(e*1.5+.005)),v=st/(n+1.),g=(1.-in1)*exp(-d*7.);
+  vec3 c=mix(c2,c1,v)*(.12+.4*K+.85*g+.75*in1*v)+c3*(ln*(.4+.7*H)+pow(clamp(1.-t*4.,0.,1.),3.)*in1*(.4+1.*H+.6*B));
+  return vec4(c,1.)*clamp(.14+.3*K+g+in1*.9,0.,1.);}
+//# quasi, 0.5, 0  — квазікристал
+vec4 quasi(vec2 q,float e){
+  vec2 p=q*15.;float a=0.,b=0.,f=clamp(1.3-e*9.,0.,1.);
+  for(int i=0;i<5;i++){float t=float(i)*.62832;vec2 d=vec2(cos(t),sin(t));a+=cos(dot(p,d)+Z*.9*(mod(float(i),2.)*2.-1.));b+=cos(dot(p,d)*.382+J.z*2.+float(i));}
+  a*=.2;b*=.2;float v=a*f+b*.8,ln=exp(-abs(v-.12)*(9.+14.*f)),pk=smoothstep(.55,1.05,v),w=.5+.5*sin(v*9.);
+  vec3 c=mix(c2,c1,clamp(v+.5,0.,1.))*(.12+.4*K+.8*w*clamp(v+.75,0.,1.))+mix(c1,c3,.45)*ln*(.4+.7*H+.3*B)+c3*pk*(.5+.9*H+.5*B);
+  return vec4(c,1.)*clamp(.18+.3*K+.6*w*clamp(v+.75,0.,1.)+ln+pk,0.,1.);}
+//# chip, 0.5, 1  — мікросхема
+vec4 chip(vec2 q,float e){
+  vec2 p=q*1.15;float s=1.15,g=0.,f=0.,pad=0.,o=1.;
+  for(int i=0;i<4;i++){
+    p=abs(p)-vec2(.5,.31);if(p.x<p.y)p=p.yx;
+    float d=abs(p.y),on=smoothstep(.1,.13,p.x),y=length(p-vec2(.1,0.)),run=fract(p.x*.6/s-Z*.5+float(i)*.37),w=.022+e*s;
+    g=max(g,smoothstep(w,w-e*s*1.6-.004,d)*on*o);f+=exp(-d*30.)*on*smoothstep(.72,1.,run)*o;pad=max(pad,smoothstep(.02+e*s,.012,abs(y-.075))*o);
+    p*=1.7;s*=1.7;o*=.8;
+  }
+  vec3 c=c2*(.1+.6*K)+mix(c1,c2,.25)*g*(.8+.2*K)+c3*(f*(.9+1.*H+.5*B)+pad*(.35+.6*H));
+  return vec4(c,1.)*clamp(.12+.4*K+g*.9+f+pad*.8,0.,1.);}
+//#main
+// нескінченне наближення: у координатах (кут, log радіуса) плитки з кожним кроком до центру дрібнішають; m — густота, z — глибина
+vec4 layer(float r,float a,float z,float m){
+  m=max(1.,floor(N*m*SECT+.5));float w=3.14159/m,L=-log(r),e=abs(mod(a+X*L*2.,2.*w)-w)/w;
+  return KIND(vec2(e,abs(mod(L/w*.5+z*(m/N+.3)*.75,2.)-1.))*1.5-.75,1.7/(r*R.x*w));}
+void main(){
+  vec2 u=(gl_FragCoord.xy-R*vec2(.5,.56))/R.x;float r=length(u)+1e-4,a=atan(u.y,u.x),l=log(r);
+  // Q.x — межа зміни видів (log радіуса): наступний росте з центру. Q.y: 1 — теперішній вид зовні межі, 0 — наступний усередині
+  float x=smoothstep(-.22,.22,l+.1*sin(a*N+l*5.)-Q.x),part=mix(1.-x,x,Q.y);if(part<=0.)discard;
+  vec4 c=layer(r,a+S,Z*.55,1.)*smoothstep(.03,.34,r);
+  if(FAR>.5&&c.a<.96)c+=layer(r,a-S*.6,Z*.28+.5,2.)*smoothstep(.01,.2,r)*.45*(1.-c.a);
+  c.rgb+=c3*(.05+.12*B)*exp(-r*5.)+mix(c1,c3,.5)*x*(1.-x)*1.1;
+  float al=clamp(max(c.a,max(c.r,max(c.g,c.b))*.8),0.,1.)*A;gl_FragColor=vec4(min(c.rgb*A,vec3(al)),al)*part;
+}
+</script>
+<script id="core">
+// ---- Аналіз музики: моменти звуків, темп, побудова рівня (чисті функції) ----
+const N = 1024;
+function makeFFT(N = 1024) {
+  const cos = new Float32Array(N/2), sin = new Float32Array(N/2), rev = new Uint16Array(N);
+  for (let i = 0; i < N/2; i++) { cos[i] = Math.cos(2*Math.PI*i/N); sin[i] = -Math.sin(2*Math.PI*i/N); }
+  for (let i = 0; i < N; i++) { let r = 0; for (let b = 1, j = i; b < N; b <<= 1, j >>= 1) r = r<<1 | j&1; rev[i] = r; }
+  return (re, im) => {
+    for (let i = 0; i < N; i++) { const j = rev[i]; if (j > i) { const a = re[i]; re[i] = re[j]; re[j] = a; } }
+    im.fill(0);
+    for (let s = 2; s <= N; s <<= 1) {
+      const h = s>>1, st = N/s;
+      for (let i = 0; i < N; i += s) for (let k = 0; k < h; k++) {
+        const c = cos[k*st], d = sin[k*st], a = i+k, b = a+h;
+        const x = re[b]*c - im[b]*d, y = re[b]*d + im[b]*c;
+        re[b] = re[a]-x; im[b] = im[a]-y; re[a] += x; im[a] += y;
+      }
+    }
+  };
+}
+// chans: Float32Array[]; повертає {v,dur,bpm,beats,on:[[час,сила,центр спектра,мелодійність,нота MIDI або 0,частота]],rms,rh}
+async function analyse(chans, rate, tick = async () => {}) {
+  const D = Math.max(1, Math.round(rate/22050)), sr = rate/D, len = Math.floor(chans[0].length/D), hop = 256, nc = Math.min(2, chans.length);
+  const F = Math.max(0, Math.floor((len-N)/hop)+1), fr = sr/hop, fft = makeFFT();
+  if (F < 100) throw Error('short');
+  const win = Float32Array.from({length:N}, (_, i) => .5-.5*Math.cos(2*Math.PI*i/N));
+  const B = 36, edge = Array.from({length:B+1}, (_, i) => Math.max(i+1, Math.round(40*Math.pow(200, i/B)*N/sr)));
+  for (let i = 1; i <= B; i++) edge[i] = Math.min(N/2, Math.max(edge[i], edge[i-1]+1));
+  const env = new Float32Array(F), mel = new Float32Array(F), pit = new Float32Array(F), rms = new Float32Array(F);
+  let prev = new Float32Array(B), prev2 = new Float32Array(B);
+  const re = new Float32Array(N), im = new Float32Array(N);
+  for (let f = 0; f < F; f++) {
+    let e = 0;
+    for (let i = 0; i < N; i++) {
+      let v = 0; const p = (f*hop+i)*D;
+      for (let c = 0; c < nc; c++) for (let d = 0; d < D; d++) v += chans[c][p+d];
+      v /= nc*D; e += v*v; re[i] = v*win[i];
+    }
+    rms[f] = Math.sqrt(e/N); fft(re, im);
+    const cur = new Float32Array(B); let fl = 0, ml = 0, pw = 0, ps = 0;
+    for (let b = 0; b < B; b++) {
+      let m = 0; for (let k = edge[b]; k < edge[b+1]; k++) m += Math.sqrt(re[k]*re[k]+im[k]*im[k]);
+      cur[b] = Math.log(1 + 3*m/Math.sqrt(edge[b+1]-edge[b]));
+      const d = f > 1 ? cur[b] - Math.max(prev[b], prev2[b]*.9) : 0;
+      if (d > 0) { fl += d; if (b > 25 && b < 33) ml += d; if (b > 8) { pw += d*d; ps += d*d*b; } }
+    }
+    env[f] = fl; mel[f] = ml; pit[f] = pw ? ps/pw : B/2; prev2 = prev; prev = cur;
+    if (f % 600 === 0) await tick(f/F*.8);
+  }
+  // локальне нормування
+  const W = Math.round(fr*.4), o = new Float32Array(F); let sum = 0;
+  for (let i = 0; i < Math.min(W, F); i++) sum += env[i];
+  for (let f = 0; f < F; f++) {
+    if (f+W < F) sum += env[f+W]; if (f-W-1 >= 0) sum -= env[f-W-1];
+    o[f] = Math.max(0, env[f] - sum/(Math.min(F-1, f+W)-Math.max(0, f-W)+1));
+  }
+  const top = Float32Array.from(o).sort()[Math.floor(F*.985)] || 1e-6;
+  // темп: автокореляція
+  const ac = l => { let s = 0; for (let f = l; f < F; f++) s += Math.min(o[f], 2*top)*Math.min(o[f-l], 2*top); return s/(F-l); };
+  const sm = Float32Array.from(o, (v, f) => .25*(o[f-1]||0) + .5*v + .25*(o[f+1]||0));
+  let best = 0, lag = fr*.5;
+  for (let l = Math.floor(fr*60/190); l <= fr*60/65; l++) {
+    const bpm = 60*fr/l, w = Math.exp(-.5*Math.pow(Math.log2(bpm/118)/.75, 2));
+    const s = (ac(l) + .5*Math.max(ac(2*l-1), ac(2*l), ac(2*l+1)))*w;
+    if (s > best) { best = s; lag = l; }
+  }
+  { let bs = 0, bl = lag; for (let k = -3; k <= 3; k++) { const l = 8*lag+k*4; if (l < F) for (let j = -2; j < 2; j++) { const v = ac(l+j); if (v > bs) { bs = v; bl = (l+j)/8; } } } if (Math.abs(bl/lag-1) < .03) lag = bl; }
+  // біти: динамічне програмування
+  const C = new Float32Array(F), P = new Int32Array(F).fill(-1), lo = Math.round(lag*.6), hi = Math.round(lag*1.6);
+  for (let f = 0; f < F; f++) {
+    let m = 0, mp = -1;
+    for (let l = lo; l <= hi && f-l >= 0; l++) { const x = Math.log(l/lag), s = C[f-l] - 120*x*x; if (s > m) { m = s; mp = f-l; } }
+    C[f] = Math.min(sm[f]/top, 2) + m; P[f] = mp;
+  }
+  let e = F-1; for (let f = Math.max(0, F-hi); f < F; f++) if (C[f] > C[e]) e = f;
+  const T = f => (f*hop + N*.72)/sr, beats = [];
+  for (; e >= 0; e = P[e]) beats.push(+T(e).toFixed(3));
+  beats.reverse();
+  { const raw = beats.slice(), K = 4; for (let i = K; i < raw.length-K; i++) { let m = 0, q = 0; for (let k = -K; k <= K; k++) { m += raw[i+k]; q += k*k; } m /= 2*K+1; if (Math.abs(m-raw[i]) < .04) beats[i] = m; } }   // рівніша сітка
+  // піки
+  const on = [], R = Math.round(fr*3);
+  const block = 64, bm = []; for (let i = 0; i < F; i += block) { let m = 0; for (let j = i; j < Math.min(F, i+block); j++) m = Math.max(m, o[j]); bm.push(m); }
+  for (let f = 3; f < F-3; f++) {
+    if (o[f] < top*.07 || rms[f] < .002) continue;
+    let ok = true; for (let k = -3; k <= 3; k++) if (k && (o[f+k] > o[f] || k < 0 && o[f+k] === o[f])) { ok = false; break; }
+    if (!ok) continue;
+    let m = top*.45; for (let i = Math.max(0, (f-R)/block|0); i <= Math.min(bm.length-1, (f+R)/block|0); i++) m = Math.max(m, Math.min(bm[i], top*1.8));
+    const a = o[f-1], c = o[f+1], q = (a-c)/(2*(a-2*o[f]+c)||1);
+    const s = Math.min(1, o[f]/m); if (s < .1) continue;
+    on.push([+T(f+q).toFixed(3), +s.toFixed(3), +pit[f].toFixed(2), mel[f]]);
+  }
+  { const m = on.map(n => n[3]).sort((x, y) => x-y)[Math.floor(on.length*.9)] || 1; for (const n of on) n[3] = +Math.min(1, n[3]/m).toFixed(3); }
+  // нота, що з'явилася в кожному піку: спектр після удару мінус спектр до нього
+  const M = 4096, fftM = makeFFT(M), a = new Float32Array(M), b = new Float32Array(M), wM = Float32Array.from({length:M}, (_, i) => .5-.5*Math.cos(2*Math.PI*i/M));
+  const spec = at => { for (let i = 0; i < M; i++) { let v = 0; const p = (at+i)*D; if (at+i >= 0 && at+i < len) for (let c = 0; c < nc; c++) v += D > 1 ? chans[c][p]+chans[c][p+1] : chans[c][p]; a[i] = v*wM[i]; } fftM(a, b); return Float32Array.from({length:M/2}, (_, i) => Math.sqrt(a[i]*a[i]+b[i]*b[i])); };
+  for (let i = 0; i < on.length; i++) {
+    const at = Math.round(on[i][0]*sr), A = spec(at-150), P0 = spec(at-M-60), X = A.map((v, k) => Math.max(0, v-.8*P0[k]));
+    const pk = f => { const c = f*M/sr; let m = 0; for (let k = Math.max(1, Math.floor(c*.975)); k <= Math.ceil(c*1.025) && k < M/2; k++) if (X[k] > m) m = X[k]; return m; };
+    let bs = 0, bn = 0, all = 0, cnt = 0;
+    for (let n = 55; n <= 93; n++) { const f0 = 440*Math.pow(2, (n-69)/12), one = pk(f0), s = Math.sqrt(one)*(Math.sqrt(one) + .5*Math.sqrt(pk(2*f0)) + .25*Math.sqrt(pk(3*f0)) + .15*Math.sqrt(pk(4*f0))); all += s; cnt++; if (s > bs) { bs = s; bn = n; } }
+    let hz = 0;
+    if (bs > 3.2*all/cnt) { const c = 440*Math.pow(2, (bn-69)/12)*M/sr; let k0 = Math.round(c); for (let k = Math.floor(c*.97); k <= Math.ceil(c*1.03); k++) if (X[k] > X[k0]) k0 = k;
+      const y0 = X[k0-1], y1 = X[k0], y2 = X[k0+1]; hz = (k0 + (y0-y2)/(2*(y0-2*y1+y2)||1))*sr/M; const m = 69+12*Math.log2(hz/440); if (Math.abs(m-bn) > 1) hz = 0; else bn = Math.round(m); }
+    on[i].push(hz ? bn : 0, +hz.toFixed(1));
+    if (i % 60 === 0) await tick(.8+.1*i/on.length);
+  }
+  const rh = Math.round(fr*.05), rr = []; for (let f = 0; f < F; f += rh) rr.push(+rms[f].toFixed(4));
+  // лінія мелодії: найвиразніша нота на кожній чверті біту, згладжена методом Вітербі
+  const LO = 55, K = 39, Z = [], xb = i => { const b = i>>2, f = (i&3)/4; return beats[b]+f*(beats[b+1]-beats[b]); }, nq = Math.max(0, (beats.length-1)*4);
+  for (let i = 0; i < nq; i++) {
+    const A = spec(Math.round((xb(i)+.012)*sr)), z = new Float32Array(K); for (let k = 0; k < A.length; k++) A[k] = Math.sqrt(A[k]);
+    for (let n = 0; n < K; n++) for (const [h, w] of [[1, 1], [2, .6], [3, .35], [4, .2]]) { const c = 440*Math.pow(2, (LO+n-69)/12)*h*M/sr; let m = 0; for (let k = Math.floor(c*.98); k <= Math.ceil(c*1.02) && k < M/2; k++) if (A[k] > m) m = A[k]; z[n] += w*m; }
+    const md = Float32Array.from(z).sort()[K>>1]; for (let n = 0; n < K; n++) z[n] = (z[n]-md)*Math.exp(-.5*Math.pow((LO+n-76)/11, 2)); Z.push(z);
+    if (i % 40 === 0) await tick(.9+.1*i/nq);
+  }
+  let v2 = 0; for (const z of Z) for (const q of z) v2 += q*q; const sd = Math.sqrt(v2/(Z.length*K || 1)) || 1, line = new Array(Z.length).fill(0);
+  { let C = new Float32Array(K); const back = []; for (const z of Z) { const D2 = new Float32Array(K), b = new Uint8Array(K); for (let n = 0; n < K; n++) { let m = -1e9, q = 0; for (let k = 0; k < K; k++) { const e = Math.abs(k-n), u = C[k]-(e ? .25+Math.min(e, 12)*.06 : 0); if (u > m) { m = u; q = k; } } D2[n] = m+z[n]/sd; b[n] = q; } C = D2; back.push(b); }
+    let n = C.indexOf(Math.max(...C)); for (let i = Z.length-1; i >= 0; i--) { line[i] = LO+n; n = back[i][n]; } }
+  return {v: 4, dur: chans[0].length/rate, bpm: Math.round(60*fr/lag), beats, on, line, rms: rr, rh: rh/fr};
+}
+const clamp01 = x => Math.max(0, Math.min(1, x));
+// Рівень на рівній сітці: один ряд = один крок (близько 0,2 с), сусідні ряди завжди в різних доріжках,
+// подвійні лише 1+3 або 2+4, довга плитка заповнює паузу до наступної ноти.
+// Межі, які діють для будь-якої пісні: пауза для руки, торкань за секунду (у вікні 3 с), довжина серії швидше за .19 с
+const LIM = {hand:[.3, .22, .2], load:[2.7, 5, 7.6], run:[1, 2, 6]};
+function playable(rows, d, den) {
+  const T = r => r.s.t, cap = LIM.load[d]*Math.max(1, den)*3, hand = LIM.hand[d], out = [];
+  let run = 0;
+  for (const r of rows) {
+    const p = out[out.length-1], q = out[out.length-2], gap = p ? T(r)-T(p) : 9;
+    if (gap < .11 || q && T(r)-T(q) < hand || gap < .19 && run >= LIM.run[d]) { if (p && r.s.f > p.s.f*1.6 && (!q || T(r)-T(q) >= .19)) { p.s = r.s; run = 1; } continue; }   // сильніший звук витісняє слабший
+    run = gap < .19 ? run+1 : 1;
+    if (p && gap < Math.max(hand, .19)) { p.two = false; r.two = false; }
+    out.push(r);
+    for (;;) { let n = 0, w = null, two = null; for (let i = out.length-1; i >= 0 && T(out[i]) > T(r)-3; i--) { const o = out[i]; n += o.two ? 2 : 1; if (o.two && (!two || o.s.f < two.s.f)) two = o; if (!w || o.s.f < w.s.f) w = o; } if (n <= cap) break; if (two) two.two = false; else out.splice(out.indexOf(w), 1); }
+  }
+  rows.length = 0; rows.push(...out);
+}
+function buildLevel(a, d, den = 1) {
+  const beat = 60/a.bpm, on = a.on, B = a.beats.slice(), out = [];
+  if (B.length < 4) return out;
+  let pre = 0; while (B[0] > .1) { B.unshift(B[0]-beat); pre++; } while (B[B.length-1] < a.dur) B.push(B[B.length-1]+beat);
+  const val = n => .2*n[1]+.65*n[3]+(n[4] ? .15 : 0);
+  // дводольна чи тридольна сітка
+  let two = 0, three = 0, j = 0;
+  for (const n of on) { while (j < B.length-2 && B[j+1] <= n[0]) j++; const x = (n[0]-B[j])/(B[j+1]-B[j]), near = p => Math.abs(x-p) < .07; if (near(.5) || near(.25) || near(.75)) two += n[1]; if (near(1/3) || near(2/3)) three += n[1]; }
+  const ks = three > two*1.3 ? [.5, 1, 3, 6] : [.5, 1, 2, 4, 8], aim = [.33, .19, .15][d], floor = [.24, .142, .115][d], rate = [1.7, 3.1, 4.7][d]*den, cap = Math.min(.98, [.8, .78, .95][d]*den);
+  let step, k = ks.filter(k => beat/k >= floor).sort((x, y) => Math.abs(Math.log(beat/x/aim))-Math.abs(Math.log(beat/y/aim)))[0] || .5;
+  const real = (B[B.length-3]-B[2])/(B.length-5);
+  // слоти сітки та сила звуку в кожному
+  let S;
+  for (;;) { S = []; let p = 0;
+  for (let i = 0; i < Math.floor((B.length-1)*k); i++) {
+    const x = i/k, b = Math.floor(x), t = B[b]+(x-b)*(B[b+1]-B[b]), w = Math.min(.07, beat/k*.42); let m = 0, best = null;
+    while (p < on.length && on[p][0] < t-w) p++;
+    for (let q = p; q < on.length && on[q][0] <= t+w; q++) { const v = val(on[q])*(1-.5*Math.abs(on[q][0]-t)/w); if (v > m) { m = v; best = on[q]; } }
+    S.push({t, i, v: m, n: best});
+  }
+    // якщо проміжні кроки майже порожні, беремо вдвічі більший крок
+    let ev = 0, od = 0; for (const s of S) s.i%2 ? od += s.v : ev += s.v;
+    if (od < ev*[.3, .3, .1][d] && beat/k < .28 && ks.includes(k/2)) { k /= 2; step = real/k; } else { step = real/k; break; }
+  }
+  // мелодія: зміна ноти в лінії та поява яскравого звуку порівняно із сусідніми кроками
+  const note = i => a.line[Math.round((i/k-pre)*4)] || 0;
+  S.forEach((s, i) => { s.p = note(i); s.chg = i && s.p && s.p !== S[i-1].p ? 1 : 0; let m = 0, q = 0, c = 0; for (let j = Math.max(0, i-16); j <= Math.min(S.length-1, i+16); j++) { const u = S[j].n ? S[j].n[3] : 0; m += u; q += u*u; c++; } m /= c; s.hi = Math.max(-1.5, Math.min(2.5, ((s.n ? s.n[3] : 0)-m)/(Math.sqrt(Math.max(0, q/c-m*m))+.05))); });
+  for (const s of S) s.v = s.v || s.chg ? Math.max(.02, s.v+.3*s.chg+.18*s.hi) : 0;
+  // такти з однаковим малюнком підсилюють одне одного
+  // чи справді кроки групуються по три: у швидкому металі темп легко сплутати, і шістнадцяті здаються тріолями
+  const acf = l => { let m = 0, q = 0, c = 0; for (const s of S) m += s.v; m /= S.length || 1; S.forEach((s, i) => { q += (s.v-m)**2; if (i >= l) c += (s.v-m)*(S[i-l].v-m); }); return c/(q || 1); };
+  const g = k === 3 && acf(4)+acf(8)+acf(16) > acf(3)+acf(6)+acf(12) ? 4 : k, bar = Math.round(4*g), ph = Math.max(4, Math.round(8*g));
+  // перша доля: зсув, на якому звуки найсильніші
+  let off = 0; if (g !== k) { let bv = -1; for (let o = 0; o < g; o++) { let q = 0; for (let i = o; i < S.length; i += g) q += S[i].v; if (q > bv) { bv = q; off = o; } } }
+  S.forEach((s, i) => { let m = 0; for (const o of [-2*bar, -bar, bar, 2*bar]) m += S[i+o]?.v || 0; const e = (i-off+bar)%bar, G1 = Math.max(1, Math.round(g)); s.f = (s.v ? .74*s.v+.26*m/4 : 0)*(e%G1 === 0 ? 1.25 : g >= 4 && e%(G1/2) ? .85 : 1.06); });
+  const loud = t => a.rms[Math.min(a.rms.length-1, Math.max(0, Math.round(t/a.rh)))] || 0, mid = [...a.rms].sort((x, y) => x-y)[Math.floor(a.rms.length*.6)] || 1;
+  // на рідкій сітці не заповнюємо кожен крок: паузи на найслабших звуках і створюють ритм, а щільність повертають подвійні
+  const airy = d > 1 && step > .2, room = airy ? Math.min(cap, .8) : cap;
+  const rows = [], fast = step < .19, runMax = LIM.run[d], used = new Set();
+  // швидкі кроки лише короткими серіями: далі пальцям потрібна пауза
+  const fits = i => { if (!fast) return true; let x = i, y = i; while (used.has(x-1)) x--; while (used.has(y+1)) y++; return y-x < runMax; };
+  const avg = S.reduce((q, s) => q+s.f, 0)/(S.length || 1) || 1;
+  for (let s0 = 0; s0 < S.length; s0 += ph) {
+    const part = S.slice(s0, s0+ph).filter(s => s.t > .3 && s.t < a.dur-.6), sec = part[0] ? part.reduce((q, s) => q+loud(s.t+.05), 0)/part.length/mid : 0;
+    const early = part[0] && part[0].t < Math.min(9, a.dur*.12);
+    // густина йде за музикою: де звуків більше, там і плиток більше
+    const live = part.reduce((q, s) => q+s.f, 0)/(part.length || 1)/avg, fill = Math.min(room, rate*step*(early ? .7 : clamp01(.8+.22*sec))*Math.max(.72, Math.min(1.22, .35+.65*live)));
+    const all = part.filter(s => s.f > .07 && loud(s.t+.04) > mid*.04).sort((x, y) => y.f-x.f), max = Math.round(part.length*fill), got = [];
+    for (const s of all) { if (got.length >= max) break; if (fits(s.i)) { used.add(s.i); got.push(s); } }
+    const dbl = (airy ? .62 : [.06, .22, .48][d])*clamp01(sec*1.05-.1)*(early ? .5 : 1), top = new Set(got.slice(0, Math.round(got.length*dbl)));
+    for (const s of got.sort((x, y) => x.i-y.i)) rows.push({s, two: top.has(s)});
+  }
+  // подвійна потребує обох рук, тож у швидкій серії їй не місце
+  if (fast) rows.forEach((r, i) => { if (r.two && (rows[i+1]?.s.i-r.s.i < 2 || r.s.i-rows[i-1]?.s.i < 2)) r.two = false; });
+  playable(rows, d, den);
+  for (const [r, L, h] of lanes(rows, S, {d, step, bar, loud})) for (const l of L) out.push({t: r.s.t, l, h});
+  out.step = step; return out;
+}
+// Доріжки. Висота ноти задає місце на полі, напрям мелодії — напрям руху, величина стрибка — відстань.
+// Коли нота повторюється, рух веде фігура фрази. Щойно зіграні візерунки дорожчають, тому малюнок не зациклюється,
+// а мотив, що повернувся згодом (приспів), отримує ті самі доріжки
+const FIG = [[0, 1, 2, 3, 2, 1], [0, 2, 1, 3], [3, 1, 2, 0], [0, 3, 1, 2], [1, 0, 2, 3], [0, 1, 3, 2], [2, 0, 3, 1], [3, 2, 1, 0, 1, 2]];
+function lanes(rows, S, {d, step, bar, loud}) {
+  const rest = LIM.hand[d], last = [-9, -9], hist = [], res = [], count = new Map(), motif = new Map(), n = rows.length;
+  const T = i => rows[i].s.t, P = i => rows[i]?.s.p || 0, gap = i => (rows[i+1] ? rows[i+1].s.i : rows[i].s.i+2)-rows[i].s.i;
+  // місце ноти серед сусідніх нот мелодії: 0 — найнижча, 3 — найвища
+  const place = i => { let lo = 0, eq = 0, c = 0; for (let k = Math.max(0, i-10); k <= Math.min(n-1, i+10); k++) if (P(k)) { c++; if (P(k) < P(i)) lo++; else if (P(k) === P(i)) eq++; } return P(i) && c ? 3*(lo+eq/2)/c : 1.5; };
+  let dir = 1, busy = null, holdAt = -99, fig = 0, turn = 0, block = -1, was = -1;
+  for (let i = 0; i < n; i++) {
+    const r = rows[i], t = r.s.t, prev = hist[i-1] || [], from = prev.length ? prev.reduce((q, l) => q+l, 0)/prev.length : 1.5, dt = i ? t-T(i-1) : 9, p = P(i), q = P(i-1), jump = p && q ? p-q : 0, at = place(i);
+    if (busy && t >= busy.end) busy = null;
+    const b = Math.floor(r.s.i/bar); if (b !== block) { block = b; let h = (p*7+gap(i)*5+P(i+1)*3+P(i+2))%FIG.length; if (h === was) h = (h+3)%FIG.length; fig = was = h; turn = 0; } else turn++;
+    if (jump) dir = Math.sign(jump);
+    const key = [i-2, i-1, i].map(k => k > 0 ? P(k)-P(k-1)+'/'+gap(k-1) : '').join(), old = motif.get(key);
+    let opts = r.two && !busy ? [[0, 2], [1, 3], [0, 3], [1, 2]] : [[0], [1], [2], [3]];
+    opts = opts.filter(L => !L.some(l => prev.includes(l) || busy && l>>1 === busy.hand));
+    if (dt < .19 && prev.length === 1) opts = opts.filter(L => L.length > 1 || L[0]>>1 !== prev[0]>>1);   // швидко — руки по черзі
+    const calm = opts.filter(L => L.every(l => t-last[l>>1] > rest-1e-6)); if (calm.length) opts = calm;
+    let best = null, bs = 1e9;
+    for (const L of opts) {
+      const x = L.reduce((q, l) => q+l, 0)/L.length, m = x-from, name = L.join(''), two = L.length > 1;
+      let e = .3*Math.abs(x-at);
+      if (two) e += name === '03' ? (Math.abs(jump) > 4 ? -.25 : .3) : name === '12' ? (jump ? .3 : 0) : 0;
+      else if (jump) { const a = Math.abs(jump), want = a <= 2 ? 1 : a <= 5 ? 2 : 3; e += (m*dir <= 0 ? 1.5 : 0)+.3*Math.abs(Math.abs(m)-want); }
+      else e += .28*Math.abs(x-FIG[fig][turn%FIG[fig].length]);
+      // пам'ять: цей самий хід після двох і трьох попередніх рядів
+      for (const k of [2, 3]) if (i >= k) { const c = count.get(hist.slice(i-k).map(h => h.join('')).join('-')+'-'+name); if (c) e += Math.min(1.1, c[0]*Math.pow(.5, (i-c[1])/40)*(k === 3 ? .4 : .13)); }
+      if (i > 2 && hist[i-2].join('') === name && hist[i-1].join('') === hist[i-3].join('')) e += p && jump && p === P(i-2) && q === P(i-3) ? .15 : 1;   // «туди-сюди» лише там, де так грає мелодія
+      if (old && r.s.i-old[1] > 3*bar && old[0] === name) e -= .7;
+      if (e < bs) { bs = e; best = L; }
+    }
+    const L = best, name = L.join('');
+    for (const k of [2, 3]) if (i >= k) { const z = hist.slice(i-k).map(h => h.join('')).join('-')+'-'+name, c = count.get(z); count.set(z, [c ? c[0]*Math.pow(.5, (i-c[1])/40)+1 : 1, i]); }
+    motif.set(key, [name, r.s.i]); hist.push(L); for (const l of L) last[l>>1] = t;
+    // довга плитка до наступної ноти, якщо звук тягнеться
+    let h = 0; const g = Math.min(gap(i), 6), lasts = (g, k) => { let q = 0, m = 0, same = 0; for (let x = t+.08; x < t+g*step*.9; x += .05) { q += loud(x); m++; } for (let o = 1; o < g; o++) if (S[r.s.i+o]?.p === p) same++; return q/m > .5*loud(t+.05) && same >= (g-1)*k; };
+    if (!busy && gap(i) >= 2 && g*step > .37 && lasts(g, .6)) h = (g-1)*step;
+    // протяжна нота в одній руці, поки друга грає далі
+    if (!busy && d && L.length === 1 && t-holdAt > (d > 1 ? 5 : 7)) {
+      let c = 0, k = i+1; const pace = Math.max(rest, .24); while (k < n && c < 5 && T(k)-T(k-1) >= pace-1e-6 && T(k)-t < 2.2) { c++; k++; }
+      for (; c >= 2; c--) { const end = T(i+c), e = rows[i+c+1]; if (end-t < .6 || e && e.s.t-end < rest+.05 || !lasts(rows[i+c].s.i-r.s.i+1, .7)) continue;
+        h = end-t; busy = {hand:L[0]>>1, end:end+.01}; holdAt = t; last[busy.hand] = end; break; }
+    }
+    res.push([r, L, h]);
+  }
+  return res;
+}
+// ---- Вбудовані мелодії, своя добірка на стиль, синтезовані тут же ----
+const DEMOS = [
+  {id:'demo1', th:'synth', name:'Ранкова електричка', bpm:124, seed:3, root:57, ch:[[0,3,7],[-4,0,3],[3,7,10],[-2,2,5]], arp:[0,2,1,2,3,2,1,2]},
+  {id:'demo2', th:'cat', name:'Кіт на даху', bpm:92, seed:11, root:60, ch:[[0,4,7],[-3,0,4],[5,9,12],[-5,-1,2]], arp:[0,1,2,3,-1,2,1,-1]},
+  // k/s/h — бочка, малий, тарілка по 16-х; b — бас; g — гітара (X акорд, x глухий удар); A і B — мелодія восьмими, ступені ладу, «.» тягнеться
+  {id:'synth2', th:'synth', name:'Нічна траса', bpm:104, root:45, sc:'min', pr:[0,5,2,6], k:'x...x...x...x...', s:'....x.......x...', h:'..x...x...x...xx', b:'x.xxx.xxx.xxx.xx', arp:1, lead:'saw',
+   A:'4 . . 2 4 . 5 4 2 . . 0 2 . 4 . 4 . 7 . 6 . 4 2 1 . . . 1 2 1 -1', B:'7 . 6 7 9 . 7 . 5 . 4 5 7 . 5 . 4 . 2 4 6 . 7 . 8 . 6 . 4 . 1 .'},
+  {id:'cat2', th:'cat', name:'Клубок ниток', bpm:126, root:48, sc:'maj', pr:[0,3,5,4], k:'x.......x.......', s:'....o.......o...', h:'..x...x...x...x.', b:'x.....x.x.......', arp:2, lead:'box',
+   A:'4 2 0 2 4 . 4 . 5 3 0 3 5 . 5 . 7 5 4 2 5 . 4 . 4 3 1 -1 1 . . .', B:'7 . 9 7 4 . 7 . 7 . 5 3 5 . . . 5 . 7 5 2 . 5 . 4 5 6 8 7 . . .'},
+  {id:'rock1', th:'rock', name:'Гаражний двигун', bpm:144, root:40, sc:'min', pr:[0,0,5,6], k:'x..x..x.x..x..x.', s:'....x.......x...', h:'x.x.x.x.x.x.x.x.', b:'x.xxx.xxx.xxx.xx', g:'X.xxX.xxX.xxX.X.', lead:'gtr',
+   A:'0 0 . 2 . 3 2 0 0 0 . 2 . 4 3 2 5 . 4 5 7 . 5 . 6 . 5 4 3 . 1 .', B:'7 . 7 9 . 7 6 7 4 . 4 6 . 4 3 4 5 7 9 7 5 7 9 11 10 . 8 . 6 . 8 .'},
+  {id:'rock2', th:'rock', name:'Останній виступ', bpm:92, root:43, sc:'min', pr:[0,2,6,3], k:'x......xx.x.....', s:'....x.......x..x', h:'x.x.x.x.x.x.x.x.', b:'x..x..x.x..x..x.', g:'X.....X.X.....X.', lead:'gtr',
+   A:'4 . . 2 3 4 . 2 4 . . 6 5 4 . . 6 . 5 4 3 . 1 . 3 . 5 . 4 3 2 0', B:'7 . 9 . 11 . 9 7 9 . 8 . 6 . 4 . 8 . 10 8 6 . 8 . 7 6 5 3 5 . . .'},
+  {id:'cyber1', th:'cyber', name:'Погоня дахами', bpm:132, root:41, sc:'phr', pr:[0,0,1,5], k:'x...x...x...x...', s:'....x.......x...', h:'..xx..xx..xx..xx', b:'x.xx.xx.x.xx.x.x', bk:'acid', arp:1, lead:'sq',
+   A:'0 . 0 3 . 1 0 . 0 . 0 4 . 3 1 0 1 . 1 5 . 3 1 . 5 . 4 3 1 . 0 -1', B:'7 7 . 8 7 . 5 4 7 7 . 10 8 . 7 . 8 . 7 5 4 . 5 . 9 . 8 . 7 5 4 1'},
+  {id:'cyber2', th:'cyber', name:'Збій системи', bpm:140, root:41, sc:'min', pr:[0,5,3,4], k:'x.....x...x.....', s:'........x.......', h:'x.x.x.xxx.x.x.xx', b:'x...x...x..x..x.', bk:'wob', lead:'sq',
+   A:'0 . 7 . 4 . 3 4 0 . 7 . 5 . 4 . 3 . 7 . 5 . 3 . 4 . 8 . 6 . 4 .', B:'11 . 9 7 . 9 7 . 9 . 7 5 . 7 5 . 10 . 7 . 5 7 10 . 8 . 6 8 11 . . .'},
+  {id:'fan1', th:'fantasy', name:'Ельфійський ліс', bpm:96, root:45, sc:'dor', pr:[0,6,3,0], k:'x.........x.....', s:'......o.......o.', h:'..x...x...x...x.', b:'x.......x.......', arp:3, lead:'flute',
+   A:'4 . 2 4 7 . 6 4 6 . 5 6 3 . 1 . 5 . 7 . 5 4 3 . 4 . 3 2 0 . . .', B:'7 . 9 . 11 . 9 7 8 . 10 8 6 . 8 . 10 . 9 7 5 . 7 8 9 . 8 . 7 . . .'},
+  {id:'fan2', th:'fantasy', name:'Політ дракона', bpm:138, root:43, sc:'min', pr:[0,0,5,6], k:'x..x..x...x.x...', s:'....x.......x.x.', h:'x.x.x.x.x.x.x.x.', b:'x.xxx.xxx.xxx.xx', arp:1, lead:'horn',
+   A:'0 . . 2 4 . . 3 2 . 4 . 7 . 6 4 5 . . 7 9 . 7 5 6 . 8 . 6 4 3 1', B:'7 . 9 . 11 . 9 7 7 8 9 . 11 . . 9 12 . 11 9 7 . 9 . 8 . 10 . 8 6 4 .'},
+  {id:'fan3', th:'fantasy', name:'Таверна на роздоріжжі', bpm:116, root:43, sc:'mix', pr:[0,3,6,0], k:'x.......x.......', s:'....o..o....o.oo', h:'x.x.x.x.x.x.x.x.', b:'x.....x.x.....x.', arp:3, lead:'lute',
+   A:'0 2 4 2 4 5 4 2 3 5 7 5 3 . 5 . 6 5 4 3 1 3 6 5 4 2 1 -1 0 . . .', B:'7 . 7 8 9 8 7 4 5 7 10 7 5 . 7 . 8 . 8 9 10 8 6 3 4 5 6 8 7 . . .'},
+  // класика, вільна від авторських прав: P — партії [права рука, ліва], Q — порядок [партія, зсув у півтонах, зсув лівої]; u — тривалість кроку в секундах
+  {id:'piano1', th:'piano', name:'До Елізи', by:'Бетховен', bpm:98, u:.205, Q:['p', 'm', 'e', 'p', 'm', 'f', 'b', 'm', 'e', 'p', 'm', 'f', 'b', 'm', 'z'], P:{
+    p:['E5 D#5', '. .'],
+    m:['E5 D#5 E5 B4 D5 C5 | A4 . . C4 E4 A4 | B4 . . E4 G#4 B4 | C5 . . E4 E5 D#5 | E5 D#5 E5 B4 D5 C5 | A4 . . C4 E4 A4 | B4 . . E4 C5 B4', '. . . . . . | A2 E3 A3 . . . | E2 E3 G#3 . . . | A2 E3 A3 . . . | . . . . . . | A2 E3 A3 . . . | E2 E3 G#3 . . .'],
+    e:['A4 . . .', 'A2 E3 A3 .'], f:['A4 . . B4 C5 D5', 'A2 E3 A3 . . .'], z:['A4 . . . . . . .', 'A2 E3 A3+C4 . . . . .'],
+    b:['E5 . . G4 F5 E5 | D5 . . F4 E5 D5 | C5 . . E4 D5 C5 | B4 . . E4 E5 . | . E5 E6 . . D#5 | E5 . . D#5 E5 D#5', 'C3 G3 C4 . . . | G2 G3 B3 . . . | A2 E3 A3 . . . | E2 E3 E4 . . . | . . . . . . | . . . . . .']}},
+  {id:'piano2', th:'piano', name:'Турецький марш', by:'Моцарт', bpm:126, u:.119, Q:['a', 'a', 'b', 'c', 'b', 'c', 'a', ['c', 12, 0], 'z'], P:{
+    a:['B4 A4 G#4 A4 | C5 . . . D5 C5 B4 C5 | E5 . . . F5 E5 D#5 E5 | B5 A5 G#5 A5 B5 A5 G#5 A5 | C6 . . . A5 . C6 . | B5 . A5 . G5 . A5 . | B5 . A5 . G5 . A5 . | B5 . A5 . G5 . F#5 . | E5 . . .',
+       '. . . . | A3 . C4+E4 . C4+E4 . C4+E4 . | A3 . C4+E4 . C4+E4 . C4+E4 . | A3 . C4+E4 . A3 . C4+E4 . | A3 . C4+E4 . C4+E4 . C4+E4 . | E3 . B3+E4 . B3+E4 . B3+E4 . | E3 . B3+E4 . B3+E4 . B3+E4 . | E3 . B3+E4 . B2 . B3 . | E3 . . .'],
+    b:['E5 . F5 . | G5 . G5 . A5 G5 F5 E5 | D5 . . . E5 . F5 . | G5 . G5 . A5 G5 F5 E5 | D5 . . . C5 . D5 . | E5 . E5 . F5 E5 D5 C5 | B4 . . . C5 . D5 . | E5 . E5 . F5 E5 D5 C5 | B4 . . .',
+       '. . . . | C3 . C4 . E3 . E4 . | G3 . . . . . . . | C3 . C4 . E3 . E4 . | G3 . . . . . . . | A2 . A3 . C3 . C4 . | E3 . . . . . . . | A2 . A3 . C3 . C4 . | E3 . . .'],
+    c:['B4 A4 G#4 A4 | C5 . . . D5 C5 B4 C5 | E5 . . . F5 E5 D#5 E5 | B5 A5 G#5 A5 B5 A5 G#5 A5 | C6 . . . A5 . B5 . | C6 . B5 . A5 . G#5 . | A5 . E5 . F5 . D5 . | C5 . . . B4 A4 B4 . | A4 . . .',
+       '. . . . | A3 . C4+E4 . C4+E4 . C4+E4 . | A3 . C4+E4 . C4+E4 . C4+E4 . | A3 . C4+E4 . A3 . C4+E4 . | F3 . A3+D#4 . A3+D#4 . A3+D#4 . | E3 . A3+E4 . D3 . F3+B3 . | C3 . E3+A3 . D3 . F3+B3 . | E3 . A3 . E3 . G#3 . | A2 . . .'],
+    z:['A4+C5+E5+A5 . . . . . . .', 'A2+A3 . . . . . . .']}},
+  {id:'piano3', th:'piano', name:'В печері гірського короля', by:'Ґріґ', bpm:152, u:.197, Q:[['a', -12, -12], ['a', -12, -12], ['b', -12, -12], ['a', -12, 0], ['a', 0, 0], ['a', 0, 0], ['b', 0, 0], ['a', 0, 0], ['c', 0, 0], ['c', 0, 0], ['d', 0, 0], ['c', 0, 0], 'z'], P:{
+    a:['A4 B4 C5 D5 E5 C5 E5 . | D#5 B4 D#5 . D5 A#4 D5 . | A4 B4 C5 D5 E5 C5 E5 A5 | G5 E5 C5 E5 G5 . . .', 'A3 . E4 . A3 . E4 . | A3 . E4 . A3 . E4 . | A3 . E4 . A3 . E4 . | C4 . G4 . C4 . G4 .'],
+    b:['E5 F#5 G#5 A5 B5 G#5 B5 . | C6 G#5 C6 . B5 G#5 B5 . | E5 F#5 G#5 A5 B5 G#5 B5 . | C6 G#5 C6 . B5 . . .', 'E3 . B3 . E3 . B3 . | E3 . C4 . E3 . B3 . | E3 . B3 . E3 . B3 . | E3 . C4 . E3 . B3 .'],
+    c:['A5 B5 C6 D6 E6 C6 E6 . | D#6 B5 D#6 . D6 A#5 D6 . | A5 B5 C6 D6 E6 C6 E6 A6 | G6 E6 C6 E6 G6 . . .', 'A2 A3+E4 A2 A3+E4 A2 A3+E4 A2 A3+E4 | A2 A3+D#4 A2 A3+D#4 A2 A3+D4 A2 A3+D4 | A2 A3+E4 A2 A3+E4 A2 A3+E4 A2 A3+E4 | C3 C4+G4 C3 C4+G4 C3 C4+G4 C3 C4+G4'],
+    d:['E6 F#6 G#6 A6 B6 G#6 B6 . | C7 G#6 C7 . B6 G#6 B6 . | E6 F#6 G#6 A6 B6 G#6 B6 . | C7 G#6 C7 . B6 . . .', 'E2 E3+B3 E2 E3+B3 E2 E3+B3 E2 E3+B3 | E2 E3+C4 E2 E3+C4 E2 E3+B3 E2 E3+B3 | E2 E3+B3 E2 E3+B3 E2 E3+B3 E2 E3+B3 | E2 E3+C4 E2 E3+C4 E2 E3+B3 E2 E3+B3'],
+    z:['A4+C5+E5+A5 . . . A5+C6+E6+A6 . . . . . . .', 'A2+E3 . . . A1+A2 . . . . . . .']}},
+  {id:'piano4', th:'piano', name:'Щедрик', by:'Леонтович', bpm:168, u:.179, Q:['a', 'b', 'b', 'c', 'c', 'd', 'd', 'e', 'c', ['d', 12, 0], ['d', 12, 0], 'e', 'c', 'b', 'a', 'z'], P:{
+    a:['A#4 . A4 A#4 G4 . | A#4 . A4 A#4 G4 . | A#4 . A4 A#4 G4 . | A#4 . A4 A#4 G4 .', '. . . . . . | . . . . . . | . . . . . . | . . . . . .'],
+    b:['A#4 . A4 A#4 G4 . | A#4 . A4 A#4 G4 . | A#4 . A4 A#4 G4 . | A#4 . A4 A#4 G4 .', 'G3 . . . . . | F3 . . . . . | D#3 . . . . . | D3 . . . . .'],
+    c:['A#4 . A4 A#4 G4 . | A#4 . A4 A#4 G4 . | A#4 . A4 A#4 G4 . | A#4 . A4 A#4 G4 .', 'G2 . D3 . G3 . | F2 . D3 . F3 . | D#2 . A#2 . D#3 . | D2 . A2 . D3 .'],
+    d:['A#4+D5 . A4+C5 A#4+D5 G4+A#4 . | A#4+D5 . A4+C5 A#4+D5 G4+A#4 . | A#4+D5 . A4+C5 A#4+D5 G4+A#4 . | A#4+D5 . A4+C5 A#4+D5 G4+A#4 .', 'G2 . D3 . G3 . | F2 . D3 . F3 . | D#2 . A#2 . D#3 . | D2 . A2 . D3 .'],
+    e:['G5 . G5 G5 F5 D#5 | D5 . D5 D5 C5 A#4 | C5 . C5 C5 D5 C5 | G4 . G4 G4 A4 G4 | D4 E4 F#4 G4 A4 A#4 | C5 . A#4 . A4 .', 'C3 . G3 . D#4 . | G2 . D3 . A#3 . | C3 . G3 . D#4 . | G2 . D3 . A#3 . | D3 . . . . . | D3 . F#3 . D3 .'],
+    z:['G4+A#4+D5 . . . . . . .', 'G2+D3+G3 . . . . . . .']}}];
+const SCALE = {min:[0,2,3,5,7,8,10], maj:[0,2,4,5,7,9,11], phr:[0,1,3,5,7,8,10], dor:[0,2,3,5,7,9,10], mix:[0,2,4,5,7,9,10]};
+function song(d) {
+  const sr = 44100, st = 60/d.bpm/4, bars = d.bpm > 110 ? 42 : 32, L = Math.ceil((bars*16*st+2.5)*sr), out = new Float32Array(L), gt = new Float32Array(L), wet = new Float32Array(L), mus = new Float32Array(L);
+  let q = 7+d.bpm; const rnd = () => (q = (q*16807+7)%2147483647)/2147483647, sc = SCALE[d.sc], hz = m => 440*Math.pow(2, (m-69)/12), note = k => sc[(k%7+7)%7]+12*Math.floor(k/7);
+  // пилка або меандр без сходинкового шуму та фільтр, що закривається
+  const voice = (o, t, len, f, a, {sq = 0, cut = 3000, env = 0, dec = 6, res = .3, det = .004, vib = 0, wob = 0, sus = 1} = {}) => {
+    const s0 = Math.floor(t*sr), n = Math.min(L-s0, Math.floor(len*sr)); let p1 = rnd(), p2 = rnd(), lo = 0, bd = 0;
+    const saw = (x, dt) => { let v = 2*x-1; if (x < dt) { x /= dt; v -= x+x-x*x-1; } else if (x > 1-dt) { x = (x-1)/dt; v -= x*x+x+x+1; } return v; }, damp = (1-res)*1.4;
+    let g = 0, d1 = 0, d2 = 0, amp = 0;
+    for (let i = 0; i < n; i++) {
+      if (!(i&15)) {   // висота, фільтр і гучність міняються повільно
+        const k = i/sr, dt = f*(vib ? 1+vib*Math.sin(k*34)*Math.min(1, k*5) : 1)/sr; d1 = dt*(1+det); d2 = dt*(1-det);
+        g = 2*Math.sin(Math.PI*Math.min(.16, (wob ? 180+cut*(.5-.5*Math.cos(2*Math.PI*k*wob)) : cut*Math.exp(-k*dec)*env+cut*(1-env)+60)/sr)); amp = a*(sus < 1 ? sus+(1-sus)*Math.exp(-k*7) : 1);
+      }
+      if ((p1 += d1) >= 1) p1--; if ((p2 += d2) >= 1) p2--;
+      let v = saw(p1, d1)+saw(p2, d2); if (sq) v -= saw(p1 < .5 ? p1+.5 : p1-.5, d1)+saw(p2 < .5 ? p2+.5 : p2-.5, d2);
+      lo += g*bd; bd += g*(v*.5-lo-damp*bd);
+      o[s0+i] += lo*amp*(i < 90 ? i/90 : 1)*(n-i < 500 ? (n-i)/500 : 1);
+    } };
+  const bell = (t, f, a, dec) => { const s0 = Math.floor(t*sr), n = Math.min(L-s0, sr*1.1|0), w = 2*Math.PI*f/sr; for (let i = 0; i < n; i++) { const k = i/sr, e = Math.exp(-k*dec)*a*Math.min(1, i/40); out[s0+i] += e*(Math.sin(i*w+1.1*Math.exp(-k*14)*Math.sin(i*w*4))+.3*Math.sin(i*w*3)*Math.exp(-k*12)); wet[s0+i] += e*.35*Math.sin(i*w); } };
+  const kicks = [], kick = t => { const s0 = Math.floor(t*sr); kicks.push(s0); let ph = 0; for (let i = 0; i < 12000 && s0+i < L; i++) { const k = i/sr; ph += 2*Math.PI*(50+(d.g ? 90 : 150)*Math.exp(-k*38))/sr; out[s0+i] += (Math.sin(ph)*Math.exp(-k*11)*.75+(i < 260 ? (rnd()-.5)*.35*(1-i/260) : 0))*Math.min(1, (12000-i)/1500); } };
+  const noise = (t, a, dec, hp = 1) => { const s0 = Math.floor(t*sr); let p = 0; for (let i = 0; i < sr*5/dec && s0+i < L; i++) { const x = rnd()*2-1; out[s0+i] += (x-hp*p)*.5*a*Math.exp(-i/sr*dec); p = x; } };
+  const snare = t => { noise(t, d.g ? .55 : .5, d.th === 'synth' ? 11 : 17, .55); const s0 = Math.floor(t*sr); for (let i = 0; i < 7000 && s0+i < L; i++) { const k = i/sr; out[s0+i] += Math.sin(2*Math.PI*(185*k+3*(1-Math.exp(-k*50))))*Math.exp(-k*22)*.4; } };
+  const line = z => z.split(' '), A = line(d.A), B = line(d.B), box = d.lead === 'box', fan = d.th === 'fantasy';
+  // струна арфи чи лютні: вищі обертони гаснуть швидше
+  const pluck = (t, f, a, dec) => { const s0 = Math.floor(t*sr), n = Math.min(L-s0, sr*4.5/dec|0); for (let h = 1; h <= 6 && f*h < 9000; h++) { const w = 2*Math.PI*f*h/sr, k = 2*Math.cos(w), dc = Math.exp(-dec*(.7+.45*h)/sr); let y1 = -Math.sin(w), y2 = -Math.sin(2*w), e = a*[1, .55, .38, .2, .14, .08][h-1]; for (let i = 0; i < n; i++) { const y = k*y1-y2; y2 = y1; y1 = y; e *= dc; const v = y*e*(i < 40 ? i/40 : 1)*(n-i < 800 ? (n-i)/800 : 1); out[s0+i] += v; wet[s0+i] += v*.4; } } };
+  const flute = (t, len, f, a) => { const s0 = Math.floor(t*sr), n = Math.min(L-s0, Math.floor(len*sr)); let ph = 0, p = 0; for (let i = 0; i < n; i++) { const k = i/sr, vb = Math.sin(k*32)*Math.min(1, k*2.5); ph += 2*Math.PI*f*(1+.005*vb)/sr; p += .3*(rnd()*2-1-p); const e = Math.min(1, i/1300)*Math.min(1, (n-i)/1800)*a*(1+.12*vb), v = e*(Math.sin(ph)+.32*Math.sin(2*ph)+.12*Math.sin(3*ph)+p*(.1+.5*Math.exp(-k*30))); out[s0+i] += v; wet[s0+i] += v*.6; } };
+  const drum = (t, f, a, dec) => { const s0 = Math.floor(t*sr), n = Math.min(L-s0, sr*4.5/dec|0); let ph = 0, p = 0; for (let i = 0; i < n; i++) { const k = i/sr; ph += 2*Math.PI*f*(1+1.1*Math.exp(-k*32))/sr; p += .35*(rnd()*2-1-p); out[s0+i] += a*(Math.sin(ph)*Math.exp(-k*dec)+p*.7*Math.exp(-k*45))*Math.min(1, i/30)*Math.min(1, (n-i)/900); } };
+  for (let b = 0; b < bars; b++) {
+    const T = b*16*st, i = b%4, c = d.pr[i], u = b/bars, intro = b < 4, brk = b >= bars/2 && b < bars/2+4, end = b === bars-1, two = b >= bars/2+4 && Math.floor(b/4)%2 === 1 || !intro && b < bars/2 && Math.floor(b/4)%3 === 2, full = !intro && !brk && !end;
+    const R = d.root+note(c), tri = [0, 2, 4].map(k => d.root+12+note(c+k));
+    if (end) { const z = [0, 2, 4].map(k => d.root+12+note(k)); if (d.g) for (const n of [d.root, d.root+7, d.root+12]) voice(gt, T, 2.2, hz(n), .5, {cut:5000}); else for (const n of z) fan ? pluck(T, hz(n), .22, 1.4) : box ? bell(T, hz(n+12), .22, 2) : voice(mus, T, 2.2, hz(n), .16, {cut:2500, env:.8, dec:2}); fan ? drum(T, 52, .7, 4) : kick(T); noise(T, .4, 3); continue; }
+    if (!d.g) for (const n of tri) box ? voice(mus, T, 16*st, hz(n), .035, {cut:900}) : voice(mus, T, 16*st, hz(n), d.th === 'cyber' ? .05 : .075, {cut:brk ? 2200 : 1300, det:.007});
+    if (full && b%8 === 4) noise(T, .4, 3.2);
+    for (let s = 0; s < 16; s++) {
+      const t = T+s*st;
+      if (full || intro && b > 1) { if (d.k[s] === 'x') { if (fan) { kicks.push(Math.floor(t*sr)); drum(t, 54, .75, 6.5); } else kick(t); } if (d.s[s] === 'x') fan ? drum(t, 92, .6, 9) : snare(t); if (d.s[s] === 'o') fan ? drum(t, 175, .26, 20) : noise(t, .28, 34, .8); }
+      if (d.h[s] === 'x' && !brk) noise(t, s%4 === 2 ? .17 : .11, s%8 === 6 ? 26 : 70);
+      if (b%8 === 7 && full && s > 11) fan ? drum(t, 82+s*5, .42, 11) : snare(t);
+      if (d.b[s] === 'x' && !(intro && d.g)) { let e = 1; while (s+e < 16 && d.b[s+e] !== 'x') e++; const f = hz(R-(R > 45 ? 12 : 0));
+        if (d.bk === 'wob') voice(mus, t, e*st*.95, f*(s%8 ? 1 : 1), .5, {cut:2400, wob:[1/st/4, 1/st/2, 1/st/3, 1/st/2][b%4], res:.62, sq:1}); else voice(mus, t, e*st*.9, f*(d.bk && s%8 === 6 ? 2 : 1), box ? .34 : .42, {cut:d.bk ? 2600 : box ? 500 : 1300, env:.8, dec:d.bk ? 16 : 11, res:d.bk ? .72 : .35}); }
+      if (d.g && !(brk && s%8)) { const g = d.g[s]; if (g === 'X') { let e = 1; while (s+e < 16 && d.g[s+e] === '.') e++; for (const n of [R, R+7, R+12]) voice(gt, t, (brk ? 8 : e)*st*.97, hz(n), .42, {cut:5200}); } else if (g === 'x') for (const n of [R, R+7]) voice(gt, t, st*.8, hz(n), .5, {cut:2200, env:.9, dec:32, sus:.1}); }
+      if (d.arp && !(s&1) && (full || brk || intro)) { const n = tri[[0,1,2,1,2,0,1,2][s>>1]]+12; d.arp === 3 ? pluck(t, hz(n), .13, 3) : d.arp === 2 ? s%4 === 2 && bell(t, hz(n), .09, 9) : voice(two ? mus : wet, t, st*1.7, hz(n), .07, {cut:3200, env:.8, dec:14, sq:1}); }
+      if (!(s&1) && !(intro && b < 2 && !box)) { const m = two ? B : A, j = i*8+(s>>1), v = m[j]; if (v !== '.') { let e = 1; while (j+e < 32 && m[j+e] === '.') e++; const n = d.root+note(+v)+(d.g ? 24 : box ? 24 : 24), f = hz(n), len = Math.min(e*2*st*.96, 1.6);
+        if (d.lead === 'flute') flute(t, len, f, .26); else if (d.lead === 'lute') pluck(t, f, .36, 3.4); else if (box) bell(t, f, .3, 4.5); else for (const [o, a] of [[out, d.g ? .15 : .2], [wet, .11]]) voice(o, t, len, f, a, {sq:d.lead === 'sq' ? 1 : 0, cut:d.g ? 4200 : d.lead === 'horn' ? 2300 : 3600, env:.45, dec:7, vib:e > 1 ? .006 : 0, det:d.g ? .002 : .005, res:.4}); } }
+    }
+  }
+  // гітара: перевантаження й «кабінет»
+  if (d.g) { let l1 = 0, l2 = 0, h = 0; for (let i = 0; i < L; i++) { let v = Math.tanh(gt[i]*5); l1 += .38*(v-l1); l2 += .38*(l1-l2); h += .013*(l2-h); out[i] += (l2-h)*.36; } }
+  // бас і підклад пригинаються під бочку
+  let ki = 0, last = -1e9; kicks.sort((a, b) => a-b); for (let i = 0; i < L; i++) { while (ki < kicks.length && kicks[ki] <= i) last = kicks[ki++]; out[i] += mus[i]*(1-(d.g || box || fan ? .25 : .6)*Math.exp(-(i-last)/sr*13)); }
+  const D = Math.round(3*st*sr); for (let i = 0; i < L; i++) { const e = i >= D ? wet[i-D]*.45 : 0; out[i] += wet[i]*.35+e*.8; wet[i] += e; }
+  let m = 0; for (let i = 0; i < L; i++) { out[i] = Math.tanh(out[i]*1.05); m = Math.max(m, Math.abs(out[i])); } const g = .95/m; for (let i = 0; i < L; i++) out[i] *= g*Math.min(1, (L-i)/sr);
+  return {data:out, sr};
+}
+// фортепіано: згасаючі обертони, удар молоточка, демпфер і трохи зали
+function piano(d) {
+  const sr = 44100, ev = [], NN = {C:0, D:2, E:4, F:5, G:7, A:9, B:11}, midi = n => NN[n[0]]+(n[1] === '#' ? 1 : 0)+12*(+n.at(-1)+1); let c = 0;
+  for (const q of d.Q) { const [k, a = 0, l = 0] = [].concat(q), hs = d.P[k].map(z => z.split(/[ |]+/)); hs.forEach((h, o) => h.forEach((v, i) => { if (v === '.') return; let e = 1; while (i+e < h.length && h[i+e] === '.') e++; for (const n of v.split('+')) ev.push([(c+i)*d.u, midi(n)+(o ? l : a), e*d.u, (o ? .5 : 1)*(i%(d.bpm === 168 || d.bpm === 98 ? 6 : 8) === 0 ? 1.12 : .95)]); })); c += hs[0].length; }
+  const L = Math.ceil((c*d.u+2)*sr), out = new Float32Array(L); let q = 9;
+  for (const [t, m, len, v] of ev) {
+    const f = 440*Math.pow(2, (m-69)/12), s0 = Math.floor(t*sr), hold = Math.floor((len+.12)*sr), n = Math.min(L-s0, hold+4000), base = 1.1+Math.pow(2, (m-60)/14)*1.3;
+    for (let h = 1; h <= 9 && f*h < 9000; h++) {
+      const w = 2*Math.PI*f*h*Math.sqrt(1+.0004*h*h)/sr, k = 2*Math.cos(w), dc = Math.exp(-base*(1+.42*(h-1))/sr), a = v*.24*[1, .62, .42, .3, .2, .13, .07, .05, .04][h-1]*(m < 50 && h === 1 ? .7 : 1); let y1 = -Math.sin(w), y2 = -Math.sin(2*w), e = a;
+      for (let i = 0; i < n; i++) { const y = k*y1-y2; y2 = y1; y1 = y; e *= dc; out[s0+i] += y*e*(i < 60 ? i/60 : 1)*(i > hold ? Math.max(0, 1-(i-hold)/4000) : 1); }
+    }
+    for (let i = 0, p = 0; i < 900 && s0+i < L; i++) { q = (q*16807+7)%2147483647; p += .25*(q/1073741823.5-1-p); out[s0+i] += p*v*.16*(1-i/900); }
+  }
+  for (const [ms, a] of [[31, .2], [47, .17], [73, .13], [109, .1]]) { const D = Math.round(ms*44.1); for (let i = D; i < L; i++) out[i] += out[i-D]*a; }
+  let m = 0; for (let i = 0; i < L; i++) m = Math.max(m, Math.abs(out[i])); for (let i = 0; i < L; i++) out[i] = Math.tanh(out[i]/m*1.5)/Math.tanh(1.5)*.92*Math.min(1, (L-i)/sr);
+  return {data:out, sr};
+}
+function synth(d) {
+  if (d.P) return piano(d);
+  if (d.pr) return song(d);
+  const sr = 44100, st = 60/d.bpm/4, bars = d.bpm > 110 ? 36 : 28, out = new Float32Array(Math.ceil((bars*16*st+2.5)*sr));
+  let r = d.seed; const rnd = () => (r = (r*16807+7)%2147483647)/2147483647;
+  const hz = m => 440*Math.pow(2, (m-69)/12);
+  const tone = (t, len, f, a, kind) => {
+    const s0 = Math.floor(t*sr), n = Math.floor(len*sr), w = 2*Math.PI*f/sr;
+    for (let i = 0; i < n && s0+i < out.length; i++) {
+      const e = Math.min(1, i/120)*Math.min(1, (n-i)/900), x = i*w, k = i/sr; let v;
+      if (kind === 0) v = Math.exp(-k*5)*(Math.sin(x)+.5*Math.sin(2*x)*Math.exp(-k*6)+.25*Math.sin(4*x)*Math.exp(-k*14));
+      else if (kind === 1) v = Math.sin(x)+.35*Math.sin(2*x)+.15*Math.sin(3*x);
+      else v = .5*Math.sin(x)+.5*Math.sin(x*1.004)+.2*Math.sin(2*x);
+      out[s0+i] += v*e*a;
+    }
+  };
+  const kick = t => { const s = Math.floor(t*sr); let ph = 0; for (let i = 0; i < 11000; i++) { const k = i/sr; ph += 2*Math.PI*(48+120*Math.exp(-k*32))/sr; out[s+i] += Math.sin(ph)*Math.exp(-k*13)*.62; } };
+  const noise = (t, a, dec) => { const s = Math.floor(t*sr); let p = 0; for (let i = 0; i < sr*5/dec; i++) { const x = rnd()*2-1; out[s+i] += (x-p)*.5*a*Math.exp(-i/sr*dec); p = x; } };
+  for (let b = 0; b < bars; b++) {
+    const c = d.ch[b%4], sec = Math.floor(b/4), full = sec > 0 && sec !== 4 && b < bars-2, T = b*16*st;
+    for (const n of c) tone(T, 16*st, hz(d.root+n), .05, 2);
+    if (b === bars-1) { for (const n of c) tone(T, 2.4, hz(d.root+12+d.ch[0][c.indexOf(n)]), .16, 0); continue; }
+    for (let s = 0; s < 16; s++) {
+      const t = T+s*st, a = d.arp[(s>>1)%8];
+      if (!(s&1) && a >= 0 && (full || s%4 === 0)) tone(t, .5, hz(d.root+12+(a === 3 ? c[0]+12 : c[a])+(sec%3 === 2 ? 12 : 0)), .2, 0);
+      if (full && (s&1) && rnd() < .16) tone(t, .3, hz(d.root+24+c[Math.floor(rnd()*3)]), .13, 0);
+      if (full) { if (d.bpm > 110 ? s%4 === 0 : s === 0 || s === 7 || s === 10) kick(t); if (s === 4 || s === 12) noise(t, .34, 22); if (s%4 === 2 || s%2 === 0 && sec > 2) noise(t, .12, 70);
+        if (s === 0 || s === 6 || s === 10) tone(t, 3*st, hz(d.root-24+c[0]), .2, 1); }
+    }
+  }
+  for (let i = 0; i < out.length; i++) out[i] = Math.tanh(out[i]*1.1);
+  return {data: out, sr};
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, keysUI = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const show = (id, v = true) => $(id).hidden = !v, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), sleep = () => new Promise(r => setTimeout(r));
+const meta = n => document.querySelector(`meta[name=${n}]`).content, BUILD = +meta('tiles-build'), VERSION = meta('tiles-version');
+
+// ---- збереження ----
+const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }};
+const opt = Object.assign({d:0, sp:1, den:1, of:0, nf:false, ac:.6, m:0, th:'synth', hd:0, fps:false, viz:true}, store.get('tiles.opt', {})), bestOf = store.get('tiles.best2', null) ?? Object.fromEntries(Object.entries(store.get('tiles.best', {})).map(([k, v]) => [k, {sc:0, st:v.st}]));   // бали тепер рахуються інакше, зірки лишаються
+// Аудіо лежить окремо від списку, тож запуск гри не читає всі пісні в пам'ять. Версія 2 сама переносить аудіо старих записів
+const db = new Promise(res => { try { const q = indexedDB.open('tiles', 2);
+  q.onupgradeneeded = e => { const d = q.result; d.createObjectStore('raw'); if (e.oldVersion < 1) return void d.createObjectStore('songs', {keyPath:'id'});
+    q.transaction.objectStore('songs').openCursor().onsuccess = ev => { const c = ev.target.result; if (!c) return; const {raw, ...info} = c.value; if (raw) { q.transaction.objectStore('raw').put(raw, info.id); c.update(info); } c.continue(); }; };
+  q.onsuccess = () => { q.result.onversionchange = () => q.result.close(); res(q.result); }; q.onerror = q.onblocked = () => res(null); } catch { res(null); } });
+// f отримує сховища (список, аудіо) в одній транзакції: або записалося все, або нічого
+const idb = async (mode, f) => { const d = await db; if (!d) return null; return new Promise(res => { try { const tx = d.transaction(['songs', 'raw'], mode), q = f(tx.objectStore('songs'), tx.objectStore('raw')); tx.oncomplete = () => res(q.result ?? true); tx.onerror = tx.onabort = () => res(null); } catch { res(null); } }); };
+
+if (opt.r !== 2) { opt.r = 2; opt.d = 1; opt.sp = 1; delete opt.kv; } delete opt.fr;   // нові рівні: починаємо з «Нормально»
+
+// ---- бібліотека ----
+let songs = DEMOS.map(d => ({id:d.id, name:d.name, demo:d, th:d.th})), cur = null, level = [], ctx, gain;
+const STAR = '<path d="M10 1l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L10 15.200l-5.600 3.100 1.200-6.300L1 7.600l6.300-.8z"/>';
+const stars = n => [0,1,2].map(i => `<svg viewBox="0 0 20 20" class="${i < n ? 'on' : ''}">${STAR}</svg>`).join('');
+const mmss = s => Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2, '0');
+// Обкладинка пісні: розетка, що повторює себе щоразу меншою; форма й кольори залежать від пісні та стилю
+const covers = {};
+function cover(c, s, cy = .5, R = .74) {
+  const x = c.getContext('2d'), w = c.width, h = c.height, st = getComputedStyle(document.documentElement), v = k => st.getPropertyValue(k).trim(), th = opt.th;
+  let q = 2166136261; for (const ch of s.id+s.name) q = Math.imul(q^ch.charCodeAt(0), 16777619); const rnd = () => { q = Math.imul(q^q>>>15, 2246822519)+0x9e3779b9|0; return ((q^q>>>13)>>>0)/4294967296; }; rnd();
+  const P = {synth:['#ff3fa8','#ffb050','#38c8ff','#7a3cff','#ff6b5c'], cat:['#ff9ec8','#ffd98a','#8fd0ff','#c7a6ff','#ffb3a0'], rock:['#ff4a2e','#ffb347','#e8dcc8','#8d1408','#ff7a30'], cyber:['#fcee0a','#00e5ff','#ff2a55','#0a7f9c','#7dffcf'], piano:['#111113','#ffffff','#77777c','#2c2c30','#d4d4d2'], fantasy:['#9db2c2','#d2ab66','#4a555f','#8e2420','#d8d4c8']}[th], o = Math.floor(rnd()*5), C = i => P[(o+i)%5];
+  const g = x.createLinearGradient(0, 0, w*.6, h); g.addColorStop(0, th === 'cat' || th === 'piano' ? '#fff' : C(3)); g.addColorStop(1, th === 'cat' ? C(3) : th === 'piano' ? '#a9a9ac' : v('--bg')); x.globalAlpha = 1; x.fillStyle = v('--bg'); x.fillRect(0, 0, w, h); x.globalAlpha = th === 'cat' || th === 'piano' ? 1 : .75; x.fillStyle = g; x.fillRect(0, 0, w, h); x.globalAlpha = 1;
+  const n = 5+Math.floor(rnd()*5), sh = .62+rnd()*.12, tw = (rnd()-.5)*.9, fat = .75+rnd()*.5, X = w/2, Y = h*cy; let r = Math.max(w, h)*R;
+  for (let i = 0; i < 9 && r > 4; i++, r *= sh) for (let k = 0; k < n; k++) {
+    x.save(); x.translate(X, Y); x.rotate((k+i%2/2)*Math.PI*2/n+tw*i); const a = r*.98, b = Math.PI*r/n*.62*fat; x.beginPath();
+    if (th === 'cyber') { x.moveTo(a*.42, 0); x.lineTo(a*.62, -b); x.lineTo(a*.94, -b*.8); x.lineTo(a, b*.4); x.lineTo(a*.66, b); }
+    else if (th === 'rock') { x.moveTo(a*.36, 0); x.lineTo(a*.7, -b); x.lineTo(a*1.06, 0); x.lineTo(a*.7, b); }
+    else if (th === 'cat') x.ellipse(a*.72, 0, a*.25, b*.8, 0, 0, 7);
+    else { x.moveTo(a*.36, 0); x.quadraticCurveTo(a*.72, -b*1.5, a, 0); x.quadraticCurveTo(a*.72, b*1.5, a*.36, 0); }
+    x.closePath(); const f = x.createLinearGradient(a*.36, -b, a, b); f.addColorStop(0, C(i)); f.addColorStop(1, C(i+1)); x.fillStyle = f; x.globalAlpha = .92; x.fill(); x.lineWidth = Math.max(.8, r*.012); x.strokeStyle = '#ffffffb0'; x.globalAlpha = .7; x.stroke();
+    x.beginPath(); x.arc(a*.74, 0, b*.26, 0, 7); x.fillStyle = th === 'piano' && i%2 ? '#111' : '#fff'; x.globalAlpha = .8; x.fill(); x.restore();
+  }
+  const l = x.createLinearGradient(0, 0, 0, h); l.addColorStop(0, '#ffffff38'); l.addColorStop(.45, '#fff0'); l.addColorStop(1, '#00000030'); x.fillStyle = l; x.fillRect(0, 0, w, h);
+}
+function coverUrl(s) { const k = s.id+opt.th; if (!covers[k]) { const c = document.createElement('canvas'); c.width = c.height = 168; cover(c, s); covers[k] = c.toDataURL('image/jpeg', .9); } return covers[k]; }
+function list() {
+  const NAME = {synth:'Сінтвейв', cat:'Котячий', rock:'Рок', cyber:'Кіберпанк', piano:'Піаніно', fantasy:'Фентезі'}, mine = songs.filter(s => !s.demo), own = songs.filter(s => s.th === opt.th), rest = Object.keys(NAME).flatMap(t => t === opt.th ? [] : songs.filter(s => s.th === t));
+  const head = t => { const li = document.createElement('li'); li.className = 'hd'; li.textContent = t; return li; };
+  const all = [...mine, ...own, ...rest], rows = all.map(s => {
+    const li = document.createElement('li'), b = document.createElement('button'), n = Math.max(0, ...[0,1,2].flatMap(d => [bestOf[s.id+':'+d]?.st || 0, bestOf[s.id+':'+d+':c']?.st || 0]));
+    b.className = 'go';
+    b.innerHTML = `<span class="art"><img alt="" width="64" height="64"></span><span><b></b><small></small><span class="stars">${stars(n)}</span></span><span class="pl"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14l12-7z"/></svg></span>`;
+    b.querySelector('img').src = coverUrl(s);
+    b.querySelector('b').textContent = s.name;
+    b.querySelector('small').textContent = s.demo ? `${s.demo.by || NAME[s.th]} · ${s.demo.bpm} уд/хв` : `${mmss(s.an.dur)} · ${s.an.bpm} уд/хв`;
+    b.onclick = () => openSong(s); li.append(b);
+    if (!s.demo) { const x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Видалити '+s.name);
+      x.onclick = () => { if (x.dataset.sure) { songs = songs.filter(k => k !== s); idb('readwrite', (o, r) => { r.delete(s.id); return o.delete(s.id); }); list(); } else { x.dataset.sure = 1; x.textContent = 'Видалити?'; x.style.width = 'auto'; x.style.fontSize = '15px'; setTimeout(() => x.isConnected && list(), 3000); } }; li.append(x); }
+    return li;
+  });
+  $('list').replaceChildren(...rows.slice(0, mine.length), ...(mine.length ? [head('Мелодії цього стилю')] : []), ...rows.slice(mine.length, mine.length+own.length), head('Мелодії інших стилів'), ...rows.slice(mine.length+own.length));
+}
+function audio() {
+  if (!ctx) { try { navigator.audioSession.type = 'playback'; } catch {} ctx = new (window.AudioContext || window.webkitAudioContext)({latencyHint:'balanced'}); ctx.onstatechange = () => { if (ctx.state !== 'running' && G?.on) pause(); }; gain = ctx.createGain(); gain.connect(ctx.destination); ana = ctx.createAnalyser(); ana.fftSize = 1024; ana.smoothingTimeConstant = .6; vf = new Uint8Array(512); vt = new Uint8Array(1024); try { navigator.audioSession.type = 'playback'; } catch {} }
+  if (ctx.state !== 'running') ctx.resume?.().catch(() => {});
+  return ctx;
+}
+const progress = (p, txt) => { $('bar').firstChild.style.width = p*100+'%'; if (txt) $('loadP').textContent = txt; };
+const fail = m => { show('load', false); $('err').textContent = m; show('err'); };
+const chansOf = b => Array.from({length:Math.min(2, b.numberOfChannels)}, (_, i) => b.getChannelData(i));
+let paint = 0;
+const tick = async p => { if (performance.now()-paint > 40) { progress(.1+p*.9, 'Шукаю ритм і розставляю плитки'); await sleep(); paint = performance.now(); } };
+// Аналіз і синтез ідуть у фоновому потоці, тож екран не завмирає
+async function work(msg, move = []) {
+  let w; try { w = new Worker(URL.createObjectURL(new Blob([$('core').textContent, `;onmessage = async e => { try { const m = e.data; if (m.demo != null) { const r = synth(DEMOS[m.demo]); postMessage({ok:r}, [r.data.buffer]); } else postMessage({ok: await analyse([m.mono], m.rate, async p => postMessage({p}))}); } catch (x) { postMessage({err:x.message}); } };`], {type:'text/javascript'}))); }
+  catch { return msg.demo != null ? synth(DEMOS[msg.demo]) : analyse([msg.mono], msg.rate, tick); }
+  return new Promise((ok, no) => { w.onmessage = e => { if (e.data.p != null) progress(.15+e.data.p*.85, 'Слухаю мелодію і розставляю плитки'); else { w.terminate(); e.data.err ? no(Error(e.data.err)) : ok(e.data.ok); } }; w.onerror = e => { w.terminate(); no(Error(e.message)); }; w.postMessage(msg, move); });
+}
+async function listen(buf) {   // моно з половинною частотою: досить для аналізу й мало пам'яті
+  const D = Math.max(1, Math.round(buf.sampleRate/22050)), n = Math.floor(buf.length/D), c = chansOf(buf), mono = new Float32Array(n), k = 1/(D*c.length);
+  for (let i = 0; i < n;) { const e = Math.min(n, i+400000); for (; i < e; i++) { let v = 0; for (const h of c) for (let d = 0; d < D; d++) v += h[i*D+d]; mono[i] = v*k; } await sleep(); }
+  return work({mono, rate:buf.sampleRate/D}, [mono.buffer]);
+}
+const decode = buf => new Promise((ok, no) => { const p = audio().decodeAudioData(buf, ok, no); p?.catch?.(no); });
+
+// дуже довгі пісні граємо в моно, щоб телефону вистачило пам'яті
+function slim(b) { if (b.duration < 400 || b.numberOfChannels < 2) return b; const m = ctx.createBuffer(1, b.length, b.sampleRate), o = m.getChannelData(0), x = b.getChannelData(0), y = b.getChannelData(1); for (let i = 0; i < o.length; i++) o[i] = (x[i]+y[i])*.5; return m; }
+async function openSong(s) {
+  show('err', false); audio();
+  try {
+    if (!s.buf) {
+      songs.forEach(k => k.buf = null); show('load'); progress(.03, 'Готую звук'); await sleep(); await sleep();
+      if (s.demo) { const {data, sr} = await work({demo:DEMOS.indexOf(s.demo)}); s.buf = ctx.createBuffer(1, data.length, sr); s.buf.getChannelData(0).set(data); }
+      else { const raw = s.raw || await idb('readonly', (o, r) => r.get(s.id)); if (!raw?.slice) throw Error('no file'); s.buf = slim(await decode(raw.slice(0))); }
+      if (s.an?.v !== 4) { s.an = await listen(s.buf); if (!s.demo && !s.raw) await idb('readwrite', o => o.put({id:s.id, name:s.name, size:s.size, an:s.an})); }
+    }
+  } catch (e) { console.error(e); return fail('Не вдалося відкрити цю мелодію. Спробуй завантажити файл ще раз.'); }
+  while (FR?.on && opt.viz && !calm && FR.warm()) await sleep();   // фрактали, які не встигли підготуватися в меню
+  show('load', false); cur = s; $('sName').textContent = s.name; cover($('sArt'), s, .46, .62); info(); show('song'); $('play').focus({preventScroll:true});
+}
+const bestKey = () => cur.id+':'+opt.d+(opt.m ? ':c' : '');
+function info() {
+  level = buildLevel(cur.an, opt.d, opt.den); const a = cur.an, best = bestOf[bestKey()];
+  $('sInfo').innerHTML = [[mmss(a.dur), 'тривалість'], [a.bpm, 'ударів/хв'], [level.length, 'плиток'], [best?.sc || '0', 'рекорд']].map(([v, t]) => `<div><dd>${v}</dd><dt>${t}</dt></div>`).join('');
+  const n = 40, h = Array(n).fill(0); level.forEach(k => h[Math.min(n-1, Math.floor(k.t/a.dur*n))]++); const m = Math.max(1, ...h);
+  $('map').innerHTML = h.map(v => `<i style="height:${v/m*100}%"></i>`).join('');
+  $('play').disabled = !level.length;
+}
+// Завеликий чи задовгий файл відсіюємо до читання: розпакований звук займає в десятки разів більше пам'яті й міг би закрити гру
+const MAXMB = 200, MAXSEC = 900;
+const lengthOf = f => new Promise(res => { const a = new Audio(), u = URL.createObjectURL(f), end = v => { clearTimeout(t); a.onloadedmetadata = a.onerror = null; a.removeAttribute('src'); URL.revokeObjectURL(u); res(v); }, t = setTimeout(end, 4000, 0); a.preload = 'metadata'; a.onloadedmetadata = () => end(a.duration || 0); a.onerror = () => end(0); a.src = u; });
+async function addSong(f, step) {
+  if (!f.size) return 'файл порожній';
+  if (f.size > MAXMB*1048576) return `завеликий файл, можна до ${MAXMB} МБ`;
+  if (songs.some(k => k.size === f.size && k.name === nameOf(f))) return 'dup';
+  let raw, buf; $('loadT').textContent = nameOf(f); progress(.03, step+'Відкриваю файл');
+  const sec = await lengthOf(f); if (sec > MAXSEC && sec < Infinity) return 'довше за 15 хвилин';
+  try { raw = await f.arrayBuffer(); buf = await decode(raw.slice(0)); } catch { return 'Браузер не зміг прочитати файл'; }
+  if (buf.duration > MAXSEC) return 'довше за 15 хвилин';
+  let an; try { an = await listen(buf); } catch (x) { console.error(x); return x.message === 'short' ? 'закороткий' : 'не вдалося побудувати рівень'; }
+  if (buildLevel(an, 0).length < 5) return 'замало чітких звуків';
+  const s = {id:'u'+Date.now(), name:nameOf(f), size:f.size, an};
+  s.saved = !!await idb('readwrite', (o, r) => { r.put(raw, s.id); return o.put({id:s.id, name:s.name, size:s.size, an}); }); if (!s.saved) s.raw = raw;
+  songs.unshift(s); list(); return s;
+}
+const nameOf = f => f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim() || 'Моя мелодія';
+$('file').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  show('err', false); audio(); show('load'); navigator.storage?.persist?.().catch(() => {});
+  songs.forEach(k => k.buf = null); const bad = []; let ok = null, unsaved = false, dup = 0;
+  for (let i = 0; i < files.length; i++) { const r = await addSong(files[i], files.length > 1 ? `${i+1} з ${files.length}. ` : ''); if (r === 'dup') dup++; else if (typeof r === 'string') bad.push(`${nameOf(files[i])}: ${r}`); else { ok = r; unsaved ||= !r.saved; } }
+  show('load', false); $('loadT').textContent = 'Слухаю музику';
+  const note = [...bad, unsaved && 'Не вдалося зберегти: пісні будуть доступні, доки відкрита сторінка.', dup && !ok && 'Ця пісня вже є у списку.'].filter(Boolean).join('. ');
+  $('err').textContent = note; show('err', !!note); if (files.length === 1 && ok) await openSong(ok);
+};
+
+// ---- налаштування ----
+const saveOpt = () => { store.set('tiles.opt', opt); $('spV').textContent = '×'+opt.sp.toFixed(1); $('ofV').textContent = opt.of+' мс'; $('acV').textContent = '+'+Math.round(opt.ac*100)+'%'; $('deV').textContent = Math.round(opt.den*100)+'%'; $('mNote').textContent = opt.m ? 'Пропущена плитка або натиск повз неї, і пісня починається спочатку.' : 'П’ять життів. Пропуск плитки або натиск повз неї забирає одне.'; };
+$('d'+opt.d).checked = true; $('sp').value = opt.sp; $('of').value = opt.of; $('ver').textContent = '· версія '+VERSION; $('nf').checked = opt.nf; $('ac').value = opt.ac; $('m'+opt.m).checked = true; saveOpt();
+$('diff').onchange = e => { opt.d = +e.target.value; saveOpt(); info(); };
+$('sp').oninput = e => { opt.sp = +e.target.value; saveOpt(); };
+$('of').oninput = e => { opt.of = +e.target.value; saveOpt(); };
+$('de').value = opt.den; $('de').oninput = e => { opt.den = +e.target.value; saveOpt(); if (cur && !G && !$('song').hidden) info(); };
+$('ac').oninput = e => { opt.ac = +e.target.value; saveOpt(); };
+$('mode').onchange = e => { opt.m = +e.target.value; saveOpt(); info(); };
+const vizUi = () => { $('vizOn').checked = opt.viz; $('hdBox').hidden = $('hdNote').hidden = !opt.viz; }; vizUi(); $('vizOn').onchange = e => { opt.viz = e.target.checked; saveOpt(); vizUi(); vizSetup(); art(); };
+$('fpsOn').checked = opt.fps; $('fpsOn').onchange = e => { opt.fps = e.target.checked; $('fps').textContent = ''; saveOpt(); };
+$('hd'+opt.hd).checked = true; $('hd').onchange = e => setHd(+e.target.value);
+$('themes').onchange = e => setTheme(e.target.value);
+document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { $('th-'+opt.th).checked = true; show('set'); hzNote(); swatches(); $('set').scrollTop = 0; });
+const knob = e => e.style.setProperty('--v', (e.value-e.min)/(e.max-e.min)); document.querySelectorAll('input[type=range]').forEach(e => { knob(e); e.addEventListener('input', () => knob(e)); });
+$('setOk').onclick = () => show('set', false);
+$('nf').onchange = e => { opt.nf = e.target.checked; saveOpt(); };
+
+// ---- гра ----
+// Плитки малюються один раз і лежать на стрічці #strip. Стрічку веде одна анімація, яку виконує відеочип
+// з частотою екрана (120 Гц, де вона є). Код лише додає плитки наперед, приймає дотики й звіряє стрічку зі звуком.
+const pad = $('hud'), strip = $('strip'), LIVES = 5, KEYS = ['KeyD','KeyF','KeyJ','KeyK'], T0 = -4;
+let G = null, src = null, anim = null, prog = null, W = 0, H = 0, X = 0, LW = 0, hitY = 0;
+const held = new Map(), pool = {}, live = new Set();
+const fx = (el, frames, ms, fill = 'none') => el.animate(frames, {duration:ms, easing:'ease-out', fill});
+function size() {
+  W = innerWidth; H = innerHeight; const w = keysUI && !window.TilesApp && !/Android/.test(navigator.userAgent) ? Math.min(W, 540, H*.62) : W; X = (W-w)/2; LW = w/4; hitY = H*.74;
+  $('board').style.cssText = `left:${X}px;width:${w}px`; $('top').style.setProperty('--bw', w+'px'); $('line').style.top = hitY+'px'; $('board').style.setProperty('--hit', hitY+'px'); $('board').style.setProperty('--rg', Math.round(Math.min(LW*.5, 76))+'px');
+  for (const k in pool) { pool[k].forEach(e => e.remove()); delete pool[k]; }
+  if (G?.on) pause(); if (FR?.on) FR.size(); art();
+}
+// ---- плитки на стрічці ----
+function mount(n) {
+  const len = n.h ? D(n.t+n.h)-D(n.t) : 0, h = Math.round(G.th+len)-4, e = !n.h && pool.tap?.pop() || Object.assign(document.createElement('div'), {className: n.h ? 'tile hold' : 'tile'}); n.len = len;
+  if (!e.isConnected) { e.style.width = LW-6+'px'; e.style.height = h+'px'; if (n.h) { e.innerHTML = '<i></i><u></u><s></s>'+(G.hints-- > 0 ? '<em>тримай</em>' : ''); } strip.append(e); }
+  e.style.transform = `translate3d(${n.l*LW+3}px,${hitY+G.th/2-D(n.t)-h-2}px,0)`; e.style.opacity = n.st === 3 ? .25 : 1; n.el = e; live.add(n);
+}
+function drop(n) { const e = n.el; if (!e) return; n.el = null; live.delete(n); e.getAnimations({subtree:true}).forEach(a => a.cancel()); if (n.h) return e.remove(); e.className = 'tile'; e.style.opacity = 0; e.style.transform = 'translate3d(-2000px,0,0)'; (pool.tap ??= []).push(e); }
+// шлях стрічки D(t): швидкість рівно зростає від початку до кінця пісні
+const speed = t => G.v0*(1+opt.ac*clamp(t/cur.an.dur, 0, 1));
+const D = t => { const i = clamp((t-T0)/G.dt, 0, G.path.length-1.001), k = Math.floor(i); return G.path[k]+(G.path[k+1]-G.path[k])*(i-k); };
+const reach = () => { const v = speed(G.t); G.late = Math.min((H-hitY+G.th/2)/v, .8); G.ahead = (hitY+G.th)/v+.6; };
+const clearTiles = () => { for (const n of [...live]) drop(n); };
+// ---- час ----
+const model = stamp => (anim.currentTime+clamp((stamp ?? performance.now())-(document.timeline.currentTime ?? performance.now()), -60, 60))/1000+T0;
+function sync(ts) {
+  const lat = Math.min(.5, ctx.outputLatency || ctx.baseLatency || 0), age = ts-G.start; G.lat = G.lat == null ? lat : age < 1300 ? G.lat+(lat-G.lat)*.1 : G.lat;
+  const e = ctx.currentTime-G.zero-G.lat-opt.of/1000-model(); G.err = G.err == null ? e : G.err+(e-G.err)*.06;
+  if (ts < G.next) return;
+  if (age < 1300 || Math.abs(G.err) > .25) { G.next = ts+200; if (Math.abs(G.err) > .004) { anim.currentTime += G.err*1000; G.err = null; } }   // під час відліку
+  else { G.next = ts+2000; const r = Math.abs(G.err) > .012 ? 1+clamp(G.err/2, -.015, .015) : 1; if (r !== G.rate) { G.rate = r; anim.updatePlaybackRate(r); } }   // далі лише непомітне підтягування
+}
+// ---- перебіг гри ----
+function newGame() { if (opt.viz && !calm && FR?.on) grow(String(cur.id)); clearTiles(); G = {tiles: level.map(n => ({...n, st:0, el:null})), sc:0, combo:0, max:0, lives:LIVES, n:[0,0,0,0], used:false, on:false, hints:4, stars:-1, t:0}; hud(); run(0, 2.2); }
+function run(from, lead) {
+  audio(); stop(); clearTiles(); held.clear();
+  const st = level.step, row = H*.225*clamp(st/.2, .75, 1.15), th = Math.min(row, row*.9*opt.sp); if (G.th !== th || G.w !== LW) { (pool.tap || []).forEach(e => e.remove()); pool.tap = []; }
+  G.v0 = Math.min(row/st*.9, H)*opt.sp;   // не швидше за екран на секунду на старті, хоч який темп
+  G.th = th; G.w = LW; const dur = cur.an.dur+8, n = 90; G.dt = dur/n; G.path = [0]; for (let i = 0; i < n; i++) G.path.push(G.path[i]+G.dt*speed(T0+(i+.5)*G.dt)); G.t = from-lead; reach();
+  src = ctx.createBufferSource(); src.buffer = cur.buf; src.connect(gain); src.connect(ana); gain.gain.cancelScheduledValues(0); gain.gain.setValueAtTime(1, ctx.currentTime); quiet = false;
+  const when = ctx.currentTime+lead; src.start(when, from); Object.assign(G, {zero:when-from, from, t:from-lead, on:true, err:null, lat:null, rate:1, next:0, start:performance.now(), i:0, count:9});
+  while (G.i < G.tiles.length && G.tiles[G.i].t+G.tiles[G.i].h < from-lead-1) G.i++;
+  strip.getAnimations().forEach(a => a.cancel()); anim = strip.animate(G.path.map(y => ({transform:`translate3d(0,${y}px,0)`})), {duration:dur*1000, fill:'both'}); anim.currentTime = (from-lead-T0)*1000;
+  prog?.cancel(); prog = $('fill').animate([{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], {duration:cur.an.dur*1000, delay:lead*1000, fill:'both'}); if (from) prog.currentTime = (from+lead-lead)*1000;
+  for (const id of ['menu','song','paused','res']) show(id, false); show('hud'); show('board'); if (!from) art(); $('tip').textContent = from ? '' : 'Торкайся плиток у ритм'; step(performance.now());
+}
+const stop = () => { if (src) { try { src.stop(); } catch {} src.disconnect(); src = null; } };
+function freeze() { G.on = false; G.t = model(); anim.pause(); prog.pause(); stop(); for (const n of held.values()) endHold(n); held.clear(); $('count').textContent = ''; $('tip').textContent = ''; }
+function pause() { if (G?.wait) return quit(); if (!G?.on) return; freeze(); $('pName').textContent = cur.name; $('pFill').style.width = clamp(G.t/cur.an.dur, 0, 1)*100+'%'; cover($('pArt'), cur); show('paused'); }
+function quit() { clearTimeout(G?.wait); if (G?.on) freeze(); G = null; clearTiles(); for (const id of ['hud','board','paused','res','song']) show(id, false); list(); show('menu'); art(); }
+function hud() { $('score').textContent = G.sc; $('combo').textContent = G.combo > 4 ? '×'+G.combo : ''; const k = opt.m ? -2 : opt.nf ? -1 : G.lives; if (G.lk !== k) { G.lk = k; $('lives').innerHTML = k === -2 ? '1 спроба' : k < 0 ? '' : Array.from({length:LIVES}, (_, i) => `<i class="${i < k ? 'on' : ''}"></i>`).join(''); } }
+const words = [...document.querySelectorAll('#words b')]; let said = null;
+function say(i) { said?.cancel(); said = fx(words[i], [{opacity:1, transform:'scale(.8)'}, {opacity:1, transform:'scale(1)', offset:.2}, {opacity:1, offset:.6}, {opacity:0, transform:'scale(1)'}], 480); }
+// Музика звучить без обробки; лише після пропуску плавно тихішає до наступного влучання
+let quiet = false;
+function tone(open) { if (quiet === !open) return; quiet = !open; const c = ctx.currentTime; gain.gain.cancelScheduledValues(c); gain.gain.setTargetAtTime(open ? 1 : .55, c, .05); }
+function miss(n) { n.st = 3; n.at = G.t; if (opt.m) return restart(n); if (n.el) n.el.style.opacity = .25; G.n[3]++; G.combo = 0; G.lives--; say(4); tone(false); hud(); if (G.lives <= 0 && !opt.nf) finish(true); }
+// Плитка зараховується, якщо палець торкнувся її самої будь-де на екрані або доріжки близько до моменту удару
+function target(l, t, y) {
+  let best = null, bd = 1e9;
+  for (const n of live) {
+    if (n.st || n.l !== l || t-n.t > G.late) continue;
+    const c = hitY-D(n.t)+D(t), touch = y != null && y > c-G.th/2-n.len-24 && y < c+G.th/2+24, d = Math.abs(n.t-t);
+    if (!touch && d > .32) continue;
+    const w = d-(touch ? 10 : 0); if (w < bd) { bd = w; best = n; }
+  }
+  return best;
+}
+const flashes = [...document.querySelectorAll('.flash')], bursts = [...document.querySelectorAll('.burst')];
+// Натиск повз плитку — теж промах. Не караємо за відлік, повторний дотик до щойно зіграної чи пропущеної плитки,
+// другий палець поруч із довгою та кілька помилкових дотиків одразу (рахується один)
+function slip(l, l2, t, y) {
+  if (t < G.from || t-(G.slipAt ?? -9) < .25 || !pending()) return;
+  for (const n of live) if ((n.l === l || n.l === l2) && (n.st === 2 || n.st && t-n.at < .3)) return;
+  G.slipAt = t; const e = $('slip'), h = Math.min(G.th, H*.2); e.style.height = h+'px'; e.style.transform = `translate(${l*LW}px,${clamp((y ?? hitY)-h/2, 0, H-h)}px)`;
+  if (opt.m) { fx(e, [{opacity:.95}, {opacity:.3}, {opacity:.95}, {opacity:.3}, {opacity:.95}], 900); return restart({}); }
+  fx(e, [{opacity:.9}, {opacity:0}], 380); G.n[3]++; G.combo = 0; G.lives--; say(4); tone(false); hud(); if (G.lives <= 0 && !opt.nf) finish(true);
+}
+const pending = () => { for (const n of live) if (!n.st) return true; return false; };   // є ще незіграні плитки
+function down(l, id, x, y, stamp) {
+  if (!G?.on) return;
+  const t = model(stamp); let n = target(l, t, y), side = -1;
+  if (!n && x != null) { const f = (x-X)/LW-l, l2 = f < .25 ? l-1 : f > .75 ? l+1 : -1; side = l2; if (l2 >= 0 && l2 < 4) { n = target(l2, t, y); if (n) l = l2; } }   // палець трохи зачепив сусідню доріжку
+  fx(flashes[l], [{opacity:.9}, {opacity:0}], 220); if (!n) return slip(l, side, t, y);
+  const e = Math.abs(n.t-t), q = e < .08 ? 0 : e < .17 ? 1 : 2; n.st = 1; n.at = t; G.n[q]++; G.combo++; G.max = Math.max(G.max, G.combo);
+  G.sc += 3-q; say(q < 2 ? q : n.t > t ? 2 : 3); tone(true); if (G.combo % 25 === 0 && G.lives < LIVES) G.lives++;
+  if (n.h) {
+    n.st = 2; n.t1 = t; held.set(id, n); const i = n.el.firstChild, full = G.th+n.len, a = clamp(D(t)-D(n.t)+G.th/2, 12, full), left = Math.max(.05, n.t+n.h-t);
+    i.animate([{transform:`scaleY(${a/full})`}, {transform:`scaleY(${1-G.th*.3/full})`}], {duration:left*1000, fill:'both'});
+  } else pop(n, clamp(hitY-D(n.t)+D(t), 60, H-40));
+  hud();
+}
+function pop(n, y) { fx(n.el, [{opacity:1}, {opacity:0}], 150, 'forwards'); const b = bursts[n.l]; b.style.top = y+'px'; if (!calm) fx(b, [{opacity:1, transform:'scale(.5)'}, {opacity:0, transform:'scale(1.5)'}], 280); }
+function endHold(n) { if (n.st !== 2) return; n.st = 1; n.at = model(); const t = clamp(model(), n.t1, n.t+n.h), k = (t-n.t1)/Math.max(.05, n.t+n.h-n.t1); G.sc += Math.round(k*Math.min(3, 1+n.h)); if (n.el) pop(n, hitY); hud(); }
+function up(id) { const n = held.get(id); if (n) { held.delete(id); endHold(n); } }
+function step(ts) {
+  sync(ts); const t = G.t = model(ts), T = G.tiles; reach(); vizTick(ts);
+  while (G.i < T.length && T[G.i].t < t+G.ahead) { const n = T[G.i++]; if (n.st !== 1) mount(n); }
+  for (const n of live) {
+    if (n.st === 0 && t-n.t > G.late) { miss(n); if (!G.on) return; }
+    else if (n.st === 2 && t >= n.t+n.h) { for (const [k, m] of held) if (m === n) held.delete(k); endHold(n); }
+    if (t-n.t-n.h > G.late+.25) drop(n);
+  }
+  if (G.count) { const c = Math.max(0, Math.ceil((G.from-t)/.6)); if (c !== G.count) { G.count = c; $('count').textContent = c || ''; if (!c) $('tip').textContent = ''; } }
+  const s = Math.floor(clamp(t/cur.an.dur, 0, 1)*3+.01); if (s !== G.stars) { G.stars = s; document.querySelectorAll('#track b').forEach((e, i) => e.classList.toggle('on', i < s)); }
+  if (t > cur.an.dur+.4) finish(false);
+}
+// класичний режим: пропущена плитка спалахує, і пісня сама починається спочатку
+function restart(n) {
+  if (n.el) { n.el.classList.add('bad'); const y = hitY-D(n.t)+D(G.t)+G.th/2, up = Math.max(0, y-(H-24)); freeze(); if (up) strip.animate([{transform:`translate3d(0,${D(G.t)}px,0)`}, {transform:`translate3d(0,${D(G.t)-up}px,0)`}], {duration:220, easing:'ease-out', fill:'forwards'}).id = 'back'; fx(n.el, [{opacity:1}, {opacity:.3}, {opacity:1}, {opacity:.3}, {opacity:1}], 900); } else freeze();
+  say(4); const rec = record(Math.floor(clamp(G.t/cur.an.dur, 0, 1)*3)); $('tip').textContent = (rec ? 'Новий рекорд: ' : 'Рахунок: ')+G.sc+'. Спочатку!'; G.wait = setTimeout(newGame, 1500);
+}
+function record(st) { const k = bestKey(), old = bestOf[k], ok = !G.used && (opt.m || !opt.nf) && G.sc > (old?.sc || 0); if (ok) { bestOf[k] = {sc:G.sc, st:Math.max(st, old?.st || 0)}; store.set('tiles.best2', bestOf); } return ok; }
+function finish(lost) {
+  freeze(); const tot = G.tiles.length, acc = (G.n[0]+G.n[1]*.75+G.n[2]*.4)/tot, p = clamp(G.t/cur.an.dur, 0, 1), st = lost ? Math.floor(p*3) : 3, old = bestOf[bestKey()], rec = record(st);
+  $('rT').textContent = lost ? 'Спробуй ще' : acc > .9 ? 'Бездоганний слух' : 'Пісню зіграно';
+  $('rS').innerHTML = stars(st); $('rN').textContent = G.sc;
+  $('rB').textContent = rec ? 'Новий рекорд' : lost ? `Пройдено ${Math.round(p*100)}%` : old?.sc ? `Рекорд: ${old.sc}` : '';
+  const T = Math.max(1, G.n[0]+G.n[1]+G.n[2]+G.n[3]); $('rM').innerHTML = G.n.map((v, i) => v ? `<i class="q${i}" style="flex:${v/T}"></i>` : '').join('');
+  $('rD').innerHTML = [['Ідеально',G.n[0]],['Чудово',G.n[1]],['Рано або пізно',G.n[2]],['Повз',G.n[3]],['Найдовша серія',G.max]].map(([a, b], i) => `<dt class="q${i}">${a}</dt><dd>${b}</dd>`).join('');
+  show('cont', lost); show('res');
+}
+$('play').onclick = $('again1').onclick = $('again2').onclick = () => newGame();
+$('back').onclick = () => { show('song', false); list(); };
+$('pause').onclick = pause; $('quit1').onclick = $('quit2').onclick = quit;
+$('resume').onclick = () => run(Math.max(0, G.t), 1.8);
+$('cont').onclick = () => { G.lives = LIVES; G.used = true; hud(); run(Math.max(0, G.t), 1.8); };
+document.addEventListener('visibilitychange', () => document.hidden && pause());
+const onPause = e => e.target.closest?.('#pause');
+pad.addEventListener('pointerdown', e => { if (onPause(e)) return; e.preventDefault(); const l = Math.floor((e.clientX-X)/LW); if (l >= -1 && l < 5) down(clamp(l, 0, 3), e.pointerId, e.clientX, e.clientY, e.timeStamp); });
+for (const ev of ['pointerup','pointercancel']) addEventListener(ev, e => up(e.pointerId));
+for (const ev of ['touchstart','touchmove']) pad.addEventListener(ev, e => onPause(e) || e.preventDefault(), {passive:false});
+addEventListener('contextmenu', e => G && e.preventDefault());
+addEventListener('keydown', e => { if (!G || e.repeat) return; const l = KEYS.indexOf(e.code); if (l >= 0) down(l, e.code); else if (e.code === 'Escape' || e.code === 'Space' && G.on) { e.preventDefault(); G.on ? pause() : !$('paused').hidden && $('resume').click(); } });
+addEventListener('keyup', e => up(e.code));
+// ---- стилі: кожен малює своє тло один раз; у грі воно не перемальовується ----
+const oval = (x, a, b, rx, ry, r = 0) => { x.beginPath(); x.ellipse(a, b, rx, ry, r, 0, 7); x.fill(); };
+const rng = r => () => (r = r*16807%2147483647)/2147483647;
+const grad = (x, y0, y1, ...st) => { const k = x.createLinearGradient(0, y0, 0, y1); st.forEach((v, i) => k.addColorStop(i/(st.length-1), v)); return k; };
+const halo = (x, a, b, r, c) => { const k = x.createRadialGradient(a, b, 0, a, b, r); k.addColorStop(0, c); k.addColorStop(1, c.slice(0, 7)+'00'); x.fillStyle = k; x.fillRect(a-r, b-r, r*2, r*2); };
+function blocks(x, cx, y, w, tap, hold, r) { [[-1.75, -1.5, 1.5, 0], [-.58, -.62, 1.5, 0], [.58, -1.9, 2.6, 1], [1.75, -.95, 1.5, 0]].forEach(([dx, dy, h, m]) => { const c = m ? hold : tap, a = cx+dx*w*1.05-w/2, t = y+dy*w*1.15; x.shadowColor = c[3]; x.shadowBlur = 18; x.fillStyle = grad(x, t, t+h*w, c[0], c[1]); x.beginPath(); x.roundRect(a, t, w, h*w, r); x.fill(); x.shadowBlur = 0; x.strokeStyle = c[2]; x.lineWidth = 2; x.stroke(); }); }
+// b — видима ділянка сцени, hz — горизонт, cx — центр композиції, menu — заставка чи гра
+const ART = {
+  piano(x, W, H, b, hz, cx, menu) {
+    // лакована кришка з м'яким світлом, під нею клавіатура
+    const bt = b.top+b.height, ky = menu ? b.top+b.height*.47 : H*.5, wn = Math.max(7, Math.round(b.width/(menu ? 50 : 62))), w = b.width/wn, kh = (menu ? bt : H)-ky;
+    x.fillStyle = grad(x, 0, ky, '#0a0a0c', '#1c1c20', '#0a0a0c'); x.fillRect(0, 0, W, H); halo(x, b.left+b.width*.72, b.top+b.height*.02, b.width*.75, '#ffffff33');
+    x.save(); x.globalAlpha = .1; x.fillStyle = '#fff'; x.beginPath(); x.moveTo(b.left+b.width*.52, 0); x.lineTo(b.left+b.width*.7, 0); x.lineTo(b.left+b.width*.5, ky); x.lineTo(b.left+b.width*.26, ky); x.fill(); x.restore();
+    // дзеркальне відбиття клавіш у лаку
+    x.save(); x.beginPath(); x.rect(0, ky-kh*.36, W, kh*.36); x.clip(); for (let i = -20; i < wn+20; i++) { const a = b.left+i*w; if (a > W || a+w < 0) continue; const k = x.createLinearGradient(0, ky, 0, ky-kh*.34); k.addColorStop(0, '#ffffff5c'); k.addColorStop(1, '#ffffff00'); x.fillStyle = k; x.fillRect(a+1, ky-kh*.36, w-2, kh*.36); } x.restore();
+    x.fillStyle = '#4a4a4e'; x.fillRect(0, ky-5, W, 5);
+    const down = menu ? [2, 4, 6] : [];
+    for (let i = -20; i < wn+20; i++) { const a = b.left+i*w, d = down.includes(i); if (a > W || a+w < 0) continue; x.fillStyle = d ? grad(x, ky, ky+kh, '#a9a9ab', '#d9d9d8', '#c6c6c5') : grad(x, ky, ky+kh*.16, '#b9b9ba', '#fbfbf9'); x.fillRect(a, ky, w, kh+2); if (!d) { x.fillStyle = '#ffffff'; x.fillRect(a+1, ky, 2, kh); } x.fillStyle = '#8f8f92'; x.fillRect(a+w-1.5, ky, 1.5, kh); if (d) { x.fillStyle = '#00000030'; x.fillRect(a, ky, 5, kh); } }
+    for (let i = -20; i < wn+20; i++) { const m = ((i%7)+7)%7; if (m === 2 || m === 6) continue; const bw = w*.58, a = b.left+(i+1)*w-bw/2, h = kh*.6; if (a > W || a+bw < 0) continue; x.fillStyle = '#00000038'; x.beginPath(); x.moveTo(a+bw, ky); x.lineTo(a+bw+w*.17, ky+w*.2); x.lineTo(a+bw+w*.17, ky+h+w*.1); x.lineTo(a+w*.1, ky+h+w*.1); x.lineTo(a+w*.1, ky+h); x.fill();
+      x.fillStyle = '#08080a'; x.beginPath(); x.roundRect(a, ky, bw, h, [0, 0, 5, 5]); x.fill(); const g = x.createLinearGradient(a, 0, a+bw, 0); g.addColorStop(0, '#5a5a60'); g.addColorStop(.3, '#26262a'); g.addColorStop(1, '#101012'); x.fillStyle = g; x.beginPath(); x.roundRect(a+bw*.12, ky, bw*.76, h*.9, [0, 0, 6, 6]); x.fill(); x.fillStyle = '#ffffff4d'; x.fillRect(a+bw*.2, ky+4, bw*.1, h*.72); }
+    x.fillStyle = grad(x, ky, ky+kh*.14, '#000000a0', '#00000000'); x.fillRect(0, ky, W, kh*.14);
+    if (!menu) { x.fillStyle = '#f7f7f5b8'; x.fillRect(0, 0, W, H); }
+  },
+  synth(x, W, H, b, hz, cx, menu) {
+    const R = Math.min(b.width*(menu ? .27 : .36), b.height*.36), rnd = rng(11), sy = hz-R*.55;
+    x.fillStyle = grad(x, 0, hz, '#12042a', '#3a0f6e', '#a3238c', '#ff5f8f'); x.fillRect(0, 0, W, hz+1);
+    for (let i = 0; i < W/7; i++) { x.fillStyle = `rgba(255,240,255,${.25+rnd()*.6})`; const d = rnd() < .15 ? 2 : 1; x.fillRect(rnd()*W, rnd()*hz*.62, d, d); }
+    halo(x, cx, sy, R*1.9, '#ff5fb099');
+    x.save(); x.beginPath(); for (let i = 0, y = sy-R*.02; i < 7; i++) { const g0 = R*(.03+i*.014), st = R*(.15-i*.008); if (!i) x.rect(cx-R, sy-R, R*2, R*.98); x.rect(cx-R, y+g0, R*2, st-g0); y += st; } x.clip(); x.fillStyle = grad(x, sy-R, sy+R, '#ffe45c', '#ff8a4a', '#ff2f96'); oval(x, cx, sy, R, R); x.restore();
+    for (const [amp, col, sd] of [[.17, '#5a1a80', 3], [.1, '#2c0a55', 8]]) { const q = rng(sd*7919); x.fillStyle = col; x.beginPath(); x.moveTo(0, hz+1); const n = Math.max(6, Math.round(W/70)); for (let i = 0; i <= n; i++) { const e = Math.abs(i/n*W-cx)/W; x.lineTo(i/n*W, hz-b.height*amp*(i%2 ? .35 : .55+q()*.45)*Math.min(1, .15+e*2)); } x.lineTo(W, hz+1); x.fill(); }
+    x.fillStyle = grad(x, hz, H, '#4a0f78', '#1c0640', '#12042a'); x.fillRect(0, hz, W, H-hz); x.lineWidth = 1.5; x.strokeStyle = '#ff4fc4'; x.globalAlpha = menu ? .85 : .55; x.beginPath();
+    const dp = b.top+b.height-hz; for (let i = -30; i <= 30; i++) { x.moveTo(cx+i*b.width*.035, hz); x.lineTo(cx+i*b.width*.24, hz+dp); } for (let i = 0; i < 12; i++) { const y = hz+dp*Math.pow(i/11, 2.2); x.moveTo(0, y); x.lineTo(W, y); } x.stroke(); x.globalAlpha = 1; x.fillStyle = '#ffd0f0'; x.fillRect(0, hz-1, W, 2);
+    if (menu) blocks(x, cx, hz, Math.min(56, b.width*.12), ['#7df6ff', '#5a6bff', '#e2fcff', '#38c8ff'], ['#ffb050', '#ff2fb0', '#ffe6d8', '#ff4f9c'], 7);
+  },
+  cat(x, W, H, b, hz, cx, menu) {
+    const rnd = rng(23); x.fillStyle = grad(x, 0, H, '#ffb3e4', '#cfb0fa', '#96e0f5', '#ffc9ec'); x.fillRect(0, 0, W, H); halo(x, cx, hz-b.height*.3, Math.max(b.width, b.height)*.6, '#ffffffcc');
+    for (let i = 0; i < W/22; i++) { const a = rnd()*W, y = rnd()*H, r = 5+rnd()*15; x.fillStyle = `rgba(255,255,255,${.25+rnd()*.4})`; x.save(); x.translate(a, y); x.rotate(rnd()-.5); if (i%3) { oval(x, 0, r*.3, r*.42, r*.34); for (const [p, q] of [[-.5, -.1], [-.18, -.38], [.18, -.38], [.5, -.1]]) oval(x, p*r, q*r, r*.15, r*.2); } else { x.beginPath(); for (let k = 0; k < 10; k++) { const e = k*Math.PI/5, d = k%2 ? r*.5 : r; x.lineTo(Math.sin(e)*d, -Math.cos(e)*d); } x.fill(); } x.restore(); }
+    for (const [y, c] of [[0, '#ffffff66'], [.05, '#ffffff8c']]) { x.fillStyle = c; x.beginPath(); x.moveTo(0, H); x.lineTo(0, hz+b.height*y); for (let i = 0; i <= 12; i++) x.quadraticCurveTo(W*(i-.5)/12, hz+b.height*(y-.09), W*i/12, hz+b.height*y); x.lineTo(W, H); x.fill(); }
+    const h = menu ? Math.min(b.height*.92, b.width*.95) : H*.4; x.globalAlpha = menu ? 1 : .75; kitten(x, menu ? Math.min(b.left+b.width-h*.36, cx+b.width*.06) : cx, menu ? b.top+b.height+h*.02 : H*.66, h/440); x.globalAlpha = 1;
+  },
+  rock(x, W, H, b, hz, cx, menu) {
+    const bt = b.top+b.height, rnd = rng(5); x.fillStyle = grad(x, 0, bt, '#160706', '#4d0d08', '#a81f10'); x.fillRect(0, 0, W, H);
+    for (const [p, d, c] of [[.08, .3, '#ff8a3c'], [.36, -.12, '#fff0d0'], [.64, .1, '#ff5a34'], [.94, -.32, '#ffb35c']]) { const a = b.left+b.width*p, k = x.createLinearGradient(0, 0, 0, bt); k.addColorStop(0, c+'b0'); k.addColorStop(1, c+'00'); x.fillStyle = k; x.beginPath(); x.moveTo(a-6, 0); x.lineTo(a+6, 0); x.lineTo(a+b.width*(d+.17), bt); x.lineTo(a+b.width*(d-.17), bt); x.fill(); halo(x, a, 0, 46, '#ffffffcc'); }
+    // стіна підсилювачів
+    const u = Math.min(b.width*.27, b.height*.3), amp = (a, y) => { x.fillStyle = '#0b0808'; x.fillRect(a, y, u*.96, u*1.28); x.fillStyle = '#d8b25a'; x.fillRect(a+u*.03, y+u*.05, u*.9, u*.2); x.fillStyle = '#1a1210'; for (let i = 0; i < 6; i++) oval(x, a+u*(.13+i*.14), y+u*.15, u*.042, u*.042); x.fillStyle = '#ff3a1c'; oval(x, a+u*.87, y+u*.15, u*.025, u*.025); x.fillStyle = '#2a2120'; x.fillRect(a+u*.03, y+u*.3, u*.9, u*.94); for (const [p, q] of [[.26, .54], [.7, .54], [.26, .99], [.7, .99]]) { x.fillStyle = '#120d0c'; oval(x, a+u*p, y+u*q, u*.2, u*.2); x.strokeStyle = '#594844'; x.lineWidth = 2; x.stroke(); x.fillStyle = '#3d302d'; oval(x, a+u*p, y+u*q, u*.075, u*.075); } };
+    const fl = bt-b.height*(menu ? .1 : .24); for (const s of [0, 1]) for (let i = 0; i < (menu ? 2 : 1); i++) amp(s ? b.left+b.width-u*(i+1)+(menu ? 0 : u*.12) : b.left+u*i-(menu ? b.width : u*.12), fl-u*1.28); if (!menu) for (const a of [b.left-u*.12, b.left+b.width-u*.88]) amp(a, fl-u*2.56); else amp(b.left+b.width-u, fl-u*2.56);
+    x.fillStyle = '#0a0605'; x.fillRect(0, fl, W, H-fl);
+    // блискавка-гітарний медіатор
+    if (menu) { const s = b.height*.3, a = b.left+b.width*.27, y = b.top+b.height*.66; x.save(); x.translate(a, y); x.rotate(-.18); x.fillStyle = '#e8321c'; x.beginPath(); x.moveTo(0, s*.62); x.bezierCurveTo(-s*.35, s*.2, -s*.62, -s*.35, -s*.42, -s*.5); x.quadraticCurveTo(0, -s*.66, s*.42, -s*.5); x.bezierCurveTo(s*.62, -s*.35, s*.35, s*.2, 0, s*.62); x.fill(); x.strokeStyle = '#ffb199'; x.lineWidth = 3; x.stroke(); x.fillStyle = '#fff6e6'; x.beginPath(); [[.1, -.42], [-.2, .02], [-.01, .02], [-.09, .4], [.21, -.09], [.02, -.09]].forEach(([p, q]) => x.lineTo(p*s, q*s)); x.fill(); x.restore(); }
+    // натовп із піднятими руками
+    x.fillStyle = '#0a0605'; const n = Math.ceil(W/34); for (let i = 0; i <= n; i++) { const a = i*34+rnd()*14, y = fl+6-rnd()*14; oval(x, a, y, 13, 16); if (rnd() < .45) { const t = y-34-rnd()*26; x.strokeStyle = '#0a0605'; x.lineCap = 'round'; x.lineWidth = 9; x.beginPath(); x.moveTo(a+10, y+20); x.lineTo(a+8, t); x.stroke(); x.lineWidth = 4; x.beginPath(); x.moveTo(a+4, t); x.lineTo(a+2, t-15); x.moveTo(a+12, t); x.lineTo(a+15, t-15); x.stroke(); } }
+  },
+  fantasy(x, W, H, b, hz, cx, menu) {
+    const rnd = rng(41), bt = b.top+b.height, bw = b.width, u = Math.min(b.height*(menu ? 1 : .62), bw*1.05), hl = menu ? hz : H*.6;
+    x.fillStyle = grad(x, 0, hl, '#090c11', '#1f2831', '#54636f', '#b8b4a8'); x.fillRect(0, 0, W, H);
+    for (let i = 0; i < W/6; i++) { x.fillStyle = `rgba(235,240,245,${.2+rnd()*.6})`; const d = rnd() < .12 ? 2 : 1; x.fillRect(rnd()*W, rnd()*hl*.6, d, d); }
+    // місяць
+    const mx = cx+u*.02, my = hl-u*.44, R = u*.25; halo(x, mx, my, R*2.6, '#dfe6eb80'); x.fillStyle = grad(x, my-R, my+R, '#f6f4ec', '#c6c6bf'); oval(x, mx, my, R, R); x.fillStyle = '#8d929460'; for (const [p, q, r] of [[-.35, -.3, .2], [.3, .1, .26], [-.15, .45, .15], [.42, -.42, .11]]) oval(x, mx+R*p, my+R*q, R*r, R*r*.9);
+    const ridge = (y, amp, col, sd, k) => { const q = rng(sd*7919), n = Math.max(5, Math.round(W/k)); x.fillStyle = col; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= n; i++) x.lineTo(i/n*W, y-u*amp*(i%2 ? .15+q()*.3 : .6+q()*.4)); x.lineTo(W, H); x.fill(); }, mist = (y, h, c) => { x.fillStyle = grad(x, y-h, y+h, c+'00', c, c+'00'); x.fillRect(0, y-h, W, h*2); };
+    // засніжені вершини: освітлений схил, тінь і зубчаста межа снігу
+    const peak = (a, y, w, h, dark, light, snow) => { x.fillStyle = dark; x.beginPath(); x.moveTo(a-w, y); x.lineTo(a-w*.42, y-h*.5); x.lineTo(a-w*.3, y-h*.52); x.lineTo(a, y-h); x.lineTo(a+w*.34, y-h*.55); x.lineTo(a+w*.48, y-h*.5); x.lineTo(a+w, y); x.fill(); x.fillStyle = light; x.beginPath(); x.moveTo(a, y-h); x.lineTo(a+w*.34, y-h*.55); x.lineTo(a+w*.48, y-h*.5); x.lineTo(a+w, y); x.lineTo(a+w*.2, y); x.lineTo(a+w*.08, y-h*.45); x.fill(); x.fillStyle = snow; x.beginPath(); x.moveTo(a, y-h); [[.27, .64], [.2, .56], [.14, .66], [.06, .5], [-.02, .68], [-.1, .57], [-.16, .7], [-.23, .62]].forEach(([p, q]) => x.lineTo(a+w*p, y-h*q)); x.fill(); };
+    for (let k = 0, q = rng(77); k < W/(u*.3)+2; k++) peak(k*u*.3-u*.1+q()*u*.1, hl+u*.05, u*(.24+q()*.1), u*(.26+q()*.2), '#4d5a66', '#6b7985', '#cfd6db'); mist(hl-u*.01, u*.1, '#c3c9cb'); ridge(hl+u*.05, .13, '#313b44', 9, 44);
+    // скеля та замок із вогниками
+    const K = '#0c1014', c = cx+u*.02, g = hl-u*.1, s = u/100; x.fillStyle = K; x.beginPath(); x.moveTo(c-46*s, hl+22*s); [[-36, 6], [-30, 4], [-25, -3], [-19, -1], [19, -2], [25, 3], [31, 2], [38, 12]].forEach(([p, q]) => x.lineTo(c+p*s, g+q*s)); x.lineTo(c+50*s, hl+22*s); x.fill();
+    const lit = [], tower = (p, w, h, r) => { const a = c+p*s, t = g-h*s; x.fillStyle = K; x.fillRect(a-w*s/2, t, w*s, (h+3)*s); x.fillRect(a-w*s*.64, t, w*s*1.28, 2.2*s); x.beginPath(); x.moveTo(a-w*s*.72, t+.4*s); x.quadraticCurveTo(a-w*s*.14, t-r*s*.38, a, t-r*s); x.quadraticCurveTo(a+w*s*.14, t-r*s*.38, a+w*s*.72, t+.4*s); x.fill(); x.fillRect(a-.35*s, t-(r+5)*s, .7*s, 6*s); x.fillStyle = '#8e2420'; x.beginPath(); x.moveTo(a, t-(r+5)*s); x.lineTo(a+6*s, t-(r+3.6)*s); x.lineTo(a, t-(r+2.2)*s); x.fill(); for (let q = 5; q < h-2; q += 8) lit.push([a, t+q*s]); };
+    x.fillRect(c-22*s, g-11*s, 44*s, 14*s); for (let i = 0; i < 12; i++) x.fillRect(c+(-22+i*3.8)*s, g-13.4*s, 2.2*s, 3*s);
+    tower(-21, 7, 19, 13); tower(21, 7, 17, 12); tower(-10.5, 7.5, 28, 15); tower(11, 7, 25, 14); tower(0, 10, 40, 21);
+    x.shadowColor = '#e8902e'; x.shadowBlur = 9; x.fillStyle = '#f3b45c'; for (const [a, y] of lit) { x.beginPath(); x.roundRect(a-.8*s, y, 1.6*s, 3*s, [.8*s, .8*s, 0, 0]); x.fill(); } x.beginPath(); x.roundRect(c-2.6*s, g-6*s, 5.2*s, 8*s, [2.6*s, 2.6*s, 0, 0]); x.fill(); x.shadowBlur = 0;
+    // дракон
+    x.save(); x.translate(menu ? Math.max(b.left+u*.17, mx-u*.62) : mx-u*.3, menu ? b.top+b.height*.5 : my-R*1.1); x.scale(s*.18, s*.18); x.rotate(-.12); x.fillStyle = '#0a0d11'; x.beginPath();
+    x.moveTo(-58, -4); x.quadraticCurveTo(-50, -13, -40, -11); x.lineTo(-33, -20); x.lineTo(-33, -9); x.quadraticCurveTo(-20, -4, -8, -6);
+    x.quadraticCurveTo(-14, -40, 6, -66); x.quadraticCurveTo(30, -60, 62, -34); x.quadraticCurveTo(44, -36, 38, -24); x.quadraticCurveTo(28, -28, 22, -10);
+    x.quadraticCurveTo(46, -2, 66, 12); x.quadraticCurveTo(78, 20, 92, 12); x.lineTo(88, 24); x.quadraticCurveTo(72, 30, 58, 20); x.quadraticCurveTo(36, 6, 14, 10);
+    x.quadraticCurveTo(4, 22, -14, 36); x.quadraticCurveTo(-12, 26, -20, 22); x.quadraticCurveTo(-14, 14, -14, 6); x.quadraticCurveTo(-30, 6, -42, 0); x.lineTo(-56, 3); x.lineTo(-50, -2); x.fill(); x.restore();
+    mist(hl+u*.03, u*.09, '#aab4bb'); ridge(hl+u*.16, .1, '#1c242b', 13, 40);
+    // ялини, гриби, світлячки
+    const pine = (a, y, h, col) => { x.fillStyle = col; x.fillRect(a-h*.025, y-h*.2, h*.05, h*.24); for (let k = 0; k < 5; k++) { const w = h*(.24-k*.038), t = y-h*(.12+k*.17); x.beginPath(); x.moveTo(a-w, t); x.quadraticCurveTo(a-w*.3, t-h*.08, a, t-h*.29); x.quadraticCurveTo(a+w*.3, t-h*.08, a+w, t); x.quadraticCurveTo(a, t-h*.05, a-w, t); x.fill(); } };
+    const fy = menu ? bt : H*.8; for (let i = 0; i < W/26; i++) pine(i*26+rnd()*14, hl+u*.16+rnd()*u*.03, u*(.1+rnd()*.09), '#1c242b'); mist(hl+u*.17, u*.06, '#87939b');
+    x.fillStyle = '#090c0f'; x.fillRect(0, fy-u*.05, W, H-fy+u*.05); for (let i = 0; i < W/40+1; i++) { const a = i*40+rnd()*20, e = Math.abs(a-cx)/bw; pine(a, fy, u*(.12+Math.min(.5, e*.62)*(.75+rnd()*.4)), '#090c0f'); }
+    // камені з рунами
+    for (const [p, q, m] of [[.08, .3, 0], [.17, .18, 1], [.93, .26, 2], [.84, .15, 0]]) { const a = b.left+bw*p, h = u*q, y = fy+u*.02, w = h*.2; halo(x, a, y-h*.55, h*.75, '#e8902e55'); x.fillStyle = grad(x, y-h, y, '#59646d', '#262d33'); x.beginPath(); x.moveTo(a-w, y); x.lineTo(a-w*.86, y-h*.82); x.lineTo(a-w*.2, y-h); x.lineTo(a+w*.72, y-h*.9); x.lineTo(a+w, y); x.fill(); x.fillStyle = '#dfe5e8'; x.beginPath(); x.moveTo(a-w*.88, y-h*.8); x.lineTo(a-w*.2, y-h*1.02); x.lineTo(a+w*.74, y-h*.92); x.lineTo(a+w*.3, y-h*.86); x.lineTo(a-w*.1, y-h*.9); x.lineTo(a-w*.5, y-h*.79); x.fill();
+      x.strokeStyle = '#ffb657'; x.shadowColor = '#e8902e'; x.shadowBlur = 8; x.lineWidth = Math.max(1.5, h*.03); x.beginPath(); const g = [[[0, .72, 0, .3], [0, .72, .5, .6], [0, .56, .5, .44]], [[-.35, .7, -.35, .3], [-.35, .7, .4, .5], [.4, .5, -.35, .42]], [[0, .74, .42, .6], [.42, .6, 0, .46], [0, .46, -.42, .6], [-.42, .6, 0, .74], [0, .46, 0, .28], [-.3, .36, .3, .36]]][m]; for (const [k, l, n, o] of g) { x.moveTo(a+w*k, y-h*l); x.lineTo(a+w*n, y-h*o); } x.stroke(); x.shadowBlur = 0; }
+    // сніг і кілька іскор
+    for (let i = 0; i < W*H/5200; i++) { x.fillStyle = `rgba(240,244,247,${.25+rnd()*.5})`; const r = .6+rnd()*1.3; oval(x, rnd()*W, rnd()*H, r, r); }
+    for (let i = 0; i < 12; i++) { const a = b.left+rnd()*bw, y = hl+rnd()*(fy-hl); halo(x, a, y, 8, '#e8902e88'); x.fillStyle = '#ffd08a'; oval(x, a, y, 1.2, 1.2); }
+  },
+  cyber(x, W, H, b, hz, cx, menu) {
+    const rnd = rng(77); x.fillStyle = grad(x, 0, hz, '#04060c', '#0a2233', '#0e5566', '#ff2a5580'); x.fillRect(0, 0, W, H); halo(x, cx, hz-b.height*.1, b.width*.6, '#00e5ff55');
+    for (const [k, col, lit, lo, hi] of [[34, '#0c3341', '#2f8fa3', .25, .62], [50, '#071922', '#fcee0a', .14, .46]]) for (let a = -10; a < W;) { const w = k*(.7+rnd()*.8), h = b.height*(lo+rnd()*(hi-lo)); x.fillStyle = col; x.fillRect(a, hz-h, w, h+2); if (rnd() < .4) x.fillRect(a+w*.45, hz-h-18, 2, 18); for (let yy = hz-h+7; yy < hz-8; yy += 9) for (let xx = a+5; xx < a+w-6; xx += 8) if (rnd() < .3) { x.fillStyle = rnd() < .12 ? '#ff2a55' : lit; x.globalAlpha = .35+rnd()*.6; x.fillRect(xx, yy, 4, 3); x.globalAlpha = 1; } a += w+2; }
+    // неонові вивіски
+    for (const [p, y, w, h, c] of [[.1, .42, 13, 58, '#ff2a55'], [.87, .5, 13, 70, '#00e5ff'], [.36, .3, 40, 11, '#fcee0a']]) { x.shadowColor = c; x.shadowBlur = 16; x.fillStyle = c; x.fillRect(b.left+b.width*p, hz-b.height*y*.8, w, h); x.shadowBlur = 0; x.fillStyle = '#04060c'; if (h > w) for (let i = 0; i < 4; i++) x.fillRect(b.left+b.width*p+3, hz-b.height*y*.8+6+i*h/4, w-6, h/4-7); else x.fillRect(b.left+b.width*p+4, hz-b.height*y*.8+4, w-8, 3); }
+    // мокра вулиця з відблисками
+    x.fillStyle = grad(x, hz, H, '#0b2a36', '#05090f'); x.fillRect(0, hz, W, H-hz); for (let i = 0; i < W/9; i++) { x.fillStyle = ['#00e5ff', '#fcee0a', '#ff2a55'][i%3]; x.globalAlpha = .1+rnd()*.25; x.fillRect(rnd()*W, hz+rnd()*(b.top+b.height-hz)*.8, 2+rnd()*22, 1.5); } x.globalAlpha = 1; x.fillStyle = '#00e5ff'; x.fillRect(0, hz-1, W, 2);
+    x.strokeStyle = '#9feaff40'; x.lineWidth = 1; x.beginPath(); for (let i = 0; i < W/9; i++) { const a = rnd()*W, y = rnd()*H; x.moveTo(a, y); x.lineTo(a-4, y+20); } x.stroke();
+    if (menu) blocks(x, cx, hz+6, Math.min(56, b.width*.12), ['#fff76a', '#e0b400', '#fffbb0', '#fcee0a'], ['#5cf2ff', '#00a8d6', '#d6fbff', '#00e5ff'], 0);
+  }
+};
+function kitten(x, px, py, k) {   // кошеня в навушниках; (px, py) — середина між лапами
+  x.save(); x.translate(px-150*k, py-434*k); x.scale(k, k); x.lineCap = x.lineJoin = 'round';
+  const ball = (a, b, r, p, q) => { const s = x.createRadialGradient(a-r*.35, b-r*.4, r*.1, a, b, r*1.25); s.addColorStop(0, p); s.addColorStop(1, q); return s; }, F = '#fff0dc', M = '#f0b98a', G2 = '#e3935c';
+  const limb = (w, col, ...p) => { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(p[0], p[1]); x.quadraticCurveTo(p[2], p[3], p[4], p[5]); x.stroke(); };
+  limb(24, M, 185, 360, 262, 380, 250, 292); limb(24, G2, 253, 306, 252, 300, 250, 292);
+  for (const s of [-1, 1]) { limb(44, M, 150+s*28, 350, 150+s*34, 390, 150+s*34, 412); x.fillStyle = F; oval(x, 150+s*38, 419, 29, 15); }
+  x.fillStyle = ball(150, 300, 78, F, M); oval(x, 150, 305, 64, 82); x.fillStyle = '#fffaf0'; oval(x, 150, 315, 40, 58);
+  limb(32, M, 102, 268, 50, 268, 44, 205); x.fillStyle = F; oval(x, 44, 200, 20, 21); x.fillStyle = '#ff9fb0'; oval(x, 44, 204, 8, 7); for (const d of [-10, 0, 10]) oval(x, 44+d, 191, 3.4, 4);
+  limb(32, M, 198, 268, 238, 310, 192, 322); x.fillStyle = F; oval(x, 190, 322, 20, 17);
+  for (const s of [-1, 1]) { x.fillStyle = M; x.beginPath(); x.moveTo(150+s*104, 118); x.quadraticCurveTo(150+s*118, 40, 150+s*96, 14); x.quadraticCurveTo(150+s*52, 30, 150+s*28, 62); x.fill(); x.fillStyle = '#ffa9b4'; x.beginPath(); x.moveTo(150+s*92, 96); x.quadraticCurveTo(150+s*100, 54, 150+s*88, 36); x.quadraticCurveTo(150+s*62, 48, 150+s*48, 68); x.fill(); }
+  x.fillStyle = ball(150, 145, 110, '#fffaf0', M); oval(x, 150, 150, 113, 94);
+  x.strokeStyle = G2; for (const [a, b, d, e, w] of [[150, 62, 150, 92, 13], [122, 66, 127, 90, 10], [178, 66, 173, 90, 10], [44, 150, 66, 154, 9], [46, 172, 66, 171, 9], [256, 150, 234, 154, 9], [254, 172, 234, 171, 9]]) { x.lineWidth = w; x.beginPath(); x.moveTo(a, b); x.lineTo(d, e); x.stroke(); }
+  x.fillStyle = '#fffaf0'; oval(x, 150, 194, 42, 29);
+  for (const s of [-1, 1]) { const e = 150+s*47; x.fillStyle = '#23404a'; oval(x, e, 152, 25, 28); x.fillStyle = '#4fc4c0'; oval(x, e, 160, 19, 18); x.fillStyle = '#12151f'; oval(x, e, 153, 14, 18); x.fillStyle = '#fff'; oval(x, e+8, 141, 8, 9); oval(x, e-8, 164, 4, 4); x.fillStyle = '#ff9fb066'; oval(x, 150+s*80, 188, 15, 9); }
+  x.fillStyle = '#ff7f95'; x.beginPath(); x.moveTo(141, 180); x.quadraticCurveTo(150, 176, 159, 180); x.quadraticCurveTo(156, 190, 150, 191); x.quadraticCurveTo(144, 190, 141, 180); x.fill();
+  x.strokeStyle = '#8a4a3a'; x.lineWidth = 3; x.beginPath(); x.moveTo(134, 198); x.quadraticCurveTo(143, 206, 150, 193); x.quadraticCurveTo(157, 206, 166, 198); x.stroke();
+  x.strokeStyle = '#ff6fa3'; x.lineWidth = 13; x.beginPath(); x.arc(150, 148, 112, Math.PI*1.1, Math.PI*1.9); x.stroke(); for (const s of [-1, 1]) { x.fillStyle = '#ff6fa3'; oval(x, 150+s*112, 146, 19, 33); x.fillStyle = '#ffc1da'; oval(x, 150+s*118, 143, 9, 21); }
+  x.restore();
+}
+function art() {
+  const c = $('sky'), q = Math.min(1.5, devicePixelRatio || 1), menu = !G; c.width = W*q; c.height = H*q; const x = c.getContext('2d', {alpha:false}); x.scale(q, q);
+  if (!menu && opt.viz && !calm) { x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg'); return x.fillRect(0, 0, W, H); }   // у грі на тлі лише візуалайзер
+  const r = menu && $('scene').getBoundingClientRect(), b = r && r.width ? {left:r.left, width:r.width, top:r.top, height:r.height} : {left:0, width:W, top:0, height:H};
+  ART[opt.th](x, W, H, b, b.top+b.height*(menu ? .74 : .56), b.left+b.width*(menu && b.width < 700 ? .66 : .5), menu);
+}
+// ---- візуалайзер: політ крізь фрактал. Малює відеочип із частотою екрана ----
+const VW = 128, VH = 48, viz = $('viz'), vx = viz.getContext('2d'); viz.width = VW*4; viz.height = VH*4; vx.scale(4, 4);
+// пікселів у кадрі фрактала; гра піднімається до найвищого рівня, який пристрій тягне без пропусків, і запам'ятовує його
+// рівень 0 — Full HD: 1080 пікселів по короткій стороні
+const AREA = [0, 12e5, 640e3, 360e3, 180e3, 90e3, 40e3], LOW = AREA.length-1, frSave = store.get('tiles.fr4', {lv:3, top:0});
+// c — ближній колір, дальній, сяйво; k — форма (0 куби, 1 кулі); n — скільки пелюсток; f — межі кутів складання
+const VIZ = {synth:{at:[.16, .52], c:['#ff4fc4', '#5a4bff', '#ffc45c'], k:0, n:[5, 6, 8], f:[.25, .65, .15, .5], a:.82}, cat:{at:[.16, .52], c:['#ff9fcb', '#8fbcff', '#ffb870'], k:1, n:[3, 5, 6], f:[.3, .75, .2, .55], a:.9}, rock:{at:[.16, .52], c:['#ff4a1e', '#a3180a', '#ffb35c'], k:0, n:[6, 8, 10], f:[.1, .5, .35, .75], a:.75, wave:1}, cyber:{at:[.16, .52], c:['#00e5ff', '#0f5f86', '#fcee0a'], k:0, n:[4, 6, 8], f:[-.08, .1, .6, .95], a:.8, mirror:1}, piano:{at:[.16, .52], c:['#c4c4c8', '#85858c', '#ffffff'], k:1, n:[5, 6, 8], f:[.2, .7, .2, .55], a:.85}, fantasy:{at:[.16, .52], c:['#8199ab', '#3a4753', '#d98f3a'], k:1, n:[5, 6, 8], f:[.2, .6, .25, .6], a:.62}};
+let ana = null, vf = null, vt = null, vlast = 0, vtick = 0, goal = [0, 0, 0], bass = 0, mid = 0, high = 0, fly = 0, spin = 0, vfill = null; const peak = new Float32Array(32);
+// види фракталів беруться з fractals.glsl
+const GLSL = $('glsl').textContent, [glHead, glRest] = GLSL.split('//#body\n'), [glBody, glMain] = glRest.split('//#main\n');
+const KINDS = glBody.split(/^\/\/# /m).slice(1).map(t => { const [, name, sect, far] = t.match(/^(\w+), ([\d.]+), (\d)/); return {name, sect:+sect, code:glHead+`#define SECT ${(+sect).toFixed(2)}\n#define FAR ${far}.\n#define KIND ${name}\n`+t.slice(t.indexOf('\n')+1)+glMain}; });
+const FR = (() => {
+  const c = $('fract'), gl = c.getContext('webgl', {alpha:true, antialias:false, depth:false, stencil:false, powerPreference:'high-performance'}); if (!gl) return null;
+  const shader = (type, code) => { const o = gl.createShader(type); gl.shaderSource(o, code); gl.compileShader(o); return o; };
+  const program = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs)); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); return p; };
+  const spots = (p, names) => Object.fromEntries(names.map(k => [k, gl.getUniformLocation(p, k)]));
+  // усе, що живе у відеопам'яті: система може її відібрати, тоді після повернення створюємо заново
+  let vs, copy, CU, buf;
+  const init = () => {
+  vs = shader(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}');
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.blendFunc(gl.ONE, gl.ONE);
+  // Кожен кадр екрана — новий кадр фрактала. Якщо відеочип не встигає, фрактал малюється смугами за кілька кадрів у запасну текстуру,
+  // а на екран щокадру йде останній готовий, зсунутий рівно на пройдений відтоді шлях камери (E: кут і наближення)
+  copy = program(vs, 'precision highp float;varying vec2 v;uniform sampler2D s;uniform vec2 R;uniform vec3 E;void main(){vec2 o=R*vec2(.5,.56),u=(v*R-o)*E.z;gl_FragColor=texture2D(s,(vec2(E.x*u.x+E.y*u.y,E.x*u.y-E.y*u.x)+o)/R);}'); CU = spots(copy, ['R', 'E']);
+  if (!gl.getProgramParameter(copy, gl.LINK_STATUS)) return false;
+  buf = [0, 1].map(() => ({t:gl.createTexture(), b:gl.createFramebuffer(), w:0, h:0, at:null}));
+  for (const {t} of buf) { gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [['MIN_FILTER','LINEAR'],['MAG_FILTER','LINEAR'],['WRAP_S','CLAMP_TO_EDGE'],['WRAP_T','CLAMP_TO_EDGE']]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_'+k], gl[v]); }
+  for (const q of KINDS) q.p = undefined; return true;
+  };
+  if (!init()) return null;
+  const fill = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
+  const alloc = (o, w, h) => { o.w = w; o.h = h; gl.bindTexture(gl.TEXTURE_2D, o.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, o.b); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, o.t, 0); gl.bindTexture(gl.TEXTURE_2D, null); };
+  // програма виду; перше малювання одного пікселя змушує відеочип підготувати її повністю, щоб у грі не було затримки
+  const get = k => { const q = KINDS[k]; if (q.p === undefined) { const p = program(vs, q.code); if (gl.isContextLost()) return null; q.p = gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; if (!q.p) { console.error('фрактал', q.name, gl.getShaderInfoLog(gl.getAttachedShaders(p)[1])); return null; }
+    q.U = spots(p, ['R','O','F','J','Q','N','X','Z','S','B','H','K','A','c1','c2','c3']); gl.useProgram(p); if (!buf[0].w) alloc(buf[0], 1, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, buf[0].b); gl.viewport(0, 0, 1, 1); fill(); buf[0].at = null; } return q.p; };
+  let S, cam, colors = [];   // стан кадру, який зараз малюється
+  const paint = (k, side) => {
+    if (!KINDS[k].p) k = KINDS.findIndex(q => q.p); if (k < 0) return; const {p, U} = KINDS[k]; gl.useProgram(p);
+    if (S.set[side] !== k) { S.set[side] = k; gl.uniform2f(U.R, f.w, f.h); for (const n in S.v4) gl.uniform4f(U[n], ...S.v4[n]); for (const n in S.v1) gl.uniform1f(U[n], S.v1[n]); colors.forEach((c, i) => gl.uniform3f(U['c'+(i+1)], ...c)); gl.uniform2f(U.Q, S.edge, side); }
+    fill();
+  };
+  const scene = () => { if (S.edge < -8) return paint(S.a, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); paint(S.a, 1); paint(S.b, 0); gl.disable(gl.BLEND); };
+  const f = {c, gl, part:0, parts:1, n:1, more:opt.hd ? 0 : frSave.more || 0, fails:{}, clean:0, made:0, back:0, on:true, lost:false, lv:opt.hd ? 0 : Math.min(frSave.lv, LOW), top:frSave.top,
+    size() { const bw = Math.max(1, LW*4), k = Math.min(devicePixelRatio || 1, f.lv ? Math.sqrt(AREA[Math.min(LOW, f.lv)]/(bw*H)) : 1080/Math.min(bw, H)), w = Math.round(bw*k), h = Math.round(H*k); if (f.w !== w || f.h !== h) { f.w = c.width = w; f.h = c.height = h; } f.part = 0; buf[0].at = buf[1].at = null; },
+    theme(v) { colors = v.c.map(x => [1, 3, 5].map(j => parseInt(x.slice(j, j+2), 16)/255)); },
+    // готує види по одному, поки гравець у меню; повертає, чи лишилися ще
+    warm() { const k = KINDS.findIndex(q => q.p === undefined); if (k < 0 || !f.on || f.lost) return false; if (f.part) f.part = 0; get(k); if (!gl.isContextLost() && !KINDS.some(q => q.p !== null)) { f.on = false; vizShow(); } return true; },
+    draw() { f.part = 0; f.next(1); },
+    next(n = f.parts) {
+      if (f.lost) return;   // поки відеопам'яті немає, видно картинку стилю
+      if (!f.part) { f.n = n; f.begin(); }
+      if (f.n === 1) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, f.w, f.h); scene(); buf[0].at = buf[1].at = null; f.made++; return; }   // устигаємо: одразу на екран
+      const b = buf[f.back]; if (b.w !== f.w || b.h !== f.h) alloc(b, f.w, f.h);
+      const y0 = Math.floor(f.h*f.part/f.n), y1 = Math.floor(f.h*(f.part+1)/f.n);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, b.b); gl.viewport(0, 0, f.w, f.h); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y0, f.w, y1-y0); scene(); gl.disable(gl.SCISSOR_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      if (++f.part >= f.n) { f.part = 0; b.at = cam; f.back ^= 1; f.made++; }
+      f.show();
+    },
+    // готовий кадр, доведений до теперішнього положення камери
+    show() {
+      const b = buf[f.back^1], a = b.at; if (!a) return gl.flush(); const m = Math.max(1, Math.floor(a.N*KINDS[a.k].sect+.5)), d = 2*Math.PI/m*(m/a.N+.3)*.4125*(fly-a.z), ang = 2*a.X*d-(Math.sin(spin)*1.2-a.S);
+      gl.useProgram(copy); gl.bindTexture(gl.TEXTURE_2D, b.t); gl.viewport(0, 0, f.w, f.h); gl.uniform2f(CU.R, f.w, f.h); gl.uniform3f(CU.E, Math.cos(ang), Math.sin(ang), Math.exp(-d)); fill(); gl.bindTexture(gl.TEXTURE_2D, null);
+    },
+    begin() {
+      const g = gene(), q = kinds(); get(q[0]); if (q[2] >= -8) get(q[1]);   // готувати треба до малювання: get() перемикає полотно
+      const x = g[0]+mid*.05, N = Math.max(3, Math.round(g[7]*.6)), v = VIZ[opt.th]; cam = {z:fly, S:Math.sin(spin)*1.2, X:g[6], N, k:q[0]};
+      S = {a:q[0], b:q[1], edge:q[2], set:[-1, -1], v4:{F:[Math.cos(x), Math.sin(x), 0, 0], O:[g[3]-.05*bass, g[4]-.04*mid, 0, g[2]], J:[q[3], q[4], Math.sin(geneT*.11), Math.cos(geneT*.083)]}, v1:{X:g[6], N, A:v.a*g[8], Z:fly, S:cam.S, B:bass, H:high, K:v.k}};
+    }};
+  c.addEventListener('webglcontextlost', e => { e.preventDefault(); f.lost = true; });   // preventDefault просить браузер повернути відеопам'ять
+  c.addEventListener('webglcontextrestored', () => { if (!init()) { f.on = false; return vizShow(); } f.lost = false; f.part = 0; f.size(); if (G) f.draw(); warmUp(); });
+  return f;
+})();
+// види готуються у вільну мить у меню; якщо гра почалася раніше, решта доготується під час відкриття пісні чи на паузі
+let warmT = 0; function warmUp() { clearTimeout(warmT); if (!FR || !opt.viz || calm || G?.on || document.hidden) warmT = setTimeout(warmUp, 500); else if (FR.warm()) warmT = setTimeout(warmUp, 60); } warmUp();
+// Процедурні форми: зерно береться з пісні, тож у кожної свій фрактал. Форма росте в наступну, раз на дві зміни міняється кількість пелюсток.
+// Випадкова форма може вийти порожньою, тому кожну (і проміжну) спершу перевіряємо на процесорі.
+const GENE = 9; let genes = [], geneKey = '', geneT = 0;
+function coverage(g, k) {   // частка заповненої плитки візерунка
+  const c = Math.cos(g[0]), s1 = Math.sin(g[0]); let hit = 0; for (let i = 0; i < 64; i++) { let x = (i%8+.5)/8*1.5-.75, y = ((i >> 3)+.5)/8*1.5-.75; for (let q = 0; q < 4; q++) { x = Math.abs(x); y = Math.abs(y); const t = (c*x+s1*y)*g[2]-g[3]; y = (c*y-s1*x)*g[2]-g[4]; x = t; } x = Math.abs(x); y = Math.abs(y); if (k ? Math.hypot(x, y) < .86 : x < .72 && y < .6) hit++; } return Math.max(0, .8-Math.abs(hit/64-.42)*1.6);
+}
+// Черга видів: своя для кожної пісні, усі по колу без повторів підряд; межа переходу повільно росте від центру до країв
+const KT = 15, KN = KINDS.length, JC = [[-.79, .156], [-.4, .6], [.285, .012], [-.7269, .1889], [-.835, -.2321], [-.1, .651]]; let order = [...Array(KN).keys()];
+function kinds() {
+  const k = geneT/KT, i = Math.floor(k), x = clamp((k-i-.55)/.45, 0, 1), c = JC[(Math.floor((i+1-order.indexOf(1))/KN)+1+order[0]) % JC.length];   // та сама форма від появи до зникнення
+  return [order[i%KN], order[(i+1)%KN], x ? -3.4+x*x*(3-2*x)*4.4 : -9, c[0]+.012*Math.sin(geneT*.21)+.006*bass, c[1]+.012*Math.cos(geneT*.17)];
+}
+const mixG = (a, b, x) => a.map((v, i) => i === 7 ? (x < .5 ? v : b[7]) : v+(b[i]-v)*x);
+function grow(key) {
+  if (geneKey === key+opt.th) return; geneKey = key+opt.th; geneT = 0; let h = 7; for (const c of geneKey) h = (h*31+c.charCodeAt(0))%2147483646+1; const rnd = rng(h); rnd(); order = [...Array(KN).keys()]; for (let i = KN-1; i > 0; i--) { const q = Math.floor(rnd()*(i+1)); [order[i], order[q]] = [order[q], order[i]]; } const v = VIZ[opt.th], f = v.f, at = (a, b) => a+(b-a)*rnd(); genes = [];
+  for (let i = 0; i < 8; i++) { let best = null, bs = -1; const last = genes[i-1], n = last && i%2 ? last[7] : v.n[Math.floor(rnd()*v.n.length)];
+    for (let q = 0; q < 14; q++) { const g = [at(f[0], f[1]), at(f[2], f[3]), at(1.58, 1.86), at(.88, 1.12), at(.62, .92), at(.55, .86), at(-.26, .26), n, 1], c = coverage(g, v.k), m = last ? Math.min(coverage(mixG(last, g, .35), v.k), coverage(mixG(last, g, .7), v.k)) : c, sc = Math.min(c, m)-Math.max(0, c-.8)*3; if (sc > bs) { bs = sc; best = g; } if (sc > .5) break; }
+    genes.push(best); }
+}
+function gene() { if (!genes.length) grow('menu'); const T = 9, i = Math.floor(geneT/T), a = genes[i%8], b = genes[(i+1)%8]; let x = geneT/T-i; x = clamp((x-.25)/.75, 0, 1); x = x*x*(3-2*x); const g = mixG(a, b, x); g[8] = a[7] === b[7] ? 1 : clamp(Math.abs(x-.5)*7, .3, 1); return g; }   // зі зміною пелюсток картинка на мить пригасає
+const vizShow = () => { const g = !!FR?.on, off = calm || !opt.viz; $('fract').hidden = !g || off; viz.hidden = g || off; $('glow').hidden = off; };
+function vizSetup() { const v = VIZ[opt.th]; viz.style.top = v.at[0]*100+'%'; viz.style.height = v.at[1]*100+'%'; vfill = vx.createLinearGradient(0, 0, 0, VH); (v.mirror ? [v.c[2], v.c[0], v.c[2]] : [v.c[2], v.c[0]]).forEach((c, i, a) => vfill.addColorStop(i/(a.length-1), c)); if (FR?.on) { if (cur) grow(String(cur.id)); FR.theme(v); FR.size(); if (G) FR.draw(); } vizShow(); }
+// якщо екран почав пропускати кадри, фрактал спрощується, а потім поступається легкому еквалайзеру: плитки важливіші
+const pace = {p:0, live:false, base:0, ok:0, sum:0, a:[]};
+// що каже телефон про частоту екрана: [зараз, найвища, енергозбереження]
+const screenHz = () => { try { return window.TilesApp.screen().split('/').map(Number); } catch { return null; } };
+function hzNote() {
+  const z = screenHz(), box = $('hzNote'), go = $('hzGo'); box.hidden = !z; go.hidden = true; if (!z) return; const [now, max, save] = z;
+  let a = []; try { a = window.TilesApp.about().split('|'); } catch { /* стара версія APK */ }
+  const [make = '', model = '', ver = '', mode = 0, cap = 0, game = 0] = a, m = make.toLowerCase();
+  if (max < 85) { box.textContent = `Екран цього пристрою підтримує лише ${max} Гц, тож більше кадрів він не покаже.`; return; }
+  if (now >= 85) { box.textContent = `Екран працює на ${now} Гц.`; return; }
+  const where = /samsung/.test(m) ? 'Екран → Плавність рухів → Адаптивна або Висока' : /xiaomi|redmi|poco/.test(m) ? 'Екран → Частота оновлення → 120 Гц (якщо є список застосунків, увімкни там і цю гру)' : /oppo|realme|oneplus/.test(m) ? 'Екран → Частота оновлення екрана → Висока (якщо є список застосунків, увімкни там і цю гру)' : /google/.test(m) ? 'Екран → Плавне відображення' : 'Екран → Частота оновлення → 120 Гц';
+  const why = save ? 'Увімкнено енергозбереження, вимкни його.' : +mode >= 85 ? 'Екран уже на '+mode+' Гц, але саме цій грі система дає '+now+'. Прибери гру з ігрового центру телефона або зніми там обмеження кадрів.' : +cap && cap < 85 ? 'У налаштуваннях телефона стоїть межа '+cap+' Гц: '+where+'.' : 'Перевір у налаштуваннях: '+where+'. Якщо гра є в ігровому центрі, зніми там обмеження кадрів.';
+  box.textContent = `Екран уміє ${max} Гц, але система тримає ${now}. ${why}`+(model ? ` (${make} ${model}, Android ${ver}, режим ${mode}, межа ${+cap || '?'}, гра ${game})` : '');
+  go.hidden = !window.TilesApp.display;
+}
+$('hzGo').onclick = () => window.TilesApp.display();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('set').hidden) setTimeout(hzNote, 400); });
+const fpsA = []; let fpsS = 0, fpsB = 99;
+function meter(d) { fpsA.push(d); if ((fpsS += d) < 1000) return; const a = fpsA.sort((x, y) => x-y), n = Math.round(1000*a.length/fpsS); fpsB = Math.max(4, Math.min(fpsB, a[Math.floor(a.length*.2)])); const miss = a.reduce((q, x) => q+Math.max(0, Math.round(x/fpsB)-1), 0); const z = screenHz(); $('fps').textContent = n+' FPS'+(z ? ' · екран '+z[0]+' з '+z[1]+' Гц' : '')+' · пропущено '+miss+' · '+(!opt.viz ? 'картинка' : FR?.on ? 'фон '+Math.round(FR.made*1000/fpsS)+' · '+FR.w+'×'+FR.h : 'еквалайзер'); fpsA.length = 0; fpsS = 0; if (FR) FR.made = 0; }
+const STEPS = [1, 2, 3, 4, 6, 8, 12, 16];   // на скільки кадрів екрана ділиться один кадр фрактала
+function watch(ts) {
+  const d = ts-pace.p; pace.p = ts; if (opt.fps && G?.on) meter(d); if (!FR?.on || FR.lost) return; const jam = d > 200 && G?.on && G.t > 0 && pace.live; pace.live = !!(G?.on && G.t > 0); if (d > 200 && !jam) { pace.a = []; pace.sum = 0; return; }   // після паузи чи згортання рахуємо заново
+  // одне завмирання (сповіщення, система) не рахуємо; два поспіль за 10 с — уже ознака перевантаження
+  if (jam) { const again = ts-(pace.jam ?? -1e9) < 1e4; pace.jam = ts; if (!again) { pace.a = []; pace.sum = 0; return; } }
+  pace.a.push(d); if ((pace.sum += d) < 1000 && !jam) return; pace.sum = 0;
+  const a = pace.a.slice().sort((x, y) => x-y); pace.base = Math.max(4, Math.min(pace.base || 99, a[Math.floor(a.length*.2)])); const slow = jam ? 99 : a.filter(x => x > pace.base*1.7 && x > 6).length; pace.a = [];
+  if (!opt.viz || !(G?.on && G.t > 0)) return;
+  // «Завжди Full HD»: чіткість не чіпаємо, натомість ділимо кадр фрактала на більше смуг. Раз пробуємо повернутися назад, бо затримка могла бути випадковою
+  if (opt.hd) { if (slow > 5) { FR.clean = 0; FR.fails[FR.more] = (FR.fails[FR.more] || 0)+1; FR.more = Math.min(STEPS.length-1, FR.more+1); } else if (++FR.clean >= 6 && FR.more && (FR.fails[FR.more-1] || 0) < 2) { FR.clean = 0; FR.more--; } return; } const was = FR.lv+FR.more*10;
+  // Не встигаємо: спершу довіряємо частину кадрів зсуву, потім знижуємо чіткість, далі ділимо кадр на більше смуг. Фрактал не вимикаємо ніколи
+  if (slow > 5) { pace.ok = pace.calm = 0; if (!FR.more) FR.more = 1; else if (FR.lv < LOW) { FR.lv++; FR.top = FR.lv; } else FR.more = Math.min(STEPS.length-1, FR.more+1); }
+  else if (slow > 1) pace.ok = 0;
+  else {
+    pace.calm = (pace.calm || 0)+1;
+    if (++pace.ok >= 3 && (FR.more > 1 || FR.lv > FR.top)) { pace.ok = 0; if (FR.more > 1) FR.more--; else FR.lv--; }
+    else if (pace.calm >= 30 && (pace.tries || 0) < 4 && (FR.top || FR.more)) { pace.calm = 0; pace.tries = (pace.tries || 0)+1; if (FR.top) FR.top--; else FR.more = 0; }   // пів хвилини без пропусків: пробуємо чіткіше
+  }
+  if (FR.lv+FR.more*10 !== was) { if (FR.on) FR.size(); store.set('tiles.fr4', {lv:Math.min(LOW, FR.lv), top:FR.top, more:FR.more}); }
+}
+function setHd(v) { opt.hd = v; saveOpt(); if (!FR) return; const a = store.get('tiles.fr4', {lv:3, top:0}); FR.on = true; FR.lv = v ? 0 : Math.min(LOW, a.lv); FR.top = a.top; FR.more = v ? 0 : a.more || 0; FR.clean = 0; FR.fails = {}; pace.ok = pace.sum = pace.calm = pace.tries = 0; pace.a = []; vizSetup(); }
+function vizTick(ts) {
+  if (!ana || calm || !opt.viz) return; const dt = Math.min(ts-vtick, 60), k = Math.max(0, dt)/1000, v = VIZ[opt.th], fresh = ts-vlast >= 31; vtick = ts;
+  // звук слухаємо 30 разів за секунду, а рух і яскравість ведемо плавно щокадру
+  if (fresh) { vlast = ts; ana.getByteFrequencyData(vf); const band = (a, z) => { let s = 0; for (let i = a; i < z; i++) s += vf[i]; return s/(z-a)/255; }; goal = [Math.min(1, Math.max(0, band(1, 6)-.4)*1.8), Math.min(1, band(8, 60)*1.4), Math.min(1, band(80, 260)*2.2)]; }
+  const go = (x, y) => x+(y-x)*(1-Math.pow(y > x ? .55 : .86, dt/33)); bass = go(bass, goal[0]); mid = go(mid, goal[1]); high = go(high, goal[2]); geneT += k*(.7+mid*.6); fly += k*(.35+mid*1.1+bass*1.5); spin += k*(.1+mid*.25);
+  if (fresh) $('glow').style.opacity = Math.min(.55, bass*.5).toFixed(3);
+  if (FR?.on) { FR.parts = STEPS[FR.more]; return FR.next(); }
+  if (!fresh) return;
+  vx.clearRect(0, 0, VW, VH); vx.fillStyle = vfill;
+  if (v.wave) { ana.getByteTimeDomainData(vt); vx.strokeStyle = vfill; vx.lineWidth = 1.6; vx.lineJoin = 'round'; vx.beginPath(); for (let i = 0; i <= VW; i++) vx.lineTo(i, clamp(VH/2+(vt[Math.min(1023, i*4)]-128)/128*VH*.62, 1, VH-1)); vx.stroke(); return; }
+  for (let i = 0; i < 32; i++) { const a = Math.floor(2*Math.pow(150, i/32)), z = Math.max(a+1, Math.floor(2*Math.pow(150, (i+1)/32))); let m = 0; for (let k = a; k < z; k++) if (vf[k] > m) m = vf[k]; const h = Math.pow(m/255, 1.7)*(1+i*.012); peak[i] = Math.max(h, peak[i]-.05); const p = Math.max(.8, Math.min(1, peak[i])*VH); v.mirror ? vx.fillRect(i*4, (VH-p)/2, 3, p) : vx.fillRect(i*4, VH-p, 3, p); }
+}
+// ---- вибір стилю ----
+function setTheme(t) { opt.th = ART[t] ? t : 'synth'; document.documentElement.dataset.theme = opt.th; document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); saveOpt(); vizSetup(); art(); list(); if (cur) { cover($('sArt'), cur, .46, .62); cover($('pArt'), cur); } }
+function swatches() { for (const c of document.querySelectorAll('#themes canvas')) { c.width = 360; c.height = 152; const x = c.getContext('2d'); x.scale(1, 1); x.save(); ART[c.dataset.t](x, 360, 152, {left:0, width:360, top:0, height:152}, 118, 180, true); x.restore(); } }
+const pawUrl = c => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 14 80 70" fill="${c}"><ellipse cx="20" cy="44" rx="8" ry="10" transform="rotate(-20 20 44)"/><ellipse cx="38" cy="27" rx="8.500" ry="11.500"/><ellipse cx="62" cy="27" rx="8.500" ry="11.500"/><ellipse cx="80" cy="44" rx="8" ry="10" transform="rotate(20 80 44)"/><path d="M50 43c12 0 16 13 22 21 8 12-6 18-12 14-4 3-7 3-10 0-3 3-6 3-10 0-6 4-20-2-12-14 6-8 10-21 22-21z"/></svg>`)}")`;
+function frame(ts) { watch(ts); requestAnimationFrame(frame); if (G?.on) step(ts); }
+// руна на плитках фентезі
+document.documentElement.style.setProperty('--rune', `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" fill="none" stroke="#1c242c" stroke-opacity=".6" stroke-width="3.500" stroke-linejoin="round"><path d="M30 5 50 30 30 55 10 30Z"/><path d="M30 17 40 30 30 43 20 30Z"/><path d="M30 5v12M30 43v12M10 30h10M40 30h10"/></svg>')}")`);
+document.documentElement.style.setProperty('--paw', pawUrl('#fbf3a4')); document.documentElement.style.setProperty('--pawp', pawUrl('#ffffff'));
+if (!ART[opt.th]) opt.th = 'synth'; document.documentElement.dataset.theme = opt.th; size(); vizSetup(); list(); requestAnimationFrame(frame);
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => (innerWidth !== W || innerHeight !== H) && size(), 180); });
+idb('readonly', o => o.getAll()).then(a => { if (Array.isArray(a) && a.length) { songs = [...a.sort((x, y) => x.id < y.id ? 1 : -1), ...songs.filter(s => !a.some(b => b.id === s.id))]; list(); } });
+
+// ---- Android-застосунок: кнопка «Назад» і оновлення ----
+window.tilesBack = () => { if (!$('set').hidden) show('set', false); else if (G?.on || G?.wait) pause(); else if (!$('paused').hidden || !$('res').hidden) quit(); else if (!$('song').hidden) $('back').click(); else return $('load').hidden ? 'exit' : 'stay'; return 'stay'; };
+// ---- вебзастосунок (iPhone): робота без мережі й самооновлення з того самого сайту ----
+if (!window.TilesApp && (location.hostname.endsWith('.github.io') || location.hostname === 'localhost')) {
+  const build = BUILD, home = navigator.standalone || matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
+  $('ios').hidden = home || !('standalone' in navigator); $('upd').hidden = false; $('upd').innerHTML = '<summary>Версія '+VERSION+'</summary><p class="note">Нова версія вмикається сама, коли ти в меню.</p>';
+  navigator.serviceWorker?.register('sw.js').catch(() => {}); if (home) navigator.storage?.persist?.().catch(() => {});
+  let fresh = false; const idle = () => !G && $('set').hidden && $('song').hidden && $('load').hidden && !document.hidden;
+  const look = async () => { try { if (!fresh) { const t = await (await fetch('index.html', {cache:'no-store'})).text(), v = +(t.slice(0, 4096).match(/tiles-build" content="(\d+)"/)?.[1] || 0); fresh = v > build && t.trimEnd().endsWith('</html>'); } if (fresh && idle() && sessionStorage.upd !== String(build)) { sessionStorage.upd = build; location.reload(); } } catch {} };
+  setInterval(look, 60000); document.addEventListener('visibilitychange', () => document.hidden || look()); setTimeout(look, 3000);
+}
+const app = window.TilesApp;
+if (app) {
+  const build = BUILD; let ready = false;
+  show('upd'); $('updUrl').value = app.getSource(); $('updMsg').textContent = `Версія ${VERSION}.`;
+  $('updGo').onclick = () => { $('updMsg').textContent = app.setSource($('updUrl').value.trim()) ? 'Перевіряю…' : 'Потрібна адреса у вигляді власник/назва.'; };
+  // нову версію вмикаємо лише в меню, щоб не перервати гру
+  const apply = () => { if (ready && !G && $('set').hidden && $('song').hidden && $('load').hidden) app.apply(); };
+  window.tilesUpdate = (state, v) => { ready ||= state === 'ready'; $('updMsg').textContent = {ready:`Версія ${v} завантажена, вмикаю.`, same:`Версія ${build}, найновіша.`, error:'Не вдалося перевірити. Адреса правильна, репозиторій публічний, інтернет є?'}[state]; apply(); };
+  setInterval(apply, 1500); app.started(build);
+}
+}
+</script></body></html>
