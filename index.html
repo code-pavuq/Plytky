@@ -2,7 +2,7 @@
 <html lang="uk"><head><meta charset="utf-8">
 <title>Плитки в ритм</title>
 <meta name="claude:search" content="A mobile rhythm game in Ukrainian. The player uploads any audio file, the page follows its beat and melody and builds a four-lane level of falling tiles, and the player taps them in time with two thumbs. Classic piano look by default: ivory, sky blue and gold with black lacquer tiles, plus synthwave, cat, rock, cyberpunk, fantasy and psychedelic themes, with a music visualizer. Lives mode and a classic one-miss mode; tiles speed up through the song. Eighteen built-in melodies, three difficulties, double tiles, long hold tiles, combos and stars.">
-<meta name="tiles-build" content="25"><meta name="tiles-version" content="1.3.2">
+<meta name="tiles-build" content="26"><meta name="tiles-version" content="1.3.3">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#160630"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Плитки">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
@@ -35,10 +35,14 @@ body{color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;-webkit-user-sel
 .hold s::before{content:"";position:absolute;inset:22%;border-radius:50%;background:var(--rail)}
 /* «ЛСД»: замість плиток гриби, довгі тягнуть за собою хвилястий райдужний хвіст */
 [data-look=acid] .tile{overflow:visible}
-.shr{position:absolute;left:50%;bottom:calc(var(--th)/2 - 2px);max-width:none;margin:0 0 calc(var(--mw)*-.667) calc(var(--mw)/-2);z-index:1}
-.tail{position:absolute;left:-2px;top:calc(var(--th)*.3);width:calc(100% + 4px)}
-[data-look=acid] .hold u,[data-look=acid] .hold s{display:none}
-[data-look=acid] .hold i{left:calc(50% - var(--mw)*.2);right:calc(50% - var(--mw)*.2);background:linear-gradient(90deg,#fff0,#ffffffc0,#fff0)}
+.cap{position:absolute;inset:0;z-index:1;will-change:transform}
+.shr{position:absolute;left:50%;bottom:calc(var(--th)/2 - 2px);max-width:none;margin:0 0 calc(var(--mw)*-.667) calc(var(--mw)/-2)}
+.cap::before{content:"";position:absolute;left:50%;bottom:calc(var(--th)/2);width:calc(var(--mw)*1.9);height:calc(var(--mw)*1.9);margin:0 0 calc(var(--mw)*-.95) calc(var(--mw)*-.95);border-radius:50%;background:radial-gradient(closest-side,#fffc,#ffe66cb0 35%,#ff5fd060 65%,#ff5fd000);opacity:0;transition:opacity .12s}
+.eat .cap::before{opacity:1}
+.tail{position:absolute;left:-4px;top:calc(var(--th)*.3);width:calc(100% + 8px);overflow:hidden;opacity:.9;will-change:transform}
+.tail canvas{display:block;width:100%;will-change:transform}
+.eat .tail{opacity:1}
+[data-look=acid] .hold i,[data-look=acid] .hold u,[data-look=acid] .hold s{display:none}
 [data-look=acid] #slip{border-radius:50%;height:auto!important;aspect-ratio:1}
 .tile.bad{background:#ff1f3d;border-color:#fff}
 [data-look=cat] .tile:not(.hold){background:var(--paw) 50% 14px/62% auto no-repeat,var(--tap)}
@@ -1218,7 +1222,7 @@ function down(l, id, x, y, stamp) {
   G.sc += 3-q; say(q < 2 ? q : n.t > t ? 2 : 3); tone(true); if (G.combo % 25 === 0 && G.lives < LIVES) G.lives++;
   if (n.h) {
     n.st = 2; n.t1 = t; held.set(id, n); const i = n.el.firstChild, full = G.th+n.len, a = clamp(D(t)-D(n.t)+G.th/2, 12, full), left = Math.max(.05, n.t+n.h-t);
-    i.animate([{transform:`scaleY(${a/full})`}, {transform:`scaleY(${1-G.th*.3/full})`}], {duration:left*1000/G.R, fill:'both'});
+    i.animate([{transform:`scaleY(${a/full})`}, {transform:`scaleY(${1-G.th*.3/full})`}], {duration:left*1000/G.R, fill:'both'}); if (opt.th === 'acid') reel(n, left*1000/G.R);
   } else pop(n, clamp(hitY-D(n.t)+D(t), 60, H-40));
   hud();
 }
@@ -1631,13 +1635,24 @@ function shroomTile(e, n) {
   const i = capN++%8, m = new Image(), w = Math.min(LW-4, G.th*CW/CH*1.02); e.style.setProperty('--th', G.th+'px'); e.style.setProperty('--mw', w+'px');
   m.className = 'shr'; m.alt = ''; m.decoding = 'sync'; if (capUrl[i]) m.src = capUrl[i]; m.style.width = w+'px'; m.style.height = w*CH/CW+'px'; if (n.h) e.prepend(tail(n, w)); e.append(m);
 }
-// райдужний хвіст довгої плитки: напівпрозора стрічка, що звивається й звужується догори
+// райдужний хвіст довгої плитки: широка стрічка зі світлим контуром, що звивається й звужується догори
 function tail(n, w) {
-  const c = document.createElement('canvas'), q = Math.min(1.5, devicePixelRatio || 1), W0 = LW-6, len = n.len+G.th*.2-w*.2, x = c.getContext('2d'), b = w*.62; c.width = W0*q; c.height = len*q; c.className = 'tail'; c.style.height = len+'px'; x.scale(q, q);
-  const g = x.createLinearGradient(-.5, 0, .5, 0); g.addColorStop(0, '#ff2f6e00'); RB.forEach((v, i) => g.addColorStop(.08+i*.168, v+'d0')); g.addColorStop(1, '#b02eff00'); x.fillStyle = g;
-  const wave = Math.max(70, w*1.15), ph = n.l*1.7, amp = Math.min(w*.13, (W0-b)/2);
-  for (let y = 0; y < len; y += 1) { const k = Math.min(1, y/(w*1.3)), d = len-y, a = Math.min(1, d/(w*.6)); x.save(); x.translate(W0/2+Math.sin(d/wave*Math.PI*2+ph)*amp*a, y); x.scale(b*(.25+.75*Math.sqrt(k))*(1+.07*Math.sin(d/wave*4*Math.PI+1)), 1); x.globalAlpha = .35+.5*k; x.fillRect(-.5, 0, 1, 1.02); x.restore(); }
+  const c = document.createElement('canvas'), q = Math.min(1.5, devicePixelRatio || 1), W0 = LW-2, len = n.len+G.th*.2-w*.2, x = c.getContext('2d'), b = w*.68; c.width = W0*q; c.height = len*q; c.style.height = len+'px'; x.scale(q, q);
+  const g = x.createLinearGradient(-.5, 0, .5, 0); RB.forEach((v, i) => { g.addColorStop(i/6+.03, v); g.addColorStop((i+1)/6-.03, v); });
+  const wave = Math.max(80, w*1.3), ph = n.l*1.7, amp = Math.max(0, Math.min(w*.13, (W0-b)/2-5)), pad = 5;
+  const row = (y, more) => { const d = len-y, k = clamp((y-pad+more)/(w*.9), 0, 1), h = b*Math.sqrt(k*(2-k))+more*2; return [W0/2+Math.sin(d/wave*Math.PI*2+ph)*amp*Math.min(1, d/(w*.6)), k ? h : 0]; };
+  for (const [more, col] of [[5, '#0d0220'], [3, '#fff'], [0, g]]) for (let y = 0; y < len; y++) { const [cx, h] = row(y, more); if (h <= 0) continue; x.fillStyle = col; x.setTransform(q*h, 0, 0, q, q*cx, q*y); x.fillRect(-.5, 0, 1, 1.4); if (!more) { x.fillStyle = '#ffffff70'; x.fillRect(-.36, 0, .07, 1.4); } }
   return c;
+}
+function shroomTile(e, n) {
+  const i = capN++%8, m = new Image(), b = document.createElement('b'), w = Math.min(LW-4, G.th*CW/CH*1.02); e.style.setProperty('--th', G.th+'px'); e.style.setProperty('--mw', w+'px');
+  m.className = 'shr'; m.alt = ''; m.decoding = 'sync'; if (capUrl[i]) m.src = capUrl[i]; m.style.width = w+'px'; m.style.height = w*CH/CW+'px';
+  if (n.h) { const t = document.createElement('b'); t.className = 'tail'; t.append(tail(n, w)); e.append(t); } b.className = 'cap'; b.append(m); e.append(b);
+}
+// Затиск: гриб лишається на лінії (плитка їде вниз, гриб рівно так само вгору) і втягує в себе хвіст: нижній край хвоста обрізається разом із ним
+function reel(n, ms) {
+  const o = {duration:ms, fill:'both'}, go = (s, y) => n.el.querySelector(s)?.animate([{transform:'translateY(0)'}, {transform:`translateY(${y}px)`}], o);
+  go('.cap', -n.len); go('.tail', -n.len); go('.tail canvas', n.len); n.el.classList.add('eat');
 }
 function shrooms(x, W, b) {
   const u = Math.min(b.height, b.width*.9), bt = b.top+b.height, X = k => b.left+b.width*k;
