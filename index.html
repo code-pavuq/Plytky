@@ -2,7 +2,7 @@
 <html lang="uk"><head><meta charset="utf-8">
 <title>Плитки в ритм</title>
 <meta name="claude:search" content="A mobile rhythm game in Ukrainian. The player uploads any audio file, the page follows its beat and melody and builds a four-lane level of falling tiles, and the player taps them in time with two thumbs. Synthwave look: striped sunset sun, purple sky, striped sun by default, plus cat, rock, cyberpunk, black-and-white piano and fantasy themes, with a music visualizer. Lives mode and a classic one-miss mode; tiles speed up through the song. Fifteen built-in melodies, three difficulties, double tiles, long hold tiles, combos and stars.">
-<meta name="tiles-build" content="18"><meta name="tiles-version" content="1.5">
+<meta name="tiles-build" content="19"><meta name="tiles-version" content="1.5.1">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#160630"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Плитки">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
@@ -1462,7 +1462,7 @@ if (app) {
   $('updGo').onclick = () => { $('updMsg').textContent = 'Перевіряю…'; app.setSource(app.getSource() || 'code-pavuq/Plytky'); };
   // нову версію вмикаємо лише в меню, щоб не перервати гру
   const apply = () => { if (ready && !G && $('set').hidden && $('song').hidden && $('load').hidden) app.apply(); };
-  window.tilesUpdate = (state, v) => { ready ||= state === 'ready'; $('updMsg').textContent = {ready:`Версія ${v} завантажена, вмикаю.`, same:`Версія ${build}, найновіша.`, error:'Не вдалося перевірити. Подивись, чи є інтернет.'}[state]; apply(); };
+  window.tilesUpdate = state => { ready ||= state === 'ready'; $('updMsg').textContent = {ready:'Нова версія завантажена, вмикаю.', same:`Версія ${VERSION}, найновіша.`, error:'Не вдалося перевірити. Подивись, чи є інтернет.'}[state]; apply(); };
   setInterval(apply, 1500); app.started(build);
 }
 }
