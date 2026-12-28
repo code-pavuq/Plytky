@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
 <title>Плитки в ритм</title>
-<meta name="claude:search" content="A mobile rhythm game in Ukrainian. The player uploads any audio file, the page follows its beat and melody and builds a four-lane level of falling tiles, and the player taps them in time with two thumbs. Synthwave look: striped sunset sun, purple sky, striped sun by default, plus cat, rock, cyberpunk, black-and-white piano, fantasy and psychedelic themes, with a music visualizer. Lives mode and a classic one-miss mode; tiles speed up through the song. Eighteen built-in melodies, three difficulties, double tiles, long hold tiles, combos and stars.">
-<meta name="tiles-build" content="23"><meta name="tiles-version" content="1.8.0">
+<meta name="claude:search" content="A mobile rhythm game in Ukrainian. The player uploads any audio file, the page follows its beat and melody and builds a four-lane level of falling tiles, and the player taps them in time with two thumbs. Classic piano look by default: ivory, sky blue and gold with black lacquer tiles, plus synthwave, cat, rock, cyberpunk, fantasy and psychedelic themes, with a music visualizer. Lives mode and a classic one-miss mode; tiles speed up through the song. Eighteen built-in melodies, three difficulties, double tiles, long hold tiles, combos and stars.">
+<meta name="tiles-build" content="24"><meta name="tiles-version" content="1.3.1">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#160630"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Плитки">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Forum&family=Oswald:wght@600&family=Playfair+Display:wght@600&family=Rubik:wght@400;500;700&family=Rubik+Dirt&family=Rubik+Wet+Paint&family=Tektur:wght@600&family=Unbounded:wght@600&display=swap">
 <style>
-:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark;--f:Unbounded;--bg:#160630;--ink:#fff4fb;--line:#5a2a86;--soft:#cdb2e6;--cy:#38e8ff;--ac:#160630;--mg:#ff3fa8;--or:#ff9a4a;--card:#210a44;--veil:#12042ad9;--top:#12042acc;--main:linear-gradient(90deg,#ff3fa8,#ff7d5c 60%,#ffb050);--mink:#22063f;--mglow:0 0 20px #ff3fa866;--rad:12px;--board:#0f03268c;--lane:#ff8fe066;--hl:#fff;--tap:linear-gradient(#7df6ff,#2fb4ff 55%,#5a6bff);--tapb:#e2fcff;--tapg:#38c8ff;--hold:linear-gradient(#ffb050,#ff5f86 50%,#ff2fb0);--holdb:#ffe6d8;--holdg:#ff4f9c;--rail:#fff;--fill:#3a1fd0;--flash:#ff3fa88c;--tr:9px;--title:linear-gradient(#fff 20%,#ffc4ec 48%,#ff5fb8 54%,#ffd9a0)}
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark;--f:Unbounded;--bg:#1c0b42;--ink:#fff4fb;--line:#6a3da0;--soft:#d8c2f0;--cy:#6fe3ff;--ac:#160630;--mg:#ff6bb8;--or:#ff9a4a;--card:#2a1258;--veil:#12042ad9;--top:#12042acc;--main:linear-gradient(90deg,#ff6bb5,#ff927c 60%,#ffc476);--mink:#22063f;--mglow:0 0 20px #ff3fa866;--rad:20px;--board:#0f032638;--lane:#ff8fe066;--hl:#fff;--tap:linear-gradient(#a5f3ff,#62c6ff 55%,#8093ff);--tapb:#e2fcff;--tapg:#38c8ff;--hold:linear-gradient(#ffc87a,#ff8596 50%,#f56bc4);--holdb:#ffe6d8;--holdg:#ff4f9c;--rail:#fff;--fill:#3a1fd0;--flash:#ff3fa88c;--tr:9px;--title:linear-gradient(#fff 20%,#ffc4ec 48%,#ff5fb8 54%,#ffd9a0)}
 [data-theme=cat]{color-scheme:light;--f:Comfortaa;--bg:#fff7fb;--ink:#3a1c3c;--line:#ecd3e6;--soft:#7c5a80;--cy:#e0468f;--ac:#fff;--mg:#e0468f;--or:#e0468f;--card:#fff;--veil:#7a4f96a6;--top:#ffffffd9;--main:#2a1328;--mink:#fbf3a4;--mglow:inset 0 -4px 0 #ecd67c;--rad:20px;--board:#ffffff38;--lane:#fff;--hl:#fff;--tap:#1b0a14;--tapb:#1b0a14;--tapg:#7a4f9680;--hold:#1b0a14;--holdb:#1b0a14;--holdg:#e0468f99;--rail:#fbf3a4;--fill:#ff7fb2;--flash:#ffffffb0;--tr:20px;--title:linear-gradient(#3a1c3c,#3a1c3c)}
-[data-theme=rock]{--f:Oswald;--bg:#120c0b;--ink:#f6eee4;--line:#4d3832;--soft:#c5afa4;--cy:#ff4a2e;--ac:#120c0b;--mg:#ff4a2e;--or:#ff4a2e;--card:#1f1513;--veil:#0a0605d9;--top:#0a0605d9;--main:#e8321c;--mink:#fff;--mglow:0 4px 0 #7d1206;--rad:4px;--board:#0a0605a6;--lane:#ffffff30;--hl:#ff4a2e;--tap:linear-gradient(#fffaf0,#d9cdbb 60%,#a89a88);--tapb:#fff;--tapg:#00000080;--hold:linear-gradient(#ff5a34,#b3150a);--holdb:#ffb199;--holdg:#ff3a1c;--rail:#fff;--fill:#ff9d1e;--flash:#ff4a2e80;--tr:4px;--title:linear-gradient(#fff,#d9cdbb)}
-[data-theme=cyber]{--f:Tektur;--bg:#07090d;--ink:#eefcff;--line:#23404a;--soft:#9fc0c9;--cy:#fcee0a;--ac:#07090d;--mg:#00e5ff;--or:#ff2a55;--card:#0c1218;--veil:#04060ae0;--top:#04060ad9;--main:#fcee0a;--mink:#07090d;--mglow:5px 5px 0 #ff2a55;--rad:0px;--board:#04060a99;--lane:#00e5ff50;--hl:#00e5ff;--tap:linear-gradient(#fff76a,#fcee0a 40%,#e0b400);--tapb:#fffbb0;--tapg:#fcee0a80;--hold:linear-gradient(#5cf2ff,#00a8d6);--holdb:#d6fbff;--holdg:#00e5ff;--rail:#04121a;--fill:#ff4f7a;--flash:#00e5ff80;--tr:0px;--title:linear-gradient(#fcee0a,#fcee0a)}
-[data-theme=piano]{color-scheme:light;--f:"Playfair Display";--bg:#f7f7f5;--ink:#111113;--line:#cfcfcc;--soft:#5c5c60;--cy:#111113;--ac:#fff;--mg:#111113;--or:#6a6a6e;--card:#fff;--veil:#000000b3;--top:#ffffffd9;--main:linear-gradient(#3a3a3e,#0b0b0d 55%);--mink:#fff;--mglow:0 8px 18px #00000047;--rad:8px;--board:#ffffff2e;--lane:#00000030;--hl:#111113;--tap:linear-gradient(100deg,#3b3b40,#0c0c0e 26%,#0c0c0e 78%,#2a2a2e);--tapb:#0c0c0e;--tapg:#0000004d;--hold:linear-gradient(100deg,#3b3b40,#0c0c0e 26%,#0c0c0e 78%,#2a2a2e);--holdb:#0c0c0e;--holdg:#0000004d;--rail:#fff;--fill:#77777d;--flash:#00000038;--tr:0 0 7px 7px;--title:linear-gradient(#fff,#d8d8d8);--ht:#111113;--q:#a8a8ad}
-[data-theme=fantasy]{--f:Forum;--bg:#0c0e11;--ink:#e9e4d8;--line:#3b3f45;--soft:#a8a49a;--cy:#d2ab66;--ac:#14100a;--mg:#c23a2c;--or:#d2ab66;--card:#16191d;--veil:#050608d9;--top:#07090bcc;--main:linear-gradient(#a3302a,#74191a 55%,#4d0f11);--mink:#f6e8cd;--mglow:inset 0 0 0 1px #d2ab6680,0 6px 18px #000a;--rad:4px;--board:#07090ba6;--lane:#c3ccd438;--hl:#ecd9ac;--tap:linear-gradient(#f3f5f6,#b4bec7 48%,#717c87);--tapb:#fbfcfc;--tapg:#00000090;--hold:linear-gradient(#b93a2c,#7d1a1a 60%,#4d0f11);--holdb:#e0b980;--holdg:#c23a2c70;--rail:#f3dfb4;--fill:#e39a3c;--flash:#d2ab6660;--tr:4px;--title:linear-gradient(#fbf9f2,#c9c6bc 58%,#8f8c84)}
-[data-theme=acid]{--f:"Rubik Wet Paint";--bg:#0d0220;--ink:#fff;--line:#7a2fc4;--soft:#dcc4ff;--cy:#c8ff2e;--ac:#14032b;--mg:#ff2fd6;--or:#ffb02e;--card:#1a0638;--veil:#0d0220b8;--top:#0d0220cc;--orb:linear-gradient(90deg,#ff2f6e,#ff9a2e,#e6ff2e,#2effa0,#2ea8ff,#b02eff);--main:linear-gradient(#22004fa8,#22004f8c),var(--orb) 50% 50%/330px;--mink:#fff;--mglow:0 0 0 2px #fff,0 0 22px #ff2fd6a0;--rad:22px;--board:#0d022040;--lane:#ffffff30;--hl:#fff;--tap:none;--tapb:#0000;--tapg:#0000;--hold:none;--holdb:#0000;--holdg:#0000;--rail:#fff;--ht:#3a0070;--fill:#fff;--flash:#ffffff70;--tr:0;--title:linear-gradient(100deg,#ff5fa8,#ffb52e 25%,#f2ff3e 42%,#3effa8 58%,#4ec4ff 76%,#d06bff)}
+[data-theme=rock]{--f:Oswald;--bg:#1b1014;--ink:#fbf1e6;--line:#5e3f40;--soft:#d9bfb2;--cy:#ff8552;--ac:#120c0b;--mg:#ff7a4a;--or:#ff4a2e;--card:#2a191c;--veil:#0a0605d9;--top:#0a0605d9;--main:linear-gradient(100deg,#c93538,#de5c2e 65%,#ec8a3a);--mink:#fff;--mglow:0 4px 0 #8a2620;--rad:20px;--board:#0a060530;--lane:#ffffff30;--hl:#ffb27a;--tap:linear-gradient(#fffaf0,#f0e0c8 60%,#cdb294);--tapb:#fff;--tapg:#00000080;--hold:linear-gradient(#ffb060,#f0653c 55%,#c9364a);--holdb:#ffe0c4;--holdg:#ff7a4a;--rail:#fff;--fill:#ff9d1e;--flash:#ff4a2e80;--tr:4px;--title:linear-gradient(#fff,#d9cdbb)}
+[data-theme=cyber]{--f:Tektur;--bg:#0a1226;--ink:#eefcff;--line:#2b4a6e;--soft:#aec8dc;--cy:#ffe45c;--ac:#07090d;--mg:#5ce0f0;--or:#ff2a55;--card:#111d36;--veil:#04060ae0;--top:#04060ad9;--main:linear-gradient(100deg,#ffe45c,#ffd07a);--mink:#07090d;--mglow:0 5px 0 #f0608e;--rad:20px;--board:#04060a30;--lane:#00e5ff50;--hl:#00e5ff;--tap:linear-gradient(#fff4a0,#ffe45c 40%,#f5bd4a);--tapb:#fffbd8;--tapg:#fcee0a80;--hold:linear-gradient(#8df0f5,#4aa8ec 60%,#8a7cf0);--holdb:#d6fbff;--holdg:#00e5ff;--rail:#04121a;--fill:#ff4f7a;--flash:#00e5ff80;--tr:0px;--title:linear-gradient(#fff3a0,#ffd95c)}
+[data-theme=piano]{color-scheme:light;--f:"Playfair Display";--bg:#fbf7ec;--ink:#1d2738;--line:#e4dcc6;--soft:#626c78;--cy:#2f6ea6;--ac:#fff;--mg:#d9a93e;--or:#6fae86;--card:#fffdf7;--veil:#1d2738b0;--top:#fffdf7d9;--main:linear-gradient(100deg,#1f2f49,#2f5f8f 70%,#5b9bc4);--mink:#fff;--mglow:0 8px 20px #2f5f8f55;--rad:20px;--board:#ffffff24;--lane:#3b5a7a38;--hl:#c8922a;--tap:linear-gradient(100deg,#4a4a55,#121218 26%,#121218 78%,#34343e);--tapb:#e9c46a;--tapg:#2b3a5259;--hold:linear-gradient(#f6d684,#e0a83c 60%,#c98a28);--holdb:#fffaf0;--holdg:#d9a93e80;--rail:#fff;--fill:#ffffff;--flash:#ffffffb0;--tr:0 0 8px 8px;--title:linear-gradient(#1d2738,#2f4f78);--ht:#7a5210;--q:#8a93a0}
+[data-theme=fantasy]{--f:Forum;--bg:#141b22;--ink:#e9e4d8;--line:#46525a;--soft:#bdbfb4;--cy:#d2ab66;--ac:#14100a;--mg:#c23a2c;--or:#d2ab66;--card:#1d262d;--veil:#050608d9;--top:#07090bcc;--main:linear-gradient(#b5483c,#8a2b2a 55%,#651d20);--mink:#f6e8cd;--mglow:inset 0 0 0 1px #d2ab6680,0 6px 18px #000a;--rad:20px;--board:#07090b30;--lane:#c3ccd438;--hl:#ecd9ac;--tap:linear-gradient(#f3f5f6,#b4bec7 48%,#717c87);--tapb:#fbfcfc;--tapg:#00000090;--hold:linear-gradient(#d98a4a,#a83c30 60%,#6e2024);--holdb:#e0b980;--holdg:#c23a2c70;--rail:#f3dfb4;--fill:#e39a3c;--flash:#d2ab6660;--tr:4px;--title:linear-gradient(#fbf9f2,#c9c6bc 58%,#8f8c84)}
+[data-theme=acid]{--f:"Rubik Wet Paint";--bg:#170a38;--ink:#fff;--line:#7a2fc4;--soft:#dcc4ff;--cy:#c8f56a;--ac:#14032b;--mg:#ff74d4;--or:#ffb02e;--card:#1a0638;--veil:#0d0220b8;--top:#0d0220cc;--orb:linear-gradient(90deg,#ff2f6e,#ff9a2e,#e6ff2e,#2effa0,#2ea8ff,#b02eff);--main:linear-gradient(#22004fa8,#22004f8c),var(--orb) 50% 50%/330px;--mink:#fff;--mglow:0 0 0 2px #fff,0 0 22px #ff2fd6a0;--rad:20px;--board:#0d022018;--lane:#ffffff30;--hl:#fff;--tap:none;--tapb:#0000;--tapg:#0000;--hold:none;--holdb:#0000;--holdg:#0000;--rail:#fff;--ht:#3a0070;--fill:#fff;--flash:#ffffff70;--tr:0;--title:linear-gradient(100deg,#ff5fa8,#ffb52e 25%,#f2ff3e 42%,#3effa8 58%,#4ec4ff 76%,#d06bff)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
@@ -144,22 +144,22 @@ dd{margin:0;font-weight:700;text-align:right}
 li.hd.hd{border:0;background:none;box-shadow:none;font-weight:500;color:var(--soft);padding-top:8px;grid-column:1/-1}
 :root{--up:color-mix(in srgb,var(--ink) 8%,var(--card));--rim:color-mix(in srgb,var(--ink) 16%,transparent);--shade:0 18px 50px #0009}
 [data-theme=cat]{--up:#fff5fa;--rim:#f0d3e5;--shade:0 18px 44px #7a4f9640}
-[data-theme=piano]{--up:#f6f6f3;--rim:#d9d9d5;--shade:0 18px 44px #0006}
-[data-theme=piano] fieldset{background:#ececea;box-shadow:inset 0 1px 3px #0003}
+[data-theme=piano]{--up:#fffcf4;--rim:#eae1cb;--shade:0 18px 44px #1d273855}
+[data-theme=piano] fieldset{background:#efe8d6;box-shadow:inset 0 1px 3px #0002}
 [data-theme=piano] #themes{background:none;box-shadow:none}
-[data-theme=piano] .stars .on{fill:#111113;filter:none}
+[data-theme=piano] .stars .on{fill:#e0a83c;filter:none}
 [data-theme=fantasy] h1{font-size:clamp(38px,11vw,64px);line-height:1}
 [data-theme=fantasy] h2{font-size:26px}
 #trip{position:fixed;inset:0;overflow:hidden}
 #trip[hidden]{display:none}
-[data-theme=piano] #trip #fract{opacity:.38}
+[data-theme=piano] #trip #fract{opacity:.62}
 #trip canvas{position:absolute;inset:0;width:100%;height:100%}
 [data-theme=acid] h1{font-size:clamp(34px,10.4vw,64px);font-weight:400;line-height:1;filter:drop-shadow(0 0 1px #0d0220) drop-shadow(0 2px 0 #0d0220) drop-shadow(0 0 8px #0d0220)}
 [data-theme=acid] h2,[data-theme=acid] .num{font-weight:400}
-[data-theme=piano] h1{filter:none;font-size:clamp(32px,9vw,54px)}
-[data-theme=piano] .panel{box-shadow:0 -3px 0 #0b0b0d,0 -12px 30px #0008}
+[data-theme=piano] h1{filter:drop-shadow(0 0 8px #fffc);font-size:clamp(32px,9vw,54px)}
+[data-theme=piano] .panel{box-shadow:0 -3px 0 #d9a93e,0 -12px 30px #1d273830}
 [data-theme=rock]{--q:#ffb347}
-[data-theme=cyber]{--q:#ff2a55}
+[data-theme=cyber]{--q:#f0608e}
 .ic{width:22px;height:22px;flex:none;fill:currentColor}
 button,.up{display:flex;align-items:center;justify-content:center;gap:9px;border-color:var(--rim);background:linear-gradient(color-mix(in srgb,var(--ink) 9%,transparent),color-mix(in srgb,var(--ink) 3%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 14%,transparent);transition:transform .12s}
 button:active,.up:active{transform:scale(.97)}
@@ -206,7 +206,6 @@ li small{display:block}
 #sInfo dt{font-size:13px}
 #map{height:48px;align-items:center;gap:3px}
 #map i{border-radius:9px;min-height:4px}
-[data-theme=cyber] #map i{border-radius:0}
 fieldset{border:0;background:color-mix(in srgb,var(--bg) 70%,#000 12%);box-shadow:inset 0 1px 4px #0006,inset 0 0 0 1px var(--rim);padding:4px}
 [data-theme=cat] fieldset{background:#f6e6f0;box-shadow:inset 0 1px 3px #7a4f9630}
 fieldset label:has(:checked){box-shadow:inset 0 1px 0 #ffffff90,0 3px 10px #0005}
@@ -228,8 +227,6 @@ h3{margin:0;font:600 17px/1.2 var(--f),Rubik,sans-serif}
 .chk input::before{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:var(--sw,50%);background:#fff;box-shadow:0 2px 5px #0006;transition:transform .15s}
 .chk input:checked{background:var(--cy)}
 .chk input:checked::before{transform:translateX(22px);background:var(--ac)}
-[data-theme=cyber]{--sw:0px}
-[data-theme=rock]{--sw:4px}
 input[type=range]{appearance:none;-webkit-appearance:none;height:32px;background:linear-gradient(90deg,var(--mg),var(--cy)) 0 50%/calc(14px + (100% - 28px)*var(--v,.5)) 8px no-repeat,linear-gradient(color-mix(in srgb,var(--ink) 20%,transparent) 0 0) 0 50%/100% 8px no-repeat;border-radius:var(--sw,16px);cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:var(--sw,50%);background:#fff;border:5px solid var(--cy);box-shadow:0 3px 9px #0007}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--sw,50%);background:#fff;border:5px solid var(--cy)}
@@ -256,14 +253,14 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--s
 @keyframes pop{from{transform:scale(.2) rotate(-30deg);opacity:0}}
 #res .big.num{font-size:58px;min-height:0;background:var(--title);-webkit-background-clip:text;background-clip:text;color:transparent}
 [data-theme=synth] #res .big.num,:root:not([data-theme]) #res .big.num{background-image:linear-gradient(#fff,#ffb7e4)}
-[data-theme=piano] #res .big.num{background-image:linear-gradient(#111113,#4a4a4e)}
+[data-theme=piano] #res .big.num{background-image:linear-gradient(#1d2738,#2f6ea6)}
 #rM{display:flex;gap:3px;height:14px}
 #rM i{border-radius:var(--sw,5px);min-width:5px}
 .q0{--c:var(--cy)}
 .q1{--c:var(--mg)}
 .q2{--c:var(--q,#ffb050)}
 .q3{--c:color-mix(in srgb,var(--ink) 38%,transparent)}
-[data-theme=piano] .q1{--c:#6d6d72}
+[data-theme=piano] .q1{--c:#2f6ea6}
 [data-theme=rock] .q1{--c:#ffe3c2}
 [data-theme=cat] .q1{--c:#6db8f5}
 #rM i{background:var(--c)}
@@ -330,7 +327,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--s
 <div class="cover" id="set" hidden><div class="card">
   <h2>Налаштування</h2>
   <section class="grp"><h3>Стиль</h3>
-    <fieldset id="themes" aria-label="Стиль"><label><input type="radio" name="th" id="th-synth" value="synth"><canvas data-t="synth"></canvas><span>Сінтвейв</span></label><label><input type="radio" name="th" id="th-cat" value="cat"><canvas data-t="cat"></canvas><span>Котячий</span></label><label><input type="radio" name="th" id="th-rock" value="rock"><canvas data-t="rock"></canvas><span>Рок</span></label><label><input type="radio" name="th" id="th-cyber" value="cyber"><canvas data-t="cyber"></canvas><span>Кіберпанк</span></label><label><input type="radio" name="th" id="th-piano" value="piano"><canvas data-t="piano"></canvas><span>Піаніно</span></label><label><input type="radio" name="th" id="th-fantasy" value="fantasy"><canvas data-t="fantasy"></canvas><span>Фентезі</span></label><label><input type="radio" name="th" id="th-acid" value="acid"><canvas data-t="acid"></canvas><span>ЛСД</span></label></fieldset></section>
+    <fieldset id="themes" aria-label="Стиль"><label><input type="radio" name="th" id="th-piano" value="piano"><canvas data-t="piano"></canvas><span>Піаніно</span></label><label><input type="radio" name="th" id="th-synth" value="synth"><canvas data-t="synth"></canvas><span>Сінтвейв</span></label><label><input type="radio" name="th" id="th-cat" value="cat"><canvas data-t="cat"></canvas><span>Котячий</span></label><label><input type="radio" name="th" id="th-rock" value="rock"><canvas data-t="rock"></canvas><span>Рок</span></label><label><input type="radio" name="th" id="th-cyber" value="cyber"><canvas data-t="cyber"></canvas><span>Кіберпанк</span></label><label><input type="radio" name="th" id="th-fantasy" value="fantasy"><canvas data-t="fantasy"></canvas><span>Фентезі</span></label><label><input type="radio" name="th" id="th-acid" value="acid"><canvas data-t="acid"></canvas><span>ЛСД</span></label></fieldset></section>
   <section class="grp"><h3>Візуалізатор</h3>
     <label class="chk"><span>Візуалізатор<small>Без нього на тлі буде картинка</small></span><input type="checkbox" id="vizOn"></label>
     <div class="set" id="hdBox"><span>Чіткість візуалізатора</span><fieldset id="hd" aria-label="Чіткість візуалізатора" style="grid-template-columns:1fr 1fr"><label><input type="radio" name="hd" id="hd0" value="0">Авто</label><label><input type="radio" name="hd" id="hd1" value="1">Завжди Full HD</label></fieldset></div>
@@ -499,7 +496,7 @@ void main(){
   vec4 c=layer(r,a+S,Z*.55,1.)*smoothstep(.03,.34,r);
   if(FAR>.5&&c.a<.96)c+=layer(r,a-S*.6,Z*.28+.5,2.)*smoothstep(.01,.2,r)*.45*(1.-c.a);
   c.rgb+=c3*(.05+.12*B)*exp(-r*5.)+mix(c1,c3,.5)*x*(1.-x)*1.1;
-  if(W>1.5){vec3 q=clamp(.55+.62*cos(6.2832*(vec3(0.,.33,.67)+l*.38-Z*.09+.13*sin(a*3.+Z*.4)+.25*c.a)),0.,1.);c.rgb=q*(.1+.1*B+1.25*max(c.r,max(c.g,c.b)));}
+  if(W>1.5){vec3 q=clamp(.64+.5*cos(6.2832*(vec3(0.,.33,.67)+l*.38-Z*.09+.13*sin(a*3.+Z*.4)+.25*c.a)),0.,1.);c.rgb=q*(.1+.1*B+1.25*max(c.r,max(c.g,c.b)));}
   if(W>0.){float w=.5+.5*sin(u.x*7.+Z*1.1+3.*sin(u.y*6.-Z*.8));c.rgb=mix(c.rgb,c.rgb*mix(1.45,1.15,K)+mix(c2,c1,w)*(.24+.16*B)*mix(1.,.6,K),g);}
   float al=clamp(max(c.a,max(c.r,max(c.g,c.b))*.8),0.,1.)*A;gl_FragColor=vec4(min(c.rgb*A,vec3(al)),al)*part;
 }
@@ -514,7 +511,7 @@ void main(){
   float E=abs(mod(A,2.*a)-a)/a,Y=abs(mod(L/P+V.x,2.)-1.),t=9.;vec2 q=vec2(E,Y)-.5;
   for(int i=0;i<2;i++){q=abs(q)-vec2(.27,.2);q=vec2(D.z*q.x+D.w*q.y,D.z*q.y-D.w*q.x);t=min(t,dot(q,q));}
   t=sqrt(t);float px=1.8/(r*min(R.x,R.y)*a),l=sin(t*20.),k=smoothstep(.02,.16,px);
-  vec3 c=clamp(.56+.62*cos(6.2832*(V.z+1.2*(t*1.6+.4*E*E-.18*cos(Y*3.14159)))+vec3(0.,2.09,4.19)),0.,1.)*mix(1.-.8*exp(-l*l*14.),.66,k)+max(0.,.1-t)*8.;
+  vec3 c=clamp(.63+.5*cos(6.2832*(V.z+1.2*(t*1.6+.4*E*E-.18*cos(Y*3.14159)))+vec3(0.,2.09,4.19)),0.,1.)*mix(1.-.8*exp(-l*l*14.),.66,k)+max(0.,.1-t)*8.;
   gl_FragColor=vec4(mix(c,vec3(1.,.93,.8),smoothstep(.05,.004,r)),1.);}
 </script>
 <script id="core">
@@ -941,7 +938,7 @@ function orbPixels(o, w, h, cx = w/2, cy = h/2, R = w/2) {
     for (let r = 0; r < 2; r++) { x = Math.abs(x)-.27; y = Math.abs(y)-.2; const b = (c*x+s*y)*k; y = (c*y-s*x)*k; x = b; t = Math.min(t, x*x+y*y); }
     // чисті кольорові смуги навколо «очок», між смугами темний контур, у серці очка біле світло
     t = Math.sqrt(t); const hue = (h0+hw*(t*1.6+.4*E*E-.18*Math.cos(Y*Math.PI)))*T, l = Math.sin(t*20), B = 1-.8*Math.exp(-l*l*14), W = Math.max(0, .1-t)*8;
-    const col = q => Math.max(0, Math.min(1, .56+.62*Math.cos(hue+q)))*B+W;
+    const col = q => Math.max(0, Math.min(1, .63+.5*Math.cos(hue+q)))*B+W;
     out[q] = 255*col(0); out[q+1] = 255*col(2.09); out[q+2] = 255*col(4.19); out[q+3] = 255;
   }
   return out;
@@ -965,7 +962,7 @@ const LIFE = 0, CLASSIC = 1, RUSH = 2, ZEN = 3, FOG = 4, SOLO = 5, MODES = [
   {k:':o', name:'Один палець', note:'Плитки лише по одній, встигнеш однією рукою. П’ять життів.'}];
 // ---- збереження ----
 const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }};
-const opt = Object.assign({d:0, sp:1, den:1, of:0, nf:false, ac:.6, m:0, th:'synth', hd:0, fps:false, viz:true}, store.get('tiles.opt', {})), bestOf = store.get('tiles.best2', null) ?? Object.fromEntries(Object.entries(store.get('tiles.best', {})).map(([k, v]) => [k, {sc:0, st:v.st}]));   // бали тепер рахуються інакше, зірки лишаються
+const opt = Object.assign({d:0, sp:1, den:1, of:0, nf:false, ac:.6, m:0, th:'piano', hd:0, fps:false, viz:true}, store.get('tiles.opt', {})), bestOf = store.get('tiles.best2', null) ?? Object.fromEntries(Object.entries(store.get('tiles.best', {})).map(([k, v]) => [k, {sc:0, st:v.st}]));   // бали тепер рахуються інакше, зірки лишаються
 // Аудіо лежить окремо від списку, тож запуск гри не читає всі пісні в пам'ять. Версія 2 сама переносить аудіо старих записів
 const db = new Promise(res => { try { const q = indexedDB.open('tiles', 2);
   q.onupgradeneeded = e => { const d = q.result; d.createObjectStore('raw'); if (e.oldVersion < 1) return void d.createObjectStore('songs', {keyPath:'id'});
@@ -987,8 +984,8 @@ function cover(c, s, cy = .5, R = .74) {
   const x = c.getContext('2d'), w = c.width, h = c.height, st = getComputedStyle(document.documentElement), v = k => st.getPropertyValue(k).trim(), th = opt.th;
   let q = 2166136261; for (const ch of s.id+s.name) q = Math.imul(q^ch.charCodeAt(0), 16777619); const rnd = () => { q = Math.imul(q^q>>>15, 2246822519)+0x9e3779b9|0; return ((q^q>>>13)>>>0)/4294967296; }; rnd();
   if (th === 'acid') { const o = ORB[Math.floor(rnd()*8)].slice(); o[4] = rnd(); o[2] += (rnd()-.5)*.25; const k = Math.min(1, 460/w), a = Math.round(w*k), b = Math.round(h*k), t = orbCanvas(o, a, b, a/2, b*cy, Math.max(a, b)*(w > h ? .55 : .62)); x.globalAlpha = 1; x.drawImage(t, 0, 0, w, h); return; }
-  const P = {synth:['#ff3fa8','#ffb050','#38c8ff','#7a3cff','#ff6b5c'], cat:['#ff9ec8','#ffd98a','#8fd0ff','#c7a6ff','#ffb3a0'], rock:['#ff4a2e','#ffb347','#e8dcc8','#8d1408','#ff7a30'], cyber:['#fcee0a','#00e5ff','#ff2a55','#0a7f9c','#7dffcf'], piano:['#111113','#ffffff','#77777c','#2c2c30','#d4d4d2'], fantasy:['#9db2c2','#d2ab66','#4a555f','#8e2420','#d8d4c8'], acid:['#ff2fd6','#c8ff2e','#2ea8ff','#ff9a2e','#2effa0']}[th], o = Math.floor(rnd()*5), C = i => P[(o+i)%5];
-  const g = x.createLinearGradient(0, 0, w*.6, h); g.addColorStop(0, th === 'cat' || th === 'piano' ? '#fff' : C(3)); g.addColorStop(1, th === 'cat' ? C(3) : th === 'piano' ? '#a9a9ac' : v('--bg')); x.globalAlpha = 1; x.fillStyle = v('--bg'); x.fillRect(0, 0, w, h); x.globalAlpha = th === 'cat' || th === 'piano' ? 1 : .75; x.fillStyle = g; x.fillRect(0, 0, w, h); x.globalAlpha = 1;
+  const P = {synth:['#ff3fa8','#ffb050','#38c8ff','#7a3cff','#ff6b5c'], cat:['#ff9ec8','#ffd98a','#8fd0ff','#c7a6ff','#ffb3a0'], rock:['#f0653c','#ffc070','#f0e2cc','#9c2f44','#ff9a5c'], cyber:['#ffe45c','#5ce0f0','#f0608e','#3f58b8','#9af0d8'], piano:['#8fc0e4','#fffdf6','#efc56a','#2b3a52','#b9d8bd'], fantasy:['#9cc0cc','#e0b870','#55706a','#a03c34','#e4dec8'], acid:['#ff2fd6','#c8ff2e','#2ea8ff','#ff9a2e','#2effa0']}[th], o = Math.floor(rnd()*5), C = i => P[(o+i)%5];
+  const g = x.createLinearGradient(0, 0, w*.6, h); g.addColorStop(0, th === 'cat' || th === 'piano' ? '#fff' : C(3)); g.addColorStop(1, th === 'cat' ? C(3) : th === 'piano' ? '#efc56a' : v('--bg')); x.globalAlpha = 1; x.fillStyle = v('--bg'); x.fillRect(0, 0, w, h); x.globalAlpha = th === 'cat' || th === 'piano' ? 1 : .75; x.fillStyle = g; x.fillRect(0, 0, w, h); x.globalAlpha = 1;
   const n = 5+Math.floor(rnd()*5), sh = .62+rnd()*.12, tw = (rnd()-.5)*.9, fat = .75+rnd()*.5, X = w/2, Y = h*cy; let r = Math.max(w, h)*R;
   for (let i = 0; i < 9 && r > 4; i++, r *= sh) for (let k = 0; k < n; k++) {
     x.save(); x.translate(X, Y); x.rotate((k+i%2/2)*Math.PI*2/n+tw*i); const a = r*.98, b = Math.PI*r/n*.62*fat; x.beginPath();
@@ -1292,17 +1289,17 @@ const ART = {
   piano(x, W, H, b, hz, cx, menu) {
     // лакована кришка з м'яким світлом, під нею клавіатура
     const bt = b.top+b.height, ky = menu ? b.top+b.height*.47 : H*.5, wn = Math.max(7, Math.round(b.width/(menu ? 50 : 62))), w = b.width/wn, kh = (menu ? bt : H)-ky;
-    sky(x, () => { x.fillStyle = grad(x, 0, ky, '#0a0a0c', '#1c1c20', '#0a0a0c'); x.fillRect(0, 0, W, H); halo(x, b.left+b.width*.72, b.top+b.height*.02, b.width*.75, '#ffffff33'); });
+    sky(x, () => { x.fillStyle = grad(x, 0, ky, '#7fb2dc', '#bfe0ea', '#fbeecb'); x.fillRect(0, 0, W, H); halo(x, b.left+b.width*.72, b.top+b.height*.02, b.width*.75, '#ffffff33'); });
     x.save(); x.globalAlpha = .1; x.fillStyle = '#fff'; x.beginPath(); x.moveTo(b.left+b.width*.52, 0); x.lineTo(b.left+b.width*.7, 0); x.lineTo(b.left+b.width*.5, ky); x.lineTo(b.left+b.width*.26, ky); x.fill(); x.restore();
     // дзеркальне відбиття клавіш у лаку
     x.save(); x.beginPath(); x.rect(0, ky-kh*.36, W, kh*.36); x.clip(); for (let i = -20; i < wn+20; i++) { const a = b.left+i*w; if (a > W || a+w < 0) continue; const k = x.createLinearGradient(0, ky, 0, ky-kh*.34); k.addColorStop(0, '#ffffff5c'); k.addColorStop(1, '#ffffff00'); x.fillStyle = k; x.fillRect(a+1, ky-kh*.36, w-2, kh*.36); } x.restore();
     x.fillStyle = '#4a4a4e'; x.fillRect(0, ky-5, W, 5);
     const down = menu ? [2, 4, 6] : [];
-    for (let i = -20; i < wn+20; i++) { const a = b.left+i*w, d = down.includes(i); if (a > W || a+w < 0) continue; x.fillStyle = d ? grad(x, ky, ky+kh, '#a9a9ab', '#d9d9d8', '#c6c6c5') : grad(x, ky, ky+kh*.16, '#b9b9ba', '#fbfbf9'); x.fillRect(a, ky, w, kh+2); if (!d) { x.fillStyle = '#ffffff'; x.fillRect(a+1, ky, 2, kh); } x.fillStyle = '#8f8f92'; x.fillRect(a+w-1.5, ky, 1.5, kh); if (d) { x.fillStyle = '#00000030'; x.fillRect(a, ky, 5, kh); } }
+    for (let i = -20; i < wn+20; i++) { const a = b.left+i*w, d = down.includes(i); if (a > W || a+w < 0) continue; x.fillStyle = d ? grad(x, ky, ky+kh, '#efc25e', '#fbe6ae', '#f3cd77') : grad(x, ky, ky+kh*.16, '#b9b9ba', '#fbfbf9'); x.fillRect(a, ky, w, kh+2); if (!d) { x.fillStyle = '#ffffff'; x.fillRect(a+1, ky, 2, kh); } x.fillStyle = '#8f8f92'; x.fillRect(a+w-1.5, ky, 1.5, kh); if (d) { x.fillStyle = '#00000030'; x.fillRect(a, ky, 5, kh); } }
     for (let i = -20; i < wn+20; i++) { const m = ((i%7)+7)%7; if (m === 2 || m === 6) continue; const bw = w*.58, a = b.left+(i+1)*w-bw/2, h = kh*.6; if (a > W || a+bw < 0) continue; x.fillStyle = '#00000038'; x.beginPath(); x.moveTo(a+bw, ky); x.lineTo(a+bw+w*.17, ky+w*.2); x.lineTo(a+bw+w*.17, ky+h+w*.1); x.lineTo(a+w*.1, ky+h+w*.1); x.lineTo(a+w*.1, ky+h); x.fill();
       x.fillStyle = '#08080a'; x.beginPath(); x.roundRect(a, ky, bw, h, [0, 0, 5, 5]); x.fill(); const g = x.createLinearGradient(a, 0, a+bw, 0); g.addColorStop(0, '#5a5a60'); g.addColorStop(.3, '#26262a'); g.addColorStop(1, '#101012'); x.fillStyle = g; x.beginPath(); x.roundRect(a+bw*.12, ky, bw*.76, h*.9, [0, 0, 6, 6]); x.fill(); x.fillStyle = '#ffffff4d'; x.fillRect(a+bw*.2, ky+4, bw*.1, h*.72); }
     x.fillStyle = grad(x, ky, ky+kh*.14, '#000000a0', '#00000000'); x.fillRect(0, ky, W, kh*.14);
-    if (!menu) { x.fillStyle = '#f7f7f5b8'; x.fillRect(0, 0, W, H); }
+    if (!menu) { x.fillStyle = '#fbf7ecb8'; x.fillRect(0, 0, W, H); }
   },
   synth(x, W, H, b, hz, cx, menu) {
     const R = Math.min(b.width*(menu ? .27 : .36), b.height*.36), rnd = rng(11), sy = hz-R*.55;
@@ -1397,9 +1394,11 @@ function kitten(x, px, py, k) {   // кошеня в навушниках; (px, 
   x.strokeStyle = '#ff6fa3'; x.lineWidth = 13; x.beginPath(); x.arc(150, 148, 112, Math.PI*1.1, Math.PI*1.9); x.stroke(); for (const s of [-1, 1]) { x.fillStyle = '#ff6fa3'; oval(x, 150+s*112, 146, 19, 33); x.fillStyle = '#ffc1da'; oval(x, 150+s*118, 143, 9, 21); }
   x.restore();
 }
+// м'який перелив під фракталом у грі
+const SKY = {synth:['#1d1050', '#4a1c86', '#96388c', '#d9687c'], rock:['#1c1020', '#4a1c2e', '#84322c', '#b85c34'], cyber:['#0a1430', '#123a60', '#1f6480', '#55408c'], piano:['#cfe6f5', '#e6f0e2', '#fbf2d8', '#fbe4b8'], fantasy:['#17212c', '#33485a', '#5c7470', '#a08c64'], acid:['#241058', '#4a1c86', '#1c4f86', '#127a78']};
 function art() {
   const c = $('sky'), q = Math.min(1.5, devicePixelRatio || 1), menu = !G; c.width = W*q; c.height = H*q; const x = c.getContext('2d', {alpha:false}); x.scale(q, q);
-  trip(menu); if (opt.th === 'acid') orbsReady(); if (!menu && opt.viz && !calm) { x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg'); return x.fillRect(0, 0, W, H); }   // у грі на тлі лише візуалайзер
+  trip(menu); if (opt.th === 'acid') orbsReady(); if (!menu && opt.viz && !calm) { x.fillStyle = SKY[opt.th] ? grad(x, 0, H, ...SKY[opt.th]) : getComputedStyle(document.documentElement).getPropertyValue('--bg'); return x.fillRect(0, 0, W, H); }   // у грі на тлі лише візуалайзер
   const r = menu && $('scene').getBoundingClientRect(), b = r && r.width ? {left:r.left, width:r.width, top:r.top, height:r.height} : {left:0, width:W, top:0, height:H};
   ART[opt.th](x, W, H, b, b.top+b.height*(menu ? .74 : .56), b.left+b.width*(menu && b.width < 700 ? .66 : .5), menu);
 }
@@ -1409,20 +1408,21 @@ const VW = 128, VH = 48, viz = $('viz'), vx = viz.getContext('2d'); viz.width = 
 // рівень 0 — Full HD: 1080 пікселів по короткій стороні
 const AREA = [0, 12e5, 640e3, 360e3, 180e3, 90e3, 40e3], LOW = AREA.length-1, frSave = store.get('tiles.fr4', {lv:3, top:0});
 // c — ближній колір, дальній, сяйво; k — форма (0 куби, 1 кулі); n — скільки пелюсток; f — межі кутів складання
-const VIZ = {synth:{at:[.16, .52], c:['#ff4fc4', '#5a4bff', '#ffc45c'], k:0, n:[5, 6, 8], f:[.25, .65, .15, .5], a:.82}, cat:{at:[.16, .52], c:['#ff9fcb', '#8fbcff', '#ffb870'], k:1, n:[3, 5, 6], f:[.3, .75, .2, .55], a:.9}, rock:{at:[.16, .52], c:['#ff4a1e', '#a3180a', '#ffb35c'], k:0, n:[6, 8, 10], f:[.1, .5, .35, .75], a:.75, wave:1}, cyber:{at:[.16, .52], c:['#00e5ff', '#0f5f86', '#fcee0a'], k:0, n:[4, 6, 8], f:[-.08, .1, .6, .95], a:.8, mirror:1}, piano:{at:[.16, .52], c:['#c4c4c8', '#85858c', '#ffffff'], k:1, n:[5, 6, 8], f:[.2, .7, .2, .55], a:.85}, acid:{at:[.16, .52], c:['#ff2fd6', '#2ea8ff', '#e6ff2e'], k:0, n:[5, 6, 8], f:[.2, .7, .2, .55], a:.86}, fantasy:{at:[.16, .52], c:['#8199ab', '#3a4753', '#d98f3a'], k:1, n:[5, 6, 8], f:[.2, .6, .25, .6], a:.62}};
+const VIZ = {synth:{at:[.16, .52], c:['#ff9ad6', '#7f9cff', '#ffd79a'], k:0, n:[5, 6, 8], f:[.25, .65, .15, .5], a:.82}, cat:{at:[.16, .52], c:['#ff9fcb', '#8fbcff', '#ffb870'], k:1, n:[3, 5, 6], f:[.3, .75, .2, .55], a:.9}, rock:{at:[.16, .52], c:['#ff9a5c', '#c8506e', '#ffd9a0'], k:0, n:[6, 8, 10], f:[.1, .5, .35, .75], a:.75, wave:1}, cyber:{at:[.16, .52], c:['#66e6f0', '#8478f0', '#ffe48a'], k:0, n:[4, 6, 8], f:[-.08, .1, .6, .95], a:.8, mirror:1}, piano:{at:[.16, .52], c:['#a4d0f6', '#c2dcd6', '#ffe2a8'], g:1.5, k:1, n:[5, 6, 8], f:[.2, .7, .2, .55], a:.7}, acid:{at:[.16, .52], c:['#ff2fd6', '#2ea8ff', '#e6ff2e'], k:0, n:[5, 6, 8], f:[.2, .7, .2, .55], a:.86}, fantasy:{at:[.16, .52], c:['#9cc0cc', '#6f9080', '#f0bc74'], k:1, n:[5, 6, 8], f:[.2, .6, .25, .6], a:.62}};
 // «Розгін»: що швидше грає пісня, то гарячіші кольори. Палітри йдуть після звичайної, остання — на найбільшій швидкості
 const HOT = {
   synth:[['#ff3f7f','#9a3bff','#ffd05c'], ['#ff7a2e','#e0248f','#ffe66c'], ['#ffc02e','#ff2f4f','#fff3a0'], ['#3df0ff','#ff2fd0','#ffffff']],
   cat:[['#ffb08a','#ff8fd0','#ffe27a'], ['#a58bff','#ff8fb8','#ffd27a'], ['#7fd8ff','#c58bff','#ffb0e0'], ['#ff7fb0','#ffb24a','#9affd8']],
   rock:[['#ff6a1e','#c01a0a','#ffc860'], ['#ff9a1e','#e02a0a','#ffe070'], ['#ffc63a','#ff3a10','#fff0a0'], ['#8fd4ff','#ff4a1e','#ffffff']],
   cyber:[['#00ffb0','#0f7a86','#fcee0a'], ['#fcee0a','#00a5c8','#ff2a55'], ['#ff8a1e','#c8106a','#fcee0a'], ['#ff2a55','#8a1eff','#00e5ff']],
-  piano:[['#d8d0c0','#8a8070','#ffe9b0'], ['#e8cf90','#8f7440','#fff0c0'], ['#f0b850','#a0682a','#fff4d0'], ['#ffcf40','#c0481e','#ffffff']],
+  piano:[['#a8d8c8','#b8c8f0','#ffe08a'], ['#ffdc8c','#a8d4c0','#ffc890'], ['#ffc27a','#f0a0a0','#fff0b0'], ['#ff9a7a','#ffcf60','#ffffff']],
   fantasy:[['#9a8f9c','#5a3a40','#e89a3a'], ['#b8705a','#6a2420','#f3ac40'], ['#d8602e','#8e1a16','#ffc45c'], ['#ffa23a','#c2200f','#ffe9a0']]};
 const rgb = x => [1, 3, 5].map(j => parseInt(x.slice(j, j+2), 16)/255);
 let heat = 0, surge = 0;   // heat: 0 — звичайна швидкість, 1 — подвійна; surge — короткий ривок у мить пришвидшення
 // «ЛСД»: кольори весь час пливуть по колу веселки
-const wheel = h => [0, .33, .67].map(q => clamp(.52+.62*Math.cos(2*Math.PI*(h+q)), 0, 1));
-const tint = () => { if (opt.th === 'acid') return [0, .37, .62].map(q => wheel(geneT*.045+heat*.5+q)); const p = [VIZ[opt.th].c, ...HOT[opt.th]], x = clamp(heat, 0, 1)*4, i = Math.min(3, Math.floor(x)); return p[i].map((c, j) => { const a = rgb(c), b = rgb(p[i+1][j]); return a.map((v, q) => v+(b[q]-v)*(x-i)); }); };
+const wheel = h => [0, .33, .67].map(q => clamp(.62+.48*Math.cos(2*Math.PI*(h+q)), 0, 1));
+const tint = () => { const g = VIZ[opt.th].g || 1, c = tones(); return g === 1 ? c : c.map(a => a.map(v => v*g)); };   // g — посвітлення для зовсім світлих стилів
+const tones = () => { if (opt.th === 'acid') return [0, .37, .62].map(q => wheel(geneT*.045+heat*.5+q)); const p = [VIZ[opt.th].c, ...HOT[opt.th]], x = clamp(heat, 0, 1)*4, i = Math.min(3, Math.floor(x)); return p[i].map((c, j) => { const a = rgb(c), b = rgb(p[i+1][j]); return a.map((v, q) => v+(b[q]-v)*(x-i)); }); };
 let ana = null, vf = null, vt = null, vlast = 0, vtick = 0, goal = [0, 0, 0], bass = 0, mid = 0, high = 0, fly = 0, spin = 0, vfill = null; const peak = new Float32Array(32);
 // види фракталів беруться з fractals.glsl
 const GLSL = $('glsl').textContent, [glHead, glRest] = GLSL.split('//#body\n'), [glBody, glMainOrb] = glRest.split('//#main\n'), [glMain, glOrb] = glMainOrb.split('//#orb\n');
